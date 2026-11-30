@@ -1,0 +1,34 @@
+﻿company_id,name,city,found_by,in_yandex,in_2gis,is_chain,website,data
+c01,A-Fitness,Санкт-Петербург,yandex_maps,да,да,да,afitness.ru,29.11.26
+c02,Crocus Fitness,Санкт-Петербург,yandex_maps,да,да,да,crocusfitness.com,29.11.26
+c03,Свспорт,Санкт-Петербург,yandex_maps,да,да,нет,svsport.pro,29.11.26
+c04,Север,Санкт-Петербург,yandex_maps,да,да,нет,sever-crossbox.ru,29.11.26
+c05,FitGround,Санкт-Петербург,yandex_maps,да,да,нет,fitground.ru,29.11.26
+c06,Fitness Family,Санкт-Петербург,yandex_maps,да,да,да,fitness-family-spb.ru,29.11.26
+c07,Спортлайф,Санкт-Петербург,yandex_maps,да,да,да,sportlifeclub.ru,29.11.26
+c08,DDX Fitness,Санкт-Петербург,yandex_maps,да,да,да,ddxfitness.ru,29.11.26
+c09,Парус,Санкт-Петербург,yandex_maps,да,да,нет,parusclub.ru,29.11.26
+c10,Fit Station,Санкт-Петербург,yandex_maps,да,да,нет,fitstationclub.ru,29.11.26
+c11,Newtone,Санкт-Петербург,yandex_maps,да,да,нет,newtonefitness.ru,29.11.26
+c12,Fitness 24,Санкт-Петербург,yandex_maps,да,да,да,fitnessclub24.ru,29.11.26
+c13,Fitfashion,Санкт-Петербург,yandex_maps,да,да,да,fitfashion.ru,29.11.26
+c14,Спорт гараж,Санкт-Петербург,yandex_maps,да,да,нет,спорт-гараж.рф,29.11.26
+c15,UrbanFit,Санкт-Петербург,yandex_maps,да,да,да,urbanfitclub.ru,29.11.26
+c16,ProFitness,Санкт-Петербург,yandex_maps,да,да,да,profitness-club.ru,29.11.26
+c17,Nonstop Fitness,Санкт-Петербург,yandex_maps,да,да,нет,nonstop.fitness,29.11.26
+c18,ProFit,Санкт-Петербург,yandex_maps,да,да,нет,profit-fitness.ru,29.11.26
+c19,Руна,Санкт-Петербург,yandex_maps,да,да,нет,runa-sport.ru,29.11.26
+c20,Фитнес Плаза,Санкт-Петербург,yandex_maps,да,да,нет,fitnessplazaspb.ru,29.11.26
+c21,Susanin,Санкт-Петербург,yandex_maps,да,да,нет,susanin-fitness.ru,29.11.26
+c22,Тренд Фитнес,Санкт-Петербург,yandex_maps,да,да,нет,trendfitness.ru,29.11.26
+c23,Гравити Спорт,Санкт-Петербург,yandex_maps,да,да,нет,gravsport.ru,29.11.26
+c24,Fresh Fitness,Санкт-Петербург,yandex_maps,да,да,нет,fresh-fit.ru,29.11.26
+c25,Д-Атлетикс фитнес,Санкт-Петербург,yandex_maps,да,да,да,dathletics.com,29.11.26
+c26,Star-Fitness,Санкт-Петербург,yandex_maps,да,да,нет,starfitclub.ru,29.11.26
+c27,Эверест,Санкт-Петербург,yandex_maps,да,да,нет,clubeverest.ru,29.11.26
+c28,Xfit,Санкт-Петербург,2gis,да,да,да,xfit.ru,29.11.26
+c29,World Class,Санкт-Петербург,2gis,да,да,да,worldclass.ru,29.11.26
+c30,GW Fitness,Санкт-Петербург,2gis,да,да,да,gwfitness.ru,29.11.26
+c31,МетроFitness,Санкт-Петербург,2gis,да,да,да,metrofitness.ru,29.11.26
+c32,Fitroom,Санкт-Петербург,2gis,да,да,да,fitroom.ru,29.11.26
+c33,Галаспорт,Санкт-Петербург,2gis,да,да,да,,29.11.26
