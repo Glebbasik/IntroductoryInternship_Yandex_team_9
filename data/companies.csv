@@ -1,4 +1,4 @@
-﻿company_id,name,city,found_by,in_yandex,in_2gis,is_chain,website,data
+﻿company_id,name,city,found_by,in_yandex,in_2gis,is_chain,website,date
 c01,A-Fitness,Санкт-Петербург,yandex_maps,да,да,да,afitness.ru,29.11.26
 c02,Crocus Fitness,Санкт-Петербург,yandex_maps,да,да,да,crocusfitness.com,29.11.26
 c03,Свспорт,Санкт-Петербург,yandex_maps,да,да,нет,svsport.pro,29.11.26
