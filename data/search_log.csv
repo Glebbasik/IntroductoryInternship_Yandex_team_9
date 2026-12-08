@@ -1,2 +1,25 @@
 ﻿timestamp,company_id,stage,source,query_or_url,result,comment
 29.11.2026 12:03,c33,find_site,site,https://gala-sport.ru,error,сайт не открывается; в карточках Яндекса и 2ГИС сайта нет
+c03,https://svsport.pro/,2026-12-08T08:08:41.535987+00:00,HTTP error: 403,403
+c04,https://sever-crossbox.ru/,2026-12-08T08:08:43.850071+00:00,HTTP error: 403,403
+c03,https://svsport.pro/,2026-12-08T08:18:28.268368+00:00,HTTP error: 403,403
+c04,https://sever-crossbox.ru/,2026-12-08T08:18:30.592360+00:00,HTTP error: 403,403
+c08,https://ddxfitness.ru/,2026-12-08T08:18:38.141377+00:00,HTTP error: 403,403
+c12,https://fitnessclub24.ru/,2026-12-08T08:18:48.270930+00:00,HTTP error: 403,403
+c19,https://runa-sport.ru/,2026-12-08T08:19:09.521181+00:00,"HTTPSConnectionPool(host='runa-sport.ru', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)')))",
+c29,https://worldclass.ru/,2026-12-08T08:19:45.981976+00:00,HTTP error: 403,403
+c31,https://metrofitness.ru/,2026-12-08T08:19:54.489382+00:00,HTTP error: 403,403
+c03,https://svsport.pro/,2026-12-08T08:22:57.590364+00:00,HTTP error: 403,403
+c04,https://sever-crossbox.ru/,2026-12-08T08:22:59.893585+00:00,HTTP error: 403,403
+c08,https://ddxfitness.ru/,2026-12-08T08:23:02.601810+00:00,HTTP error: 403,403
+c12,https://fitnessclub24.ru/,2026-12-08T08:23:04.747874+00:00,HTTP error: 403,403
+c19,https://runa-sport.ru/,2026-12-08T08:23:06.890593+00:00,"HTTPSConnectionPool(host='runa-sport.ru', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)')))",
+c29,https://worldclass.ru/,2026-12-08T08:23:09.085629+00:00,HTTP error: 403,403
+c31,https://metrofitness.ru/,2026-12-08T08:23:11.216051+00:00,HTTP error: 403,403
+c10,https://fitstationclub.ru/,2026-12-08T15:55:10.587102+00:00,"HTTPSConnectionPool(host='fitstationclub.ru', port=443): Read timed out.",
+c17,https://nonstop.fitness/,2026-12-08T15:55:32.991966+00:00,"HTTPSConnectionPool(host='nonstop.fitness', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))",
+c19,https://runa-sport.ru/,2026-12-08T15:55:37.541907+00:00,"HTTPSConnectionPool(host='runa-sport.ru', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)')))",
+c10,official_website,https://fitstationclub.ru,2026-12-08T20:36:11.378358+00:00,"HTTPSConnectionPool(host='fitstationclub.ru', port=443): Read timed out.",
+c17,official_website,https://nonstop.fitness,2026-12-08T20:36:35.083179+00:00,"HTTPSConnectionPool(host='nonstop.fitness', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)')))",
+c19,official_website,https://runa-sport.ru,2026-12-08T20:36:40.165318+00:00,"HTTPSConnectionPool(host='runa-sport.ru', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)')))",
+c33,official_website,,2026-12-08T20:37:38.001657+00:00,Missing website in input CSV,
