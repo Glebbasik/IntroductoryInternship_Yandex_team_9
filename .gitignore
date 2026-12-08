@@ -26,6 +26,9 @@ ENV/
 env/
 .venv
 
+# Environment variables
+.env
+
 # IDE
 .idea/
 .vscode/
@@ -70,3 +73,6 @@ results/
 *.orig
 *.rej
 *.bak
+
+# DB
+pgdata/
