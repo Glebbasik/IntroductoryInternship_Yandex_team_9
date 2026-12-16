@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Integer, String, UniqueConstraint, Text, DateTime
+from sqlalchemy import DateTime, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -13,18 +13,22 @@ class CompanyCards(Base):
 
     __table_args__ = (
         UniqueConstraint(
-            "url",
-            "address",
-            name="uq_company_cards_url_address_run_tag",
+            "company_id",
+            "source",
+            "card_key",
+            name="uq_company_cards_company_source_card_key",
         ),
     )
 
-    company_id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    company_id: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
+    card_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    raw_file: Mapped[str] = mapped_column(Text, nullable=False)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
     own_domain: Mapped[str | None] = mapped_column(String(255))
     address: Mapped[str] = mapped_column(Text, nullable=False)
-    city: Mapped[str] = mapped_column(String(100))
-    schedule: Mapped[str | None] = mapped_column(Text)  
+    city: Mapped[str | None] = mapped_column(String(255))
+    schedule: Mapped[str | None] = mapped_column(Text)
     services: Mapped[str | None] = mapped_column(Text)
     url: Mapped[str] = mapped_column(Text, nullable=False)
     scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
