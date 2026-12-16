@@ -1,0 +1,9 @@
+{
+  "company_id": "c01",
+  "source": "official_website",
+  "url": "https://example-fitness.test/",
+  "final_url": "https://example-fitness.test/",
+  "fetched_at": "2026-12-15T12:00:00+00:00",
+  "http_status": 200,
+  "raw_content": "<!DOCTYPE html><html><head><title>Example Fitness</title><script type=\"application/ld+json\">{\"@type\":\"SportsActivityLocation\",\"name\":\"Example Fitness\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Санкт-Петербург\",\"streetAddress\":\"ул. Марата, 5/21\"},\"openingHours\":[\"Mo-Fr 07:00-23:00\"]}</script></head><body><h1>Example Fitness</h1></body></html>"
+}

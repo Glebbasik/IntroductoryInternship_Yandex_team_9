@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -8,6 +9,7 @@ import requests
 from src.collector.storage import _raw_file_path, is_url_saved
 
 TWOGIS_ITEMS_URL = "https://catalog.api.2gis.ru/3.0/items"
+logger = logging.getLogger(__name__)
 
 
 def _clean_text(value: str) -> str:
@@ -18,7 +20,11 @@ def _clean_text(value: str) -> str:
 
 def _extract_domain_from_contacts(item: dict) -> str:
     for group in item.get("contact_groups") or []:
+        if not isinstance(group, dict):
+            continue
         for contact in group.get("contacts") or []:
+            if not isinstance(contact, dict):
+                continue
             if contact.get("type") == "website":
                 raw_url = _clean_text(contact.get("url") or contact.get("text") or "")
                 if raw_url:
@@ -35,6 +41,8 @@ def _extract_address_and_city(item: dict, fallback_city: str) -> tuple[str, str]
     parts = []
 
     for div in reversed(item.get("adm_div") or []):
+        if not isinstance(div, dict):
+            continue
         if div.get("type") in ("city", "settlement") and div.get("name"):
             if not city:
                 city = _clean_text(div["name"])
@@ -42,7 +50,11 @@ def _extract_address_and_city(item: dict, fallback_city: str) -> tuple[str, str]
 
     address_obj = item.get("address") or {}
     if isinstance(address_obj, dict):
-        comp_texts = [_clean_text(c.get("name", "")) for c in (address_obj.get("components") or []) if c.get("name")]
+        comp_texts = [
+            _clean_text(component.get("name", ""))
+            for component in (address_obj.get("components") or [])
+            if isinstance(component, dict) and component.get("name")
+        ]
         parts.extend(comp_texts)
         comment = _clean_text(address_obj.get("comment", ""))
         if comment:
@@ -80,9 +92,9 @@ def _extract_schedule(item: dict) -> str:
         day_info = schedule.get(day)
         if isinstance(day_info, dict):
             intervals = [
-                f"{_clean_text(wh.get('from', ''))}-{_clean_text(wh.get('to', ''))}".strip("-")
-                for wh in (day_info.get("working_hours") or [])
-                if wh.get("from") or wh.get("to")
+                f"{_clean_text(hours.get('from', ''))}-{_clean_text(hours.get('to', ''))}".strip("-")
+                for hours in (day_info.get("working_hours") or [])
+                if isinstance(hours, dict) and (hours.get("from") or hours.get("to"))
             ]
             if intervals:
                 lines.append(f"{ru_days[day]}: {', '.join(intervals)}")
@@ -106,30 +118,22 @@ def build_twogis_cards(
     fallback_city: str = "",
     fallback_domain: str = "",
     source: str = "2gis",
-    max_cards: int = 5,
+    max_cards: int | None = 5,
 ) -> list[dict]:
-    """Возвращает список отдельных карточек-записей из ответа 2ГИС."""
+    """Return one record per valid source card in a 2GIS response."""
     collected_date = datetime.now(timezone.utc).strftime("%d.%m.%y")
-    items = ((payload or {}).get("result") or {}).get("items") or []
+    result = payload.get("result") if isinstance(payload, dict) else None
+    items = result.get("items", []) if isinstance(result, dict) else []
+    if not isinstance(items, list):
+        items = []
     clean_fallback_domain = _clean_text(fallback_domain).lower().removeprefix("www.").split("/")[0]
 
     if not items:
-        return [
-            {
-                "название": _clean_text(company_name),
-                "собственный домен": clean_fallback_domain,
-                "адрес точки": "",
-                "город": _clean_text(fallback_city),
-                "график": "",
-                "услуги": "",
-                "URL": "",
-                "дата": collected_date,
-                "источник": source,
-            }
-        ]
+        logger.warning("В ответе 2ГИС нет элементов каталога")
+        return []
 
     cards = []
-    for item in items[:max_cards]:
+    for item in items:
         if not isinstance(item, dict):
             continue
 
@@ -137,10 +141,17 @@ def build_twogis_cards(
         domain = _extract_domain_from_contacts(item) or clean_fallback_domain
         item_id = _clean_text(item.get("id", ""))
         card_url = f"https://2gis.ru/firm/{item_id}" if item_id else ""
+        card_name = _clean_text(item.get("name", "")) or _clean_text(company_name)
+        if not item_id:
+            logger.warning("Пропуск карточки 2ГИС без id: невозможно сформировать прямой URL")
+            continue
+        if not card_name:
+            logger.warning("Пропуск карточки 2ГИС без названия")
+            continue
 
         cards.append(
             {
-                "название": _clean_text(item.get("name", "")) or _clean_text(company_name),
+                "название": card_name,
                 "собственный домен": domain,
                 "адрес точки": addr,
                 "город": city,
@@ -151,20 +162,12 @@ def build_twogis_cards(
                 "источник": source,
             }
         )
+        if max_cards is not None and len(cards) >= max_cards:
+            break
 
-    return cards or [
-        {
-            "название": _clean_text(company_name),
-            "собственный домен": clean_fallback_domain,
-            "адрес точки": "",
-            "город": _clean_text(fallback_city),
-            "график": "",
-            "услуги": "",
-            "URL": "",
-            "дата": collected_date,
-            "источник": source,
-        }
-    ]
+    if not cards:
+        logger.warning("В ответе 2ГИС не найдено валидных карточек с id для URL")
+    return cards
 
 
 def fetch_twogis_cards(

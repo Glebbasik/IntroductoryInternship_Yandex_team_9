@@ -26,6 +26,8 @@ def save_raw_response(company_id, source, result):
         "http_status": result["http_status"],
         "raw_content": result["raw_content"],
     }
+    if "json_data" in result:
+        raw_data["json_data"] = result["json_data"]
 
     temp_path = file_path.with_suffix(".tmp")
 

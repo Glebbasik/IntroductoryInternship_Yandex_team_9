@@ -40,6 +40,7 @@ env/
 data/raw/*.csv
 data/raw/*.json
 data/raw/*.html
+!data/raw/sample_*.json
 data/processed/*.csv
 data/processed/*.json
 
@@ -51,7 +52,7 @@ htmlcov/
 
 # Logs
 *.log
-logs/
+logs/*.log
 
 # OS
 .DS_Store

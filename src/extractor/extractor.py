@@ -1,9 +1,306 @@
+import hashlib
 import json
+import logging
 import re
+from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
+
+from src.collector.twogis import build_twogis_cards
+
+logger = logging.getLogger(__name__)
+
+
+def build_card_key(company_id: str, source: str, url: str) -> str:
+    """Build a stable key from the organization, source, and source-card URL."""
+    identity = "\0".join([company_id, source, url]).encode("utf-8")
+    return hashlib.sha256(identity).hexdigest()
+
+
+CATALOG_DOMAINS = frozenset(
+    {
+        "2gis.ru",
+        "2gis.com",
+        "yandex.ru",
+        "yandex.com",
+        "ya.ru",
+        "zoon.ru",
+        "zoon.com",
+        "vk.com",
+        "vk.ru",
+        "ok.ru",
+        "t.me",
+        "telegram.me",
+        "telegram.org",
+        "wa.me",
+        "whatsapp.com",
+        "instagram.com",
+        "facebook.com",
+        "fb.com",
+        "youtube.com",
+        "youtu.be",
+        "google.com",
+        "tripadvisor.com",
+        "tripadvisor.ru",
+        "yell.ru",
+        "flamp.ru",
+    }
+)
+
+
+@dataclass
+class ExtractedCard:
+    company_id: str
+    source: str
+    raw_file: str
+    name: str
+    own_domain: str | None
+    address: str
+    city: str
+    schedule: str
+    services: str
+    url: str
+    scraped_at: datetime
+
+
+def normalize_domain(value: str | None) -> str:
+    if not value:
+        return ""
+    target = value.strip()
+    if not target:
+        return ""
+    if "://" not in target:
+        target = f"https://{target}"
+    host = urlparse(target).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host.split(":")[0]
+
+
+def is_catalog_domain(domain: str | None) -> bool:
+    if not domain:
+        return False
+    host = domain.lower()
+    return any(host == cat or host.endswith(f".{cat}") for cat in CATALOG_DOMAINS)
+
+
+def resolve_own_domain(extracted_domain: str | None, fallback_domain: str | None) -> str | None:
+    candidate = normalize_domain(extracted_domain)
+    if candidate and not is_catalog_domain(candidate):
+        return candidate
+
+    fallback = normalize_domain(fallback_domain)
+    if fallback and not is_catalog_domain(fallback):
+        logger.debug(
+            "Домен '%s' заменён на домен компании '%s'", candidate or extracted_domain, fallback
+        )
+        return fallback
+
+    if candidate or fallback:
+        logger.warning(
+            "Отброшен домен каталога '%s' (нет собственного домена компании)", candidate or fallback
+        )
+    return None
+
+
+def parse_scraped_at(fetched_at: str | None) -> datetime:
+    if fetched_at:
+        try:
+            parsed = datetime.fromisoformat(fetched_at)
+            if parsed.tzinfo is None:
+                return parsed.replace(tzinfo=timezone.utc)
+            return parsed
+        except (TypeError, ValueError):
+            logger.warning(
+                "Некорректный формат fetched_at='%s', используется текущее время UTC",
+                fetched_at,
+            )
+    return datetime.now(timezone.utc)
+
+
+def parse_raw_response(
+    raw_data: dict,
+    company: dict | None = None,
+    file_path: Path | None = None,
+) -> list[ExtractedCard]:
+    path_label = str(file_path) if file_path else "<memory>"
+    source_label = str(raw_data.get("source") or "unknown")
+    status = raw_data.get("http_status")
+    raw_content = raw_data.get("raw_content")
+
+    if isinstance(status, bool) or not isinstance(status, int) or not 200 <= status < 300:
+        logger.warning(
+            "Пропуск файла %s company_id=%s source=%s: HTTP %s",
+            path_label,
+            raw_data.get("company_id"),
+            source_label,
+            status,
+        )
+        return []
+
+    if not raw_content:
+        logger.warning(
+            "Пропуск файла %s company_id=%s source=%s: пустой raw_content",
+            path_label,
+            raw_data.get("company_id"),
+            source_label,
+        )
+        return []
+
+    company_id = str(raw_data.get("company_id") or "").strip()
+    source = str(raw_data.get("source") or "").strip()
+    if not company_id or not source:
+        logger.error(
+            "Пропуск файла %s без company_id или source: company_id=%r source=%r",
+            path_label,
+            raw_data.get("company_id"),
+            raw_data.get("source"),
+        )
+        return []
+    scraped_at = parse_scraped_at(raw_data.get("fetched_at"))
+
+    company = company or {}
+    fallback_name = company.get("name", "")
+    fallback_city = company.get("city", "")
+    fallback_domain = company.get("website", "")
+
+    request_url = str(raw_data.get("url") or "")
+    is_twogis = source == "2gis" or request_url.startswith("2gis://")
+
+    if is_twogis:
+        try:
+            payload = json.loads(raw_content)
+        except (json.JSONDecodeError, TypeError) as err:
+            logger.error(
+                "Ошибка разбора файла %s source=%s company_id=%s: %s",
+                path_label,
+                source,
+                company_id,
+                err,
+            )
+            return []
+
+        records = build_twogis_cards(
+            payload,
+            company_name=fallback_name,
+            fallback_city=fallback_city,
+            fallback_domain=fallback_domain,
+            source=source or "2gis",
+            max_cards=None,
+        )
+    else:
+        page_url = str(raw_data.get("final_url") or request_url)
+        records = [
+            extract_from_html(
+                html=raw_content,
+                page_url=page_url,
+                city=fallback_city,
+                fallback_domain=fallback_domain,
+                fallback_name=fallback_name,
+                source=source or "official_website",
+            )
+        ]
+
+    cards: list[ExtractedCard] = []
+    for record in records:
+        url = (record.get("URL") or "").strip()
+        if not url:
+            logger.warning(
+                "Пропуск карточки в файле %s company_id=%s source=%s без прямого URL",
+                path_label,
+                company_id,
+                source,
+            )
+            continue
+
+        name = str(record.get("название") or fallback_name).strip()
+        if not name:
+            logger.warning(
+                "Пропуск карточки в файле %s source=%s company_id=%s без названия",
+                path_label,
+                source,
+                company_id,
+            )
+            continue
+
+        address = str(record.get("адрес точки") or "").strip()
+        if not is_twogis and (not address or " | " in address):
+            logger.warning(
+                "Адрес в файле %s source=%s company_id=%s неоднозначен; "
+                "сохраняю одну карточку страницы без разбиения на филиалы",
+                path_label,
+                source,
+                company_id,
+            )
+
+        cards.append(
+            ExtractedCard(
+                company_id=company_id,
+                source=str(record.get("источник") or source).strip(),
+                raw_file=str(file_path) if file_path else "",
+                name=name,
+                own_domain=resolve_own_domain(record.get("собственный домен"), fallback_domain),
+                address=address,
+                city=str(record.get("город") or "").strip(),
+                schedule=str(record.get("график") or "").strip(),
+                services=str(record.get("услуги") or "").strip(),
+                url=url,
+                scraped_at=scraped_at,
+            )
+        )
+
+    return cards
+
+
+def parse_raw_file(file_path: Path, companies: dict[str, dict]) -> list[ExtractedCard]:
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            raw_data = json.load(file)
+    except (OSError, json.JSONDecodeError) as err:
+        logger.error(
+            "Не удалось прочитать файл %s source=unknown: %s",
+            file_path,
+            err,
+        )
+        return []
+
+    if not isinstance(raw_data, dict):
+        logger.error(
+            "Файл %s source=unknown не содержит JSON-объект",
+            file_path,
+        )
+        return []
+
+    company_id = str(raw_data.get("company_id") or "").strip()
+    company = companies.get(company_id)
+    if company is None:
+        logger.warning(
+            "В файле %s source=%s company_id=%s не найден в companies.csv",
+            file_path,
+            raw_data.get("source", "unknown"),
+            company_id,
+        )
+
+    try:
+        cards = parse_raw_response(raw_data, company, file_path)
+        if not cards:
+            logger.warning(
+                "В файле %s source=%s не найдено пригодных карточек",
+                file_path,
+                raw_data.get("source", "unknown"),
+            )
+        return cards
+    except Exception:
+        logger.exception(
+            "Ошибка разбора файла %s (source=%s)",
+            file_path,
+            raw_data.get("source", "unknown"),
+        )
+        return []
+
 
 CODE_GARBAGE_PATTERN = re.compile(
     r"(?:window\.|function\s*\(|var\s+|const\s+|let\s+|@media\s|document\.|gtag\(|ym\()",
