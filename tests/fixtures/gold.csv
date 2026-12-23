@@ -1,0 +1,16 @@
+left_id,right_id,expected_label,reason
+https://starfitclub.ru/,https://2gis.ru/firm/70000001059508759,duplicate,"Совпадают название, домен и адрес: проспект Ветеранов, 167 к1."
+https://www.sever-crossbox.ru/,https://2gis.ru/firm/70000001019198709,duplicate,"Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен."
+https://nonstop.fitness/,https://2gis.ru/firm/70000001045732796,duplicate,"Совпадают название NonStop Fitness, домен и адрес Большая Зеленина, 24."
+https://susanin-fitness.ru/,https://2gis.ru/firm/70000001021256297,duplicate,"Совпадает домен Susanin и адрес Фёдора Абрамова, 8."
+https://trendfitness.ru/,https://2gis.ru/firm/70000001033142531,duplicate,"Совпадают название Тренд Фитнес, домен и адрес Меркурьева, 7."
+https://2gis.ru/firm/5348553839042184,https://2gis.ru/firm/70000001075705456,different_branch,"Одна сеть A-Fitness, но Кондратьевский, 64 к6 и Авиаконструкторов, 54 ст1."
+https://2gis.ru/firm/70000001102930034,https://2gis.ru/firm/70000001036713293,different_branch,"Одна сеть Crocus Fitness; Юрия Гагарина, 8 и Владимирский, 19."
+https://2gis.ru/firm/70000001088950488,https://2gis.ru/firm/70000001103163109,different_branch,"Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3."
+https://2gis.ru/firm/70000001007314278,https://2gis.ru/firm/5348552841828993,different_branch,"Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2."
+https://2gis.ru/firm/70000001019198709,https://2gis.ru/firm/70000001097020086,different_company,Спортивный клуб на Цветочной и кафе-столовая на Богородской: разные категории и адреса; общий домен не доказательство связи.
+https://2gis.ru/firm/70000001006324926,https://2gis.ru/firm/70000001105537332,different_company,Парус: фитнес-клуб на Парадной и ресторан на Синопской; разные объекты.
+https://2gis.ru/firm/70000001047758543,https://2gis.ru/firm/5348552840015391,different_company,ProFit: фитнес-студия на Варшавской и бухгалтерско-юридическая компания на Энгельса; разные объекты.
+https://2gis.ru/firm/70000001036713293,https://2gis.ru/firm/70000001080950400,uncertain,"Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу."
+https://fitstationclub.ru/,https://2gis.ru/firm/70000001033534517,uncertain,"У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1."
+https://urbanfitclub.ru/,https://2gis.ru/firm/70000001114227304,uncertain,"У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика."
