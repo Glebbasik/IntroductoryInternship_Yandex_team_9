@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD field in .env}
       POSTGRES_DB: ${POSTGRES_DB:?Define POSTGRES_DB field in .env}
     ports:
-      - "5430:5432"
+      - "127.0.0.1:5430:5432"
     volumes:
       - ./pgdata:/var/lib/postgresql/data
     healthcheck:

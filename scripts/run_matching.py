@@ -244,18 +244,21 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
             "review.jsonl", "unverified.jsonl", "issues.jsonl", "evaluation.json",
         )
     ] + [report_path]
+    partial = output / "decisions.partial.jsonl"
+    if live:
+        artifacts.append(partial)
     all_outputs = artifacts + [target]
     for index, artifact in enumerate(all_outputs):
         if any(same_file(artifact, other) for other in all_outputs[index + 1:]):
             raise ValueError(f"Выходные пути совпадают: {artifact}")
     protected = [csv_path] + ([Path(gold_path)] if gold_path else [])
+    if any(same_file(path, target) for path in protected):
+        raise ValueError("Файл решений совпадает с исходным CSV или gold")
     if decisions_path is not None:
         protected.append(decisions_path)
     for path in protected:
         if any(same_file(path, artifact) for artifact in artifacts):
             raise ValueError(f"Входной файл совпадает с выходным: {path}")
-    if any(same_file(path, target) for path in protected if path != decisions_path):
-        raise ValueError("Файл решений совпадает с исходным CSV или gold")
 
     cards, issues = prepare_input(csv_path)
     pairs = build_pairs(cards)
@@ -273,21 +276,16 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         source = "Локальная модель Ollama (режим --live)"
 
     output.mkdir(parents=True, exist_ok=True)
-    write_jsonl(output / "cards.jsonl", cards)
-    write_jsonl(output / "pairs.jsonl", requests)
-    write_jsonl(output / "issues.jsonl", issues)
-    live_failed = False
     if live:
         from src.matcher.model import ModelError
 
-        # Do not let stale output masquerade as answers from this execution.
-        target.write_text("", encoding="utf-8")
+        # До полного прогона оставляем предыдущий файл решений доступным для replay.
         try:
-            classify_pairs(cards, pairs, target)
+            classify_pairs(cards, pairs, partial)
         except ModelError as error:
-            logger.error("Классификация не завершена: %s", error)
-            live_failed = True
-        decisions = validate_decisions(decode_jsonl(target.read_bytes()), cards, pairs)
+            logger.error("Не удалось запустить классификацию: %s", error)
+            return 1
+        decisions = validate_decisions(decode_jsonl(partial.read_bytes()), cards, pairs)
     elif not same_file(decisions_path, target):
         # Never rewrite the input file, including replay from canonical output.
         # External legacy decisions are saved using canonical URL IDs.
@@ -296,12 +294,21 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         else:
             target.write_bytes(original_bytes)
 
+    write_jsonl(output / "cards.jsonl", cards)
+    write_jsonl(output / "pairs.jsonl", requests)
+    write_jsonl(output / "issues.jsonl", issues)
     components, graph_review = build_components(cards, decisions)
     members = [card_id for group in components for card_id in group["card_ids"]]
     if len(members) != len(cards) or set(members) != {card["card_id"] for card in cards}:
         raise ValueError("Компоненты не являются разбиением подготовленных карточек")
 
     review, unverified = build_review(cards, pairs, decisions, graph_review, gold)
+    if live:
+        if unverified:
+            source += f". Неполный запуск, ответы сохранены в {partial}"
+            logger.warning("Неполный запуск. Ответы сохранены в %s", partial)
+        else:
+            partial.replace(target)
     write_components(output / "components.csv", components)
     write_jsonl(output / "review.jsonl", review)
     write_jsonl(output / "unverified.jsonl", unverified)
@@ -327,7 +334,7 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     report_path.write_text(report, encoding="utf-8")
     print(f"Карточек: {len(cards)}, кандидатов: {len(pairs)}, компонент: {len(components)}")
     print(f"Непроверенных пар: {len(unverified)}. Отчёт: {report_path}")
-    return 1 if live_failed or (live and unverified) else 0
+    return 1 if live and unverified else 0
 
 
 def main(argv=None):

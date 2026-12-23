@@ -28,9 +28,6 @@ def migrate_company_cards() -> None:
         columns = {column["name"]: column for column in inspector.get_columns(table_name)}
         constraints = inspector.get_unique_constraints(table_name)
         unique_names = {constraint["name"] for constraint in constraints}
-        table_has_rows = connection.execute(
-            text(f'SELECT EXISTS (SELECT 1 FROM "{table_name}")')
-        ).scalar_one()
         if "id" not in columns:
             legacy_primary_key_names = {
                 "company_cards_pkey",
@@ -53,7 +50,7 @@ def migrate_company_cards() -> None:
                     "структура таблицы не изменена"
                 )
             old_primary_key = primary_key.get("name")
-            if old_primary_key and table_has_rows:
+            if old_primary_key:
                 connection.execute(
                     text(f'ALTER TABLE "{table_name}" DROP CONSTRAINT "{old_primary_key}"')
                 )
@@ -123,6 +120,8 @@ def migrate_company_cards() -> None:
 
         company_id_type = str(columns["company_id"]["type"]).upper()
         if "CHAR" not in company_id_type and "TEXT" not in company_id_type:
+            # В старой схеме SERIAL генерировал ID организации вместо ID карточки.
+            connection.execute(text('ALTER TABLE company_cards ALTER COLUMN company_id DROP DEFAULT'))
             connection.execute(
                 text(
                     f'ALTER TABLE "{table_name}" ALTER COLUMN company_id '

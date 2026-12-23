@@ -4,6 +4,7 @@ from .evaluate import evaluate, load_gold
 
 MODEL_TO_GOLD = {
     "same_branch": "duplicate",
+    "duplicate": "duplicate",
     "uncertain": "uncertain",
     "same_location": "duplicate",
     "different_branch": "different_branch",

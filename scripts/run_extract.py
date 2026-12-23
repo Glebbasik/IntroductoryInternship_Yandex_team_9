@@ -5,7 +5,6 @@ from sqlalchemy.dialects.postgresql import insert
 
 from scripts.run_fetch import load_companies
 from src.db.models import CompanyCards
-from src.db.session import SessionLocal
 from src.extractor.extractor import ExtractedCard, build_card_key, parse_raw_file
 
 RAW_DIR = Path("data/raw")
@@ -85,6 +84,8 @@ def collect_cards(raw_dir: Path, companies: dict[str, dict]) -> tuple[list[dict]
 def insert_cards(rows: list[dict]) -> int:
     if not rows:
         return 0
+
+    from src.db.session import SessionLocal
 
     inserted_total = 0
     with SessionLocal() as session:

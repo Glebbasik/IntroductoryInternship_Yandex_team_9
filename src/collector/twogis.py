@@ -2,11 +2,11 @@ import json
 import logging
 import os
 from datetime import datetime, timezone
-from urllib.parse import urlparse
 
 import requests
 
 from src.collector.storage import _raw_file_path, is_url_saved
+from src.normalizer.domain import normalize_own_domain
 
 TWOGIS_ITEMS_URL = "https://catalog.api.2gis.ru/3.0/items"
 logger = logging.getLogger(__name__)
@@ -28,11 +28,9 @@ def _extract_domain_from_contacts(item: dict) -> str:
             if contact.get("type") == "website":
                 raw_url = _clean_text(contact.get("url") or contact.get("text") or "")
                 if raw_url:
-                    target = raw_url if "://" in raw_url else f"https://{raw_url}"
-                    host = urlparse(target).netloc.lower()
-                    if host.startswith("www."):
-                        host = host[4:]
-                    return host.split(":")[0]
+                    host = normalize_own_domain(raw_url)
+                    if host:
+                        return host
     return ""
 
 
@@ -44,8 +42,7 @@ def _extract_address_and_city(item: dict, fallback_city: str) -> tuple[str, str]
         if not isinstance(div, dict):
             continue
         if div.get("type") in ("city", "settlement") and div.get("name"):
-            if not city:
-                city = _clean_text(div["name"])
+            city = _clean_text(div["name"]) or city
             break
 
     address_obj = item.get("address") or {}
@@ -126,7 +123,7 @@ def build_twogis_cards(
     items = result.get("items", []) if isinstance(result, dict) else []
     if not isinstance(items, list):
         items = []
-    clean_fallback_domain = _clean_text(fallback_domain).lower().removeprefix("www.").split("/")[0]
+    clean_fallback_domain = normalize_own_domain(_clean_text(fallback_domain)) or ""
 
     if not items:
         logger.warning("В ответе 2ГИС нет элементов каталога")
@@ -213,17 +210,21 @@ def fetch_twogis_cards(
 
     raw_entry = {
         "url": cache_key_url,
-        "final_url": resp.url,
+        "final_url": TWOGIS_ITEMS_URL,  # resp.url содержит ключ API.
         "http_status": status,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
-        "raw_content": resp.text,
+        "raw_content": resp.text.replace(key, "[REDACTED]"),
         "json_data": None,
         "error": None if resp.ok else f"HTTP error: {status}",
     }
 
     if resp.ok:
         try:
-            payload = resp.json()
+            payload = json.loads(raw_entry["raw_content"])
+            result = payload.get("result") if isinstance(payload, dict) else None
+            if not isinstance(result, dict) or not isinstance(result.get("items"), list):
+                raw_entry["error"] = "Ответ 2ГИС не содержит список result.items"
+                return [], raw_entry
             raw_entry["json_data"] = payload
             cards = build_twogis_cards(
                 payload,

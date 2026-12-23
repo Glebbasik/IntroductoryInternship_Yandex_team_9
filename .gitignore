@@ -41,6 +41,7 @@ data/raw/*.csv
 data/raw/*.json
 data/raw/*.html
 !data/raw/sample_*.json
+data/processed/*.partial.jsonl
 data/processed/*.csv
 data/processed/*.json
 

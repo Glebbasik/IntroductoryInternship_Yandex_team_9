@@ -104,7 +104,7 @@ def parse_raw_response(
         )
         return []
 
-    if not raw_content:
+    if not isinstance(raw_content, str) or not raw_content.strip():
         logger.warning(
             "Пропуск файла %s company_id=%s source=%s: пустой raw_content",
             path_label,
@@ -222,7 +222,7 @@ def parse_raw_file(file_path: Path, companies: dict[str, dict]) -> list[Extracte
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             raw_data = json.load(file)
-    except (OSError, json.JSONDecodeError) as err:
+    except (OSError, ValueError) as err:
         logger.error(
             "Не удалось прочитать файл %s source=unknown: %s",
             file_path,

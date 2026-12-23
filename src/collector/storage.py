@@ -6,6 +6,8 @@ from pathlib import Path
 
 
 def _raw_file_path(company_id, url, source="official_website"):
+    if not company_id or "/" in company_id or "\\" in company_id or ":" in company_id:
+        raise ValueError("Недопустимый company_id для имени файла")
     key = f"{source}:{url}".encode("utf-8")
     url_hash = hashlib.sha256(key).hexdigest()
     filename = f"{company_id}_{url_hash}.json"
@@ -26,6 +28,8 @@ def save_raw_response(company_id, source, result):
         "http_status": result["http_status"],
         "raw_content": result["raw_content"],
     }
+    if result.get("error"):
+        raw_data["error"] = result["error"]
     if "json_data" in result:
         raw_data["json_data"] = result["json_data"]
 
@@ -48,6 +52,8 @@ def is_url_saved(company_id, url, source="official_website"):
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
+        if not isinstance(data, dict) or data.get("error") or data.get("source") != source:
+            return False
         required_fields = [
             "company_id",
             "source",
@@ -65,9 +71,18 @@ def is_url_saved(company_id, url, source="official_website"):
             return False
 
         status = data["http_status"]
-        return isinstance(status, int) and 200 <= status < 300 and data["raw_content"] is not None
+        content = data["raw_content"]
+        if not isinstance(status, int) or not 200 <= status < 300:
+            return False
+        if not isinstance(content, str) or not content.strip():
+            return False
+        if source == "2gis":
+            payload = json.loads(content)
+            result = payload.get("result") if isinstance(payload, dict) else None
+            return isinstance(result, dict) and isinstance(result.get("items"), list)
+        return True
 
-    except (json.JSONDecodeError, OSError, TypeError):
+    except (ValueError, OSError, TypeError):
         return False
 
 

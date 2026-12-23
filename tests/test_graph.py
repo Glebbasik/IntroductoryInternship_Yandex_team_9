@@ -138,3 +138,26 @@ def test_graph_script_includes_cards_without_candidates(tmp_path, monkeypatch):
     all_ids = [node for group in components for node in group["card_ids"]]
     assert sorted(all_ids) == sorted(card["card_id"] for card in load_cards(CSV_PATH))
     assert json.loads((tmp_path / "review.json").read_text(encoding="utf-8")) == []
+
+
+@pytest.mark.parametrize("address", [
+    "улица некрасова, 5", "улица марата, 6", "улица марата, 5 корпус 2",
+])
+def test_graph_blocks_address_conflicts_even_via_partial_address(address):
+    inputs = cards(1, 2, 3)
+    for card, value in zip(inputs, ["улица марата, 5 корпус 1", "улица марата, 5", address]):
+        card["norm"] = {"address": value}
+    groups, review = build_components(inputs, [decision(1, 2), decision(2, 3)])
+    assert [g["card_ids"] for g in groups] == [[1, 2], [3]]
+    assert review == [{"left_id": 2, "right_id": 3, "reason": "address_conflict"}]
+
+
+def test_error_does_not_merge_cards_or_create_a_ban():
+    links = [
+        {**decision(1, 2), "error": "timeout"},
+        {**decision(2, 3, "different_company"), "error": "timeout"},
+        decision(2, 3),
+    ]
+    groups, review = build_components(cards(1, 2, 3), links)
+    assert [g["card_ids"] for g in groups] == [[1], [2, 3]]
+    assert [row["reason"] for row in review] == ["model_error", "model_error"]

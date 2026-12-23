@@ -126,11 +126,13 @@ def process_twogis(company: dict, api_key: str) -> str:
 
         return "raw_saved"
     except Exception as err:
-        print("  [2GIS] Ошибка:", err)
+        # Текст сетевого исключения может включать URL с ключом API.
+        message = f"2GIS error: {type(err).__name__}"
+        print("  [2GIS] Ошибка:", message)
         log_error(
             company_id=company_id,
             url="",
-            error=f"2GIS error: {err}",
+            error=message,
             http_status=None,
             source=source,
         )

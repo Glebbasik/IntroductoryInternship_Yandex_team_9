@@ -89,3 +89,37 @@ def test_twogis_fetch_saves_response_without_writing_parsed_cards(tmp_path, monk
     assert status == "raw_saved"
     assert saved_data["json_data"]["result"]["items"][0]["id"] == "123"
     assert not (tmp_path / "data" / "extracted_websites.csv").exists()
+
+
+def test_catalog_error_does_not_expose_key_or_block_retry(tmp_path, monkeypatch, capsys):
+    from unittest.mock import Mock
+    import requests
+
+    monkeypatch.chdir(tmp_path)
+    secret = "example-secret-for-test"
+    company = {"company_id": "c01", "name": "Клуб", "city": "СПб"}
+    url = f"https://catalog.api.2gis.ru/3.0/items?key={secret}"
+    bad = Mock(status_code=200, ok=True, text="invalid", url=url)
+    good = Mock(status_code=200, ok=True, text='{"result":{"items":[]}}', url=url)
+    request = Mock(side_effect=[requests.ConnectionError(url), bad, good])
+    monkeypatch.setattr(requests, "get", request)
+    assert run_fetch.process_twogis(company, secret) == "failed"
+    assert run_fetch.process_twogis(company, secret) == "failed"
+    assert run_fetch.process_twogis(company, secret) == "raw_saved"
+    assert run_fetch.process_twogis(company, secret) == "raw_exists"
+    assert request.call_count == 3
+    assert secret not in capsys.readouterr().out
+    for path in (tmp_path / "data").rglob("*"):
+        if path.is_file():
+            assert secret not in path.read_text(encoding="utf-8")
+
+
+def test_catalog_city_takes_priority_and_full_website_is_parsed():
+    from src.collector.twogis import build_twogis_cards
+
+    payload = {"result": {"items": [{
+        "id": "123", "adm_div": [{"name": "Москва", "type": "city"}],
+    }]}}
+    card, = build_twogis_cards(payload, "Test", "СПб", "https://www.example.org/contacts")
+    assert card["город"] == "Москва"
+    assert card["собственный домен"] == "example.org"

@@ -93,6 +93,31 @@ class MatchingPipelineTests(unittest.TestCase):
             encoding="utf-8"
         ))["metrics"]["classification_accuracy"]["ratio"], 1)
 
+    def test_live_startup_failure_preserves_previous_results(self):
+        from src.matcher.model import ModelError
+
+        self.assertEqual(run_matching.main(self.args(self.saved)), 0)
+        previous = {p: p.read_bytes() for p in [*self.output.iterdir(), self.report]}
+        with patch("src.matcher.model.check_model", side_effect=ModelError("offline")):
+            self.assertEqual(run_matching.main(self.args(self.saved)[:-2] + ["--live"]), 1)
+        for path, data in previous.items():
+            self.assertEqual(path.read_bytes(), data)
+
+    def test_incomplete_run_keeps_both_files(self):
+        self.output.mkdir()
+        target = self.output / "decisions.jsonl"
+        target.write_bytes(self.saved.read_bytes())
+
+        def incomplete(cards, pairs, path):
+            run_matching.write_jsonl(path, [{**pairs[0], "label": "uncertain", "error": "timeout"}])
+
+        with patch.object(run_matching, "classify_pairs", side_effect=incomplete):
+            self.assertEqual(run_matching.main(self.args(self.saved)[:-2] + ["--live"]), 1)
+        self.assertEqual(target.read_bytes(), self.saved.read_bytes())
+        partial = self.output / "decisions.partial.jsonl"
+        self.assertEqual(json.loads(partial.read_text(encoding="utf-8"))["error"], "timeout")
+        self.assertIn(partial.name, self.report.read_text(encoding="utf-8"))
+
     def test_live_uses_classifier_adapter(self):
         def fake_classifier(cards, pairs, target):
             self.assertEqual(len(cards), 4)
