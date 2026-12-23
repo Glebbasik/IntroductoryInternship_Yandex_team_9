@@ -16,3 +16,30 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=http://127.0.0.1:11434 ollama list >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ollama-init:
+    image: ollama/ollama:0.40.25
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        ollama show qwen3:4b >/dev/null 2>&1 || exec ollama pull qwen3:4b
+
+volumes:
+  ollama-data:
