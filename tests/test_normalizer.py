@@ -62,7 +62,26 @@ def test_domains_keep_distinct_sites_and_unify_idn():
 
 def test_city_variants():
     city = " СПб | г. Санкт-Петербург | Санкт-Петербург | санкт петербург | г.Мурино "
-    assert normalize_card({"city": city})["norm"]["city"] == "санкт-петербург | мурино"
+    result = normalize_card({"city": city})
+    assert result["raw"]["city"] == city
+    assert result["norm"]["city"] == "санкт-петербург"
+
+
+@pytest.mark.parametrize("city", ["Москва", "МСК", "г. Мурино", "Казань | Тула", "Санкт-Петербургский"])
+def test_other_city_is_skipped(city):
+    assert normalize_card({"city": city, "address": "ул. Седова, 11"}) is None
+
+
+@pytest.mark.parametrize("city", ["СПб", "город Санкт-Петербург", "Россия, г. Санкт-Петербург"])
+def test_city_without_address_is_kept(city):
+    result = normalize_card({"город": city})
+    assert result["norm"]["city"] == "санкт-петербург"
+    assert result["flags"] == ["missing_address"]
+
+
+@pytest.mark.parametrize("address", ["г. Мурино, ул. Шувалова, 6", "Казань, ул. Седова, 11"])
+def test_search_city_does_not_override_an_explicit_foreign_address(address):
+    assert normalize_card({"city": "СПб", "address": address}) is None
 
 
 @pytest.mark.parametrize(("address", "expected"), [
@@ -97,7 +116,9 @@ def test_same_street_in_different_cities():
         "city": "Москва | СПб",
         "address": "Москва, ул. Седова, 11 | Санкт-Петербург, ул. Седова, 11",
     })
-    assert result["flags"] == ["multiple_addresses"]
+    assert "Москва" in result["raw"]["address"]
+    assert result["norm"]["address"] == "улица седова, 11"
+    assert result["flags"] == []
 
 
 @pytest.mark.parametrize("empty", [None, "", "   ", " |  | "])
@@ -114,8 +135,13 @@ def test_current_export_and_idempotence():
         rows = list(csv.DictReader(file))
     assert len(rows) == 148
     websites = {}
+    skipped = []
     for row in rows:
         result = normalize_card(row)
+        if result is None:
+            skipped.append((row["company_id"], row["источник"]))
+            continue
+        assert result["norm"]["city"] == "санкт-петербург"
         assert result["raw"] == {
             "name": row["название"], "city": row["город"],
             "own_domain": row["собственный домен"], "address": row["адрес точки"],
@@ -127,10 +153,13 @@ def test_current_export_and_idempotence():
         if row["источник"] == "official_website":
             websites[row["company_id"]] = result
 
+    assert skipped == [("c02", "official_website")]
     assert websites["c05"]["norm"]["address"] == "улица седова, 11"
     assert websites["c05"]["flags"] == []
     assert websites["c22"]["norm"]["address"] == "улица меркурьева, 7"
     assert websites["c17"]["flags"] == []
     assert websites["c01"]["flags"] == ["multiple_addresses"]
     assert "улица марата, 5/21" in websites["c01"]["norm"]["address"]
+    assert "мурино" not in websites["c01"]["norm"]["address"]
+    assert "балашиха" not in websites["c01"]["norm"]["address"]
     assert websites["c03"]["flags"] == ["missing_address"]

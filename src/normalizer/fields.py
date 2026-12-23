@@ -1,5 +1,7 @@
 import re
 
+SPB = "санкт-петербург"
+
 _PUNCTUATION = str.maketrans({
     **dict.fromkeys("«»“”„‟", '"'),
     **dict.fromkeys("‘’`", "'"),
@@ -18,9 +20,10 @@ def normalize_name(value: str) -> str:
 
 
 def normalize_city(value: str) -> str:
-    city = re.sub(r"^(?:город\b|г\.|г\s)\s*", "", _clean(value)).strip(" .,")
-    if city in {"спб", "с-пб", "с.-петербург", "санкт петербург", "санкт-петербург"}:
-        return "санкт-петербург"
+    city = re.sub(r"^россия\s*,\s*", "", _clean(value))
+    city = re.sub(r"^(?:город\b|г\.|г\s)\s*", "", city).strip(" .,")
+    if city in {"спб", "с-пб", "с.-петербург", "с-петербург", "санкт петербург", SPB}:
+        return SPB
     if city == "мск":
         return "москва"
     return city
@@ -40,8 +43,21 @@ _PARTS = (
 )
 
 
+def is_other_city_address(value: str, cities: list[str]) -> bool:
+    """Город в адресе может расходиться с городом поиска, подставленным парсером."""
+    text = re.sub(r"^россия\s*,\s*", "", _clean(value))
+    prefix, comma, rest = text.partition(",")
+    city = normalize_city(prefix)
+    if not comma or not rest.strip() or city == SPB:
+        return False
+    # «Казань, ул. Седова, 11» содержит город даже без маркера «г.».
+    first_word = rest.split()[0].rstrip(".")
+    street_follows = first_word in _STREET_TYPES or first_word in _STREET_WORDS
+    return city in cities or street_follows or bool(re.match(r"^(?:город\b|г\.|г\s)", prefix))
+
+
 def normalize_address(value: str, cities: list[str]) -> str:
-    text = _clean(value)
+    text = re.sub(r"^россия\s*,\s*", "", _clean(value))
     prefix, comma, rest = text.partition(",")
     city = normalize_city(prefix)
     if comma and rest.strip() and city in cities:
