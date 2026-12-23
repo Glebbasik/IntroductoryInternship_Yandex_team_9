@@ -1,0 +1,223 @@
+{
+  "metrics": {
+    "duplicate_candidate_recall": {
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "display": "5/5 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "ratio": 1.0,
+      "display": "3/3 (100.0%)"
+    },
+    "uncertain_answers": {
+      "numerator": 0,
+      "denominator": 3,
+      "ratio": 0.0,
+      "display": "0/3 (0.0%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    },
+    "missed_duplicates": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    }
+  },
+  "counts": {
+    "gold_pairs": 15,
+    "candidate_pairs": 296,
+    "gold_candidates": 15,
+    "classified_gold_pairs": 3,
+    "unanswered_gold_candidates": 12,
+    "ambiguous_gold_pairs": 3,
+    "uncheckable_component_pairs": 0
+  },
+  "stages": {
+    "classification_available": true,
+    "components_available": false
+  },
+  "errors": [],
+  "ambiguous": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001036713293",
+      "right_id": "https://2gis.ru/firm/70000001080950400",
+      "expected": "uncertain",
+      "actual": null,
+      "stage": "ambiguous",
+      "reason": "Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу.",
+      "selected": true,
+      "same_component": null
+    },
+    {
+      "left_id": "https://fitstationclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001033534517",
+      "expected": "uncertain",
+      "actual": null,
+      "stage": "ambiguous",
+      "reason": "У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1.",
+      "selected": true,
+      "same_component": null
+    },
+    {
+      "left_id": "https://urbanfitclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "expected": "uncertain",
+      "actual": null,
+      "stage": "ambiguous",
+      "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.",
+      "selected": true,
+      "same_component": null
+    }
+  ],
+  "unanswered": [
+    {
+      "left_id": "https://www.sever-crossbox.ru/",
+      "right_id": "https://2gis.ru/firm/70000001019198709",
+      "expected": "duplicate",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен."
+    },
+    {
+      "left_id": "https://nonstop.fitness/",
+      "right_id": "https://2gis.ru/firm/70000001045732796",
+      "expected": "duplicate",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Совпадают название NonStop Fitness, домен и адрес Большая Зеленина, 24."
+    },
+    {
+      "left_id": "https://susanin-fitness.ru/",
+      "right_id": "https://2gis.ru/firm/70000001021256297",
+      "expected": "duplicate",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Совпадает домен Susanin и адрес Фёдора Абрамова, 8."
+    },
+    {
+      "left_id": "https://trendfitness.ru/",
+      "right_id": "https://2gis.ru/firm/70000001033142531",
+      "expected": "duplicate",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Совпадают название Тренд Фитнес, домен и адрес Меркурьева, 7."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001102930034",
+      "right_id": "https://2gis.ru/firm/70000001036713293",
+      "expected": "different_branch",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Одна сеть Crocus Fitness; Юрия Гагарина, 8 и Владимирский, 19."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "expected": "different_branch",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007314278",
+      "right_id": "https://2gis.ru/firm/5348552841828993",
+      "expected": "different_branch",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001006324926",
+      "right_id": "https://2gis.ru/firm/70000001105537332",
+      "expected": "different_company",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Парус: фитнес-клуб на Парадной и ресторан на Синопской; разные объекты."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001047758543",
+      "right_id": "https://2gis.ru/firm/5348552840015391",
+      "expected": "different_company",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "ProFit: фитнес-студия на Варшавской и бухгалтерско-юридическая компания на Энгельса; разные объекты."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001036713293",
+      "right_id": "https://2gis.ru/firm/70000001080950400",
+      "expected": "uncertain",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу."
+    },
+    {
+      "left_id": "https://fitstationclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001033534517",
+      "expected": "uncertain",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1."
+    },
+    {
+      "left_id": "https://urbanfitclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "expected": "uncertain",
+      "actual": "not_classified",
+      "stage": "classification",
+      "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика."
+    }
+  ],
+  "uncheckable_components": [],
+  "without_prompt_controls": {
+    "excluded_gold_pairs": 3,
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1.0,
+        "display": "4/4 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      },
+      "uncertain_answers": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      }
+    },
+    "counts": {
+      "gold_pairs": 12,
+      "candidate_pairs": 296,
+      "gold_candidates": 12,
+      "classified_gold_pairs": 0,
+      "unanswered_gold_candidates": 12,
+      "ambiguous_gold_pairs": 3,
+      "uncheckable_component_pairs": 0
+    }
+  }
+}

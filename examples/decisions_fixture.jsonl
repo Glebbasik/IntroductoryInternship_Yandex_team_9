@@ -1,0 +1,4 @@
+{"left_id":24,"right_id":128,"label":"same_branch","reason":"StarFitness, проспект Ветеранов, 167 корпус 1 в обеих карточках."}
+{"left_id":32,"right_id":33,"label":"different_branch","reason":"Два клуба A-Fitness на Кондратьевском и Авиаконструкторов."}
+{"left_id":44,"right_id":45,"label":"different_company","reason":"Под названием «Север» указаны спортклуб и кафе-столовая."}
+{"left_id":1,"right_id":32,"label":"uncertain","reason":"На общей странице сети несколько адресов, конкретный клуб не выделен."}

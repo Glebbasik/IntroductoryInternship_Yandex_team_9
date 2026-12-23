@@ -6,7 +6,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from itertools import combinations
 from math import comb
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from src.normalizer import NormalizedCard
 from src.normalizer.domain import is_catalog_domain
@@ -19,6 +19,9 @@ type CardId = int | str
 
 class PreparedCard(NormalizedCard):
     card_id: CardId
+    source: NotRequired[str | None]
+    services: NotRequired[str | list[str] | None]
+    url: NotRequired[str]
 
 
 class CandidatePair(TypedDict):

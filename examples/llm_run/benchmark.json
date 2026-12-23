@@ -1,0 +1,9 @@
+{
+  "model": "qwen3:4b",
+  "pairs": 10,
+  "errors": 0,
+  "elapsed_s": 296.494,
+  "mean_s": 29.649,
+  "total_pairs": 296,
+  "estimated_full_s": 8776.23
+}

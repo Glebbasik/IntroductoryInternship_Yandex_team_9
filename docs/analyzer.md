@@ -15,7 +15,7 @@
 
 Метка different_company означает разные объекты сопоставления, а не обязательно разные юридические лица.
 
-Адаптер `matcher_output.py` преобразует числовые идентификаторы matcher в URL, а метки same_location и unclear — в duplicate и uncertain соответственно.
+Адаптер `matcher_output.py` преобразует числовые идентификаторы matcher в URL, а same_branch в duplicate. Старые same_location и unclear также поддерживаются.
 
 ## Тесты
 
@@ -37,28 +37,10 @@ python -m scripts.run_candidates --classify all
 python -m scripts.run_graph
 ```
 
-Преобразование компонент в формат анализатора:
-
-```bash
-python - <<'PY'
-import json
-from pathlib import Path
-
-path = Path("output/graph/components.json")
-data = json.loads(path.read_text(encoding="utf-8"))
-groups = [component["card_ids"] for component in data]
-
-path.with_name("component_ids.json").write_text(
-    json.dumps(groups, ensure_ascii=False, indent=2),
-    encoding="utf-8",
-)
-PY
-```
-
 Итоговая оценка:
 
 ```bash
-python -m scripts.run_matcher_evaluation --predictions output/candidates/predictions.jsonl --components output/graph/component_ids.json
+python -m scripts.run_matcher_evaluation --predictions output/candidates/predictions.jsonl --components output/graph/components.json
 ```
 
 Отчёт сохраняется в `output/analyzer/matcher_report.json`.
@@ -81,7 +63,10 @@ python -m scripts.run_matcher_evaluation --predictions output/candidates/predict
 
 При пустом знаменателе выводится «нет данных». Неоднозначные эталонные пары рассматриваются отдельно.
 
-## Результаты реального прогона
+## Архивные результаты до задачи № 14
+
+Ниже приведены результаты прежней версии классификатора из исходного проекта.
+[Контрольные примеры и замер для новой версии](../examples/llm_run/README.md) находятся отдельно.
 
 Модель: Qwen3:4b, локальная Ollama.
 

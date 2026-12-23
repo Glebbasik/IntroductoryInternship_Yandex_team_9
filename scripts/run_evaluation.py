@@ -1,4 +1,4 @@
-"""Офлайн-проверка. Для запуска нужны prepare_cards и build_pairs из веток команды."""
+"""Офлайн-проверка решений с URL в качестве идентификаторов карточек."""
 
 import argparse
 import csv
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from src.analyzer import evaluate, load_gold
+from src.analyzer.matcher_output import decision_label
 
 
 def read_json(path):
@@ -35,7 +36,14 @@ def main():
         cards, _ = prepare_cards(csv.DictReader(file))
     gold = load_gold(args.gold, (card["card_id"] for card in cards))
     pairs = build_pairs(cards)
-    report = evaluate(gold, pairs, read_json(args.decisions), read_json(args.components))
+    decisions = read_json(args.decisions)
+    for row in decisions or []:
+        if row["label"] != "duplicate":
+            row["label"] = decision_label(row)
+    groups = read_json(args.components)
+    if groups is not None:
+        groups = [group["card_ids"] if isinstance(group, dict) else group for group in groups]
+    report = evaluate(gold, pairs, decisions, groups)
     labels = {
         "duplicate_candidate_recall": "Дубли, прошедшие отбор",
         "classification_accuracy": "Точность классификации (однозначные пары)",

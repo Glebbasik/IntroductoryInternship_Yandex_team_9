@@ -3,12 +3,22 @@
 from .evaluate import evaluate, load_gold
 
 MODEL_TO_GOLD = {
+    "same_branch": "duplicate",
+    "uncertain": "uncertain",
     "same_location": "duplicate",
     "different_branch": "different_branch",
     "different_company": "different_company",
     "unclear": "uncertain",
     None: None,
 }
+
+
+def decision_label(row):
+    """Техническая ошибка не считается сомнением модели при оценке качества."""
+    label = row["label"]
+    if label not in MODEL_TO_GOLD:
+        raise ValueError(f"Неизвестная метка модели: {label!r}")
+    return None if row.get("error") else MODEL_TO_GOLD[label]
 
 
 def _pair_key(row):
@@ -27,7 +37,7 @@ def evaluate_matcher(
 
     cards: complete output of scripts.run_candidates.load_cards.
     requests: all candidate request records, including nested left/right cards.
-    predictions: current model decisions with numeric IDs and original labels.
+    predictions: current model decisions with numeric or URL IDs and original labels.
     components: optionally, lists of IDs from the same matcher snapshot.
     prompt_controls: pairs of URLs used to tune the prompt.
     """
@@ -63,21 +73,22 @@ def evaluate_matcher(
     if predictions is not None:
         decisions = []
         for row in predictions:
-            label = row["label"]
-            if label not in MODEL_TO_GOLD:
-                raise ValueError(f"Неизвестная метка модели: {label!r}")
             converted = convert_pair(row)
-            converted["label"] = MODEL_TO_GOLD[label]
+            converted["label"] = decision_label(row)
             decisions.append(converted)
+            raw_answer = row.get("model_answer", row)
             original[_pair_key(converted)] = {
-                "model_label": label,
+                "model_label": raw_answer["label"],
                 "model_error": row.get("error"),
+                "model_reason": raw_answer.get("reason"),
             }
 
-    groups = (
-        [[by_id[card_id]["url"] for card_id in group] for group in components]
-        if components is not None else None
-    )
+    groups = None
+    if components is not None:
+        groups = []
+        for group in components:
+            ids = group["card_ids"] if isinstance(group, dict) else group
+            groups.append([by_id[card_id]["url"] for card_id in ids])
     report = evaluate(gold, pairs, decisions, groups)
     # Сохраняем исходную модельную метку в диагностике, включая ошибки API.
     for field in ("errors", "ambiguous", "unanswered"):

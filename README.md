@@ -2,6 +2,16 @@
 
 Учебный проект для сбора и сопоставления карточек компаний, поиска дублей и различения филиалов. Предусмотрены отдельные модули для сбора и нормализации данных, сопоставления карточек, анализа связей и визуализации результатов.
 
+## Проверка задачи № 14 без сервиса модели
+
+[Результаты на реальных карточках и замер времени](examples/llm_run/README.md) входят в проект. Для демонстрации графа установите зависимости командой `poetry install` и выполните из корня проекта
+
+```bash
+poetry run python -m scripts.run_graph --predictions examples/llm_run/sample_predictions.jsonl --output output/sample_graph
+```
+
+В демонстрации используются только три решения. Файл `examples/decisions_fixture.jsonl` содержит отдельно подготовленные тестовые примеры всех четырёх меток. Для проверки работы модели перейдите к [настройке Ollama](#локальная-модель-ollama).
+
 ## Как запустить
 
 Из корня проекта установите зависимости:
@@ -40,43 +50,47 @@ poetry run python -m scripts.init_db
 
 ### Локальная модель Ollama
 
-Скопируйте настройки `LLM_BASE_URL` и `LLM_MODEL` из `.env.example` в `.env`, если он был создан раньше. Из корня проекта запустите Ollama и дождитесь загрузки модели:
+Для проверки на готовой выгрузке достаточно Python с зависимостями проекта, файла `.env` и сервиса модели. Если `.env` уже есть, добавьте недостающие параметры из `.env.example`. Значение `LLM_TIMEOUT` задаётся в секундах.
+
+```dotenv
+LLM_BASE_URL=http://127.0.0.1:11434/v1
+LLM_MODEL=qwen3:4b
+LLM_TIMEOUT=180
+```
+
+Запустите из корня проекта. При первой загрузке `ollama-init` скачает модель в том `ollama-data`.
 
 ```bash
 docker compose up -d ollama ollama-init
 docker compose wait ollama-init
+poetry run python -m scripts.check_llm
 ```
 
-`ollama-init` скачивает `qwen3:4b` при первом запуске. Веса сохраняются в томе `ollama-data`.
-
-Проверьте, что модель отвечает:
+Проверка запрашивает список моделей и отправляет реальную пару StarFitness. Если сервис недоступен или модели нет в списке, скрипт укажет причину. Для проверки HTTP вручную с настройками по умолчанию можно отправить сокращённый пример.
 
 ```bash
-curl -fsS http://127.0.0.1:11434/v1/chat/completions \
+curl -fsS --max-time 180 http://127.0.0.1:11434/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"qwen3:4b","messages":[{"role":"user","content":"Сколько будет 17 умножить на 23?"}],"stream":false}'
+  -d '{"model":"qwen3:4b","stream":false,"temperature":0,"reasoning_effort":"none","response_format":{"type":"json_object"},"messages":[{"role":"system","content":"Сравни точки и верни JSON с label (same_branch, different_branch, different_company, uncertain) и кратким reason на русском."},{"role":"user","content":"StarFitness, СПб, проспект Ветеранов 167 к. 1 и Star-Fitness, Санкт-Петербург, проспект Ветеранов, 167 корпус 1"}]}'
 ```
 
-Текст ответа находится в `choices[0].message.content`. Офлайн-парсер `scripts/run_extract.py` работает отдельно от модели.
+Текст ответа находится в `choices[0].message.content`. Полный запрос со схемой JSON формирует `src/matcher/model.py`.
 
-Для [сопоставления карточек из CSV](src/matcher/README.md) запустите сначала три контрольные пары, затем всех кандидатов. Второй запуск использует сохранённые ответы первого.
+### Классификация и граф
+
+Для [классификации пар из CSV](src/matcher/README.md) выполните команды по порядку. Пробные запуски можно пропустить. Они создают отдельные файлы и сохраняют успешные решения для общего прогона.
 
 ```bash
 poetry run python -m scripts.run_candidates --classify sample
+poetry run python -m scripts.run_candidates --classify benchmark
 poetry run python -m scripts.run_candidates --classify all
-```
-
-Результаты появятся в `output/candidates/sample_predictions.jsonl` и `output/candidates/predictions.jsonl`. Без `--classify` скрипт только отбирает пары и работает без Ollama.
-
-### Группировка карточек по филиалам
-
-После полного прогона модели выполните
-
-```bash
 poetry run python -m scripts.run_graph
+poetry run python -m scripts.run_matcher_evaluation --predictions output/candidates/predictions.jsonl --components output/graph/components.json
 ```
 
-Скрипт читает сохранённые решения, собирает [компоненты графа](src/graph/README.md) и записывает группы в `output/graph/components.json`, а спорные связи в `output/graph/review.json`. Повторный запуск Ollama не требуется.
+В `output/candidates/` появятся ответы на три контрольные пары, замер первых десяти пар с прогнозом в `benchmark.json` и полный файл `predictions.jsonl`. В `output/graph/` сохраняются [компоненты и спорные связи](src/graph/README.md). Для повторной сборки графа достаточно команды `poetry run python -m scripts.run_graph` и тех же исходных карточек. Отчёт о расхождениях с разметкой находится в `output/analyzer/matcher_report.json`.
+
+Без `--classify` отбор работает офлайн. Для [карточек из БД или исходных JSON](docs/prepare_cards.md) добавляйте `--cards output/prepared/cards.json` ко всем командам отбора, графа и оценки в одном запуске. Файлы разных запусков могут содержать разные идентификаторы.
 
 ### Извлечение карточек из `data/raw/` в базу
 

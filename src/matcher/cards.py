@@ -60,6 +60,8 @@ def _prepare_card(sources):
     domains = [row.get("own_domain") for row in rows]
     combined = " | ".join(domain for domain in domains if domain)
     result = normalize_card({**raw, "own_domain": combined})
+    if result is None:
+        return None
     norm = result["norm"]
     flags = result["flags"]
     if len(rows) > 1:
@@ -94,6 +96,8 @@ def prepare_cards(rows: Iterable[Mapping[str, object]]) -> tuple[list[dict], lis
         seen_urls.add(url)
 
         card = _prepare_card(sources)
+        if card is None:
+            continue
         cards.append(card)
         if card["flags"]:
             issues.append({
