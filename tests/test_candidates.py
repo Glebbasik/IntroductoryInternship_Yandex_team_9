@@ -6,7 +6,6 @@ import pytest
 
 from scripts import run_candidates
 from src.matcher.candidates import build_pairs
-from src.matcher.model import classify_pair
 from src.normalizer import normalize_card
 
 
@@ -15,7 +14,7 @@ def card(card_id, **fields):
 
 
 def test_domain_alone_selects_same_source_without_classifying():
-    left = card(8, own_domain="https://www.example.ru/contacts/", city="Москва")
+    left = card(8, own_domain="https://www.example.ru/contacts/")
     right = card(3, own_domain="example.ru", city="СПб")
     left["source"] = right["source"] = "2gis"
     left["company_id"], right["company_id"] = "c01", "c02"
@@ -44,7 +43,9 @@ def test_similar_names_require_a_common_city(name1, name2):
     assert build_pairs([left, right]) == [
         {"left_id": "a", "right_id": "b", "reasons": ["similar_name_city"]}
     ]
-    assert build_pairs([left, card("c", name=name2, city="Москва")]) == []
+    # Проверяем само правило отбора независимо от географического фильтра загрузчика.
+    right["norm"]["city"] = "москва"
+    assert build_pairs([left, right]) == []
 
 
 def test_generic_category_is_not_a_name_match():
@@ -89,34 +90,52 @@ def test_empty_and_singleton():
     assert build_pairs([card(1, own_domain="a.ru")]) == []
 
 
+def test_loader_filters_cities_before_merging_urls(tmp_path):
+    source = tmp_path / "cards.csv"
+    source.write_text(
+        "URL,источник,город,адрес точки\n"
+        "https://club.ru,official_website,Москва,ул. Садовая 4\n"
+        "https://club.ru,official_website,СПб,ул. Седова 11\n"
+        "https://another.ru,official_website,,ул. Седова 11\n",
+        encoding="utf-8",
+    )
+    kept, = run_candidates.load_cards(source)
+    assert kept["card_id"] == 2
+    assert kept["raw"]["city"] == "СПб"
+    assert kept["norm"]["address"] == "улица седова, 11"
+
+
 def test_export_has_unique_cards_and_candidates(caplog):
     cards = run_candidates.load_cards(run_candidates.CSV_PATH)
-    assert len(cards) == 147
-    assert comb(len(cards), 2) == 10731
+    assert len(cards) == 146
+    assert all(item["norm"]["city"] == "санкт-петербург" for item in cards)
+    assert 2 not in {item["card_id"] for item in cards}
+    total = comb(len(cards), 2)
+    assert total == 10585
     repeated = [item for item in cards if item["url"].endswith("/70000001007231799")]
     assert len(repeated) == 1
     assert repeated[0]["norm"]["own_domain"] is None
     assert set(repeated[0]["raw"]["own_domain"].split(" | ")) == {"afitness.ru", "fitnessplazaspb.ru"}
     with caplog.at_level(logging.INFO):
         pairs = build_pairs(cards)
-    assert 0 < len(pairs) < 10731
-    assert f"возможных пар=10731, кандидатов={len(pairs)}, доля={len(pairs)/10731:.2%}" in caplog.text
+    assert 0 < len(pairs) < total
+    assert f"возможных пар={total}, кандидатов={len(pairs)}, доля={len(pairs)/total:.2%}" in caplog.text
     ids = [(pair["left_id"], pair["right_id"]) for pair in pairs]
     assert all(left < right for left, right in ids)
     assert len(ids) == len(set(ids))
     assert all(pair["reasons"] and len(pair["reasons"]) == len(set(pair["reasons"])) for pair in pairs)
 
 
-def test_control_pairs_reach_stub_once_and_are_ready_for_model(tmp_path, monkeypatch):
+def test_control_pairs_reach_classifier_once(tmp_path, monkeypatch):
     received = []
 
-    def spy(request):
+    def spy(request, *, config):
         received.append(request)
-        assert classify_pair(request) is None
+        return "unclear"
 
     monkeypatch.setattr(run_candidates, "OUTPUT", tmp_path)
-    monkeypatch.setattr(run_candidates, "classify_pair", spy)
-    run_candidates.main()
+    monkeypatch.setattr("src.matcher.batch.classify_pair", spy)
+    run_candidates.main(["--classify", "sample"])
     sample = (tmp_path / "sample.jsonl").read_text(encoding="utf-8").splitlines()
     all_pairs = (tmp_path / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
     assert set(sample) <= set(all_pairs)

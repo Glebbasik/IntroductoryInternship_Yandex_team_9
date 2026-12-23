@@ -1,12 +1,14 @@
-"""Первый прогон на data/extracted_websites.csv и выборка для локальной модели."""
+"""Отбор пар из data/extracted_websites.csv и классификация через локальную Ollama."""
 
+import argparse
 import csv
 import json
 import logging
 from pathlib import Path
 
+from src.matcher.batch import classify_file
 from src.matcher.candidates import CandidatePair, build_pairs
-from src.matcher.model import ModelRequest, classify_pair
+from src.matcher.model import ModelConfig, ModelError, ModelRequest
 from src.normalizer import normalize_card
 
 CSV_PATH = Path("data/extracted_websites.csv")
@@ -26,24 +28,30 @@ def load_cards(path: Path) -> list[dict]:
     by_url = {}
     with path.open(encoding="utf-8-sig", newline="") as file:
         for index, row in enumerate(csv.DictReader(file), start=1):
+            normalized = normalize_card(row)
+            if normalized is None or not normalized["norm"]["city"]:
+                logger.info("Запись %d пропущена: Санкт-Петербург не подтверждён", index)
+                continue
             url = row["URL"].strip()
             source = row["источник"].strip()
             key = (source, url or index)
             if key not in by_url:
                 by_url[key] = {
-                    "card_id": index, "url": url, "source": source, **normalize_card(row),
+                    "card_id": index, "url": url, "source": source, **normalized,
                 }
                 continue
 
             card = by_url[key]
             logger.info("Повтор URL %s в записях %d и %d", url, card["card_id"], index)
             # У одной карточки из разных поисковых запросов могут различаться сайты.
-            other = normalize_card(row)
-            for field, value in other["raw"].items():
+            for field, value in normalized["raw"].items():
                 if value and value != card["raw"][field]:
                     previous = card["raw"][field]
                     card["raw"][field] = f"{previous} | {value}" if previous else value
-            card.update(normalize_card(card["raw"]))
+            merged = normalize_card(card["raw"])
+            if merged is None:
+                raise ValueError(f"После объединения изменился город карточки {url}")
+            card.update(merged)
             if "|" in (card["norm"]["own_domain"] or ""):
                 card["norm"]["own_domain"] = None
                 card["flags"].append("conflicting_domains")
@@ -77,7 +85,48 @@ def write_pairs(
     return requests
 
 
-def main() -> None:
+def write_review(cards: list[dict], predictions: Path, target: Path) -> None:
+    """Собрать неоднозначные пары для ручной проверки, сохраняя исходные метки."""
+    by_id = {card["card_id"]: card for card in cards}
+    count = 0
+    with predictions.open(encoding="utf-8") as results, target.open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as file:
+        writer = csv.writer(file)
+        writer.writerow([
+            "left_id", "right_id", "label", "review_reasons",
+            "left_name", "left_address", "right_name", "right_address",
+        ])
+        for line in results:
+            row = json.loads(line)
+            left, right = by_id[row["left_id"]], by_id[row["right_id"]]
+            reasons = {"missing_address", "multiple_addresses"}.intersection(
+                left["flags"] + right["flags"]
+            )
+            # Перед объединением точек проверяем даже уверенные ответы модели.
+            if row["label"] in ("unclear", "same_location"):
+                reasons.add(row["label"])
+            if not reasons:
+                continue
+            fields = [
+                card["norm"][key] or "" for card in (left, right) for key in ("name", "address")
+            ]
+            # Не позволяем таблицам интерпретировать текст из карточек как формулы.
+            safe = ["'" + s if s.startswith(("=", "+", "-", "@")) else s for s in fields]
+            writer.writerow([
+                row["left_id"], row["right_id"], row["label"], " | ".join(sorted(reasons)), *safe,
+            ])
+            count += 1
+    logger.info("Пар для ручной проверки: %d. Файл %s", count, target)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--classify", choices=("sample", "all"),
+        help="Отправить в Ollama три контрольные пары (sample) или все пары (all)",
+    )
+    args = parser.parse_args(argv)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=logging.INFO,
@@ -90,13 +139,17 @@ def main() -> None:
     cards = load_cards(CSV_PATH)
     pairs = build_pairs(cards)
     sample = write_pairs(cards, pairs, OUTPUT)
-    for request in sample:
-        label = classify_pair(request)
-        logger.info(
-            "Пара %s–%s: %s", request["left_id"], request["right_id"],
-            label if label is not None else "заглушка, классификация не выполнялась",
-        )
     logger.info("Результаты в %s. Контрольных пар: %d", OUTPUT, len(sample))
+    if args.classify:
+        source = "sample.jsonl" if args.classify == "sample" else "candidates.jsonl"
+        target = "sample_predictions.jsonl" if args.classify == "sample" else "predictions.jsonl"
+        try:
+            classify_file(OUTPUT / source, OUTPUT / target, ModelConfig.from_env())
+        except ModelError as error:
+            logger.error("%s", error)
+            raise SystemExit(1) from error
+        if args.classify == "all":
+            write_review(cards, OUTPUT / target, OUTPUT / "review.csv")
 
 
 if __name__ == "__main__":
