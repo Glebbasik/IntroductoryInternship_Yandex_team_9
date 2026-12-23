@@ -1,0 +1,107 @@
+"""Adapter from the current matcher JSONL format to URL-based analyzer inputs."""
+
+from .evaluate import evaluate, load_gold
+
+MODEL_TO_GOLD = {
+    "same_location": "duplicate",
+    "different_branch": "different_branch",
+    "different_company": "different_company",
+    "unclear": "uncertain",
+    None: None,
+}
+
+
+def _pair_key(row):
+    return frozenset((row["left_id"], row["right_id"]))
+
+
+def evaluate_matcher(
+    gold_path,
+    cards,
+    requests,
+    predictions=None,
+    components=None,
+    prompt_controls=(),
+):
+    """Use one matcher snapshot; leave gold URLs and expected labels unchanged.
+
+    cards: complete output of scripts.run_candidates.load_cards.
+    requests: all candidate request records, including nested left/right cards.
+    predictions: current model decisions with numeric IDs and original labels.
+    components: optionally, lists of IDs from the same matcher snapshot.
+    prompt_controls: pairs of URLs used to tune the prompt.
+    """
+    by_id, urls = {}, set()
+    for card in cards:
+        card_id, url = card["card_id"], card["url"]
+        if not url or url in urls or card_id in by_id:
+            raise ValueError(f"Неоднозначный ID или URL карточки: {card_id!r}, {url!r}")
+        by_id[card_id] = card
+        urls.add(url)
+    gold = load_gold(gold_path, urls)
+
+    def convert_pair(row):
+        return {
+            **row,
+            "left_id": by_id[row["left_id"]]["url"],
+            "right_id": by_id[row["right_id"]]["url"],
+        }
+
+    pairs = []
+    for request in requests:
+        for side in ("left", "right"):
+            card = by_id[request[f"{side}_id"]]
+            if request[side] != card:
+                raise ValueError(
+                    f"Данные карточки {card['card_id']} не совпадают с candidates.jsonl. "
+                    "Заново сформируйте кандидатов для текущего набора."
+                )
+        pairs.append(convert_pair(request))
+
+    decisions = None
+    original = {}
+    if predictions is not None:
+        decisions = []
+        for row in predictions:
+            label = row["label"]
+            if label not in MODEL_TO_GOLD:
+                raise ValueError(f"Неизвестная метка модели: {label!r}")
+            converted = convert_pair(row)
+            converted["label"] = MODEL_TO_GOLD[label]
+            decisions.append(converted)
+            original[_pair_key(converted)] = {
+                "model_label": label,
+                "model_error": row.get("error"),
+            }
+
+    groups = (
+        [[by_id[card_id]["url"] for card_id in group] for group in components]
+        if components is not None else None
+    )
+    report = evaluate(gold, pairs, decisions, groups)
+    # Сохраняем исходную модельную метку в диагностике, включая ошибки API.
+    for field in ("errors", "ambiguous", "unanswered"):
+        for record in report[field]:
+            key = _pair_key(record)
+            if key in original:
+                record.update(original[key])
+
+    tuning_keys = {frozenset(pair) for pair in prompt_controls}
+    remaining_gold = [row for row in gold if _pair_key(row) not in tuning_keys]
+    controls_count = len(gold) - len(remaining_gold)
+    independent = evaluate(remaining_gold, pairs, decisions, groups)
+    report["without_prompt_controls"] = {
+        "excluded_gold_pairs": controls_count,
+        "metrics": independent["metrics"],
+        "counts": independent["counts"],
+    }
+    return report
+
+
+def select_gold_requests(gold_path, requests):
+    """Отобрать запросы только для gold, не меняя общий отбор кандидатов."""
+    gold_keys = {_pair_key(row) for row in load_gold(gold_path)}
+    return [
+        row for row in requests
+        if frozenset((row["left"]["url"], row["right"]["url"])) in gold_keys
+    ]
