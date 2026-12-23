@@ -1,0 +1,158 @@
+{
+  "metrics": {
+    "duplicate_candidate_recall": {
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "display": "5/5 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 10,
+      "denominator": 12,
+      "ratio": 0.8333333333333334,
+      "display": "10/12 (83.3%)"
+    },
+    "uncertain_answers": {
+      "numerator": 3,
+      "denominator": 15,
+      "ratio": 0.2,
+      "display": "3/15 (20.0%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 7,
+      "ratio": 0.0,
+      "display": "0/7 (0.0%)"
+    },
+    "missed_duplicates": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "display": "0/5 (0.0%)"
+    }
+  },
+  "counts": {
+    "gold_pairs": 15,
+    "candidate_pairs": 296,
+    "gold_candidates": 15,
+    "classified_gold_pairs": 15,
+    "unanswered_gold_candidates": 0,
+    "ambiguous_gold_pairs": 3,
+    "uncheckable_component_pairs": 0
+  },
+  "stages": {
+    "classification_available": true,
+    "components_available": true
+  },
+  "errors": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001007314278",
+      "right_id": "https://2gis.ru/firm/5348552841828993",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2.",
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Оба объекта относятся к одной сети с одинаковым доменом и совпадающими названиями, но разные адреса в Санкт-Петербурге."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001006324926",
+      "right_id": "https://2gis.ru/firm/70000001105537332",
+      "expected": "different_company",
+      "actual": "different_branch",
+      "stage": "classification",
+      "reason": "Парус: фитнес-клуб на Парадной и ресторан на Синопской; разные объекты.",
+      "model_label": "different_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с одинаковым доменом, но разные услуги и адреса: ресторан vs фитнес-клуб."
+    }
+  ],
+  "ambiguous": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001036713293",
+      "right_id": "https://2gis.ru/firm/70000001080950400",
+      "expected": "uncertain",
+      "actual": "different_branch",
+      "stage": "ambiguous",
+      "reason": "Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с разными услугами и одинаковым адресом, но разные типы организаций (фитнес-клуб vs фитобар)"
+    },
+    {
+      "left_id": "https://fitstationclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001033534517",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с одинаковым доменом и совпадающими услугами, но разные адреса в одной физической точке (проспект Энергетиков, 8 к1 и проспект энергетиков,  8 корпус 1)."
+    },
+    {
+      "left_id": "https://urbanfitclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Оба имеют одинаковый домен и совпадающие названия с учетом регистра и сокращений, одинаковый город и физический адрес в одном здании."
+    }
+  ],
+  "unanswered": [],
+  "uncheckable_components": [],
+  "without_prompt_controls": {
+    "excluded_gold_pairs": 3,
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1.0,
+        "display": "4/4 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 7,
+        "denominator": 9,
+        "ratio": 0.7777777777777778,
+        "display": "7/9 (77.8%)"
+      },
+      "uncertain_answers": {
+        "numerator": 3,
+        "denominator": 12,
+        "ratio": 0.25,
+        "display": "3/12 (25.0%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 5,
+        "ratio": 0.0,
+        "display": "0/5 (0.0%)"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 4,
+        "ratio": 0.0,
+        "display": "0/4 (0.0%)"
+      }
+    },
+    "counts": {
+      "gold_pairs": 12,
+      "candidate_pairs": 296,
+      "gold_candidates": 12,
+      "classified_gold_pairs": 12,
+      "unanswered_gold_candidates": 0,
+      "ambiguous_gold_pairs": 3,
+      "uncheckable_component_pairs": 0
+    }
+  }
+}

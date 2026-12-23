@@ -6,11 +6,20 @@ import pytest
 import requests
 
 from scripts import run_candidates
-from src.matcher import batch
+from src.matcher import batch, llm
 from src.matcher.model import LABELS, ModelConfig, ModelError, classify_pair, request_body
 from src.normalizer import normalize_card
 
 CONFIG = ModelConfig("http://127.0.0.1:11434/v1", "test-model")
+
+
+def answer(label):
+    return {"label": label, "reason": "Объяснение модели"}
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    monkeypatch.setattr(batch, "check_model", lambda config: None)
 
 
 def pair(left_id=1, right_id=2):
@@ -43,12 +52,13 @@ def mock_post(monkeypatch, payload):
 def test_ollama_contract(monkeypatch, label):
     monkeypatch.setenv("LLM_BASE_URL", "http://localhost:9000/v1/")
     monkeypatch.setenv("LLM_MODEL", "qwen-test")
-    post = mock_post(monkeypatch, response(json.dumps({"label": label})))
-    assert classify_pair(pair()) == label
+    monkeypatch.setenv("LLM_TIMEOUT", "87")
+    post = mock_post(monkeypatch, response(json.dumps(answer(label))))
+    assert classify_pair(pair()) == answer(label)
     post.assert_called_once()
     assert post.call_args.args == ("http://localhost:9000/v1/chat/completions",)
     params = post.call_args.kwargs
-    assert params["timeout"] == (5, 120)
+    assert params["timeout"] == (5, 87)
     assert params["allow_redirects"] is False
     body = params["json"]
     assert body["model"] == "qwen-test"
@@ -58,23 +68,26 @@ def test_ollama_contract(monkeypatch, label):
     assert schema["properties"]["label"]["enum"] == list(LABELS)
     content = body["messages"][1]["content"]
     assert "автомойка" in content and "салон красоты" in content
-    assert "fallback.test" not in content and "same_domain" not in content
+    assert "fallback.test" in content and "same_domain" not in content
 
 
-def test_address_hint_only_for_one_shared_address():
+def test_prompt_preserves_variants_and_does_not_assert_a_match():
     request = pair()
-    for address, expected in [("ул. Седова, 1", True), ("ул. Седова, 1 | ул. Седова, 2", False),
-                              (None, False)]:
-        for side in ("left", "right"):
-            request[side] = normalize_card({"name": "Луна", "address": address})
-        message = request_body(request, "model")["messages"][1]["content"]
-        assert ("Адреса точек полностью совпадают" in message) is expected
+    for side in ("left", "right"):
+        request[side] = normalize_card({"name": "Луна", "address": "ул. Седова, 1 | ул. Седова, 2"})
+    system, user = request_body(request, "model")["messages"]
+    assert "multiple_addresses" in system["content"]
+    assert "2ГИС" in system["content"]
+    data = json.loads(user["content"])
+    for card in data.values():
+        assert "multiple_addresses" in card["flags"]
+        assert card["norm"]["address"] == "улица седова, 1 | улица седова, 2"
 
 
 @pytest.mark.parametrize("payload", [
     {}, {"choices": []}, response(None), response(""), response("not json"),
-    response('{"label":"same_location"}', finish="length"),
-    response('{"label":"unknown"}'), response('{"label":"unclear","extra":1}'),
+    response(json.dumps(answer("same_branch")), finish="length"),
+    response(json.dumps(answer("unknown"))), response(json.dumps(dict(answer("uncertain"), extra=1))),
     response('["same_location"]'),
 ])
 def test_bad_response_is_not_a_label(monkeypatch, payload):
@@ -90,7 +103,7 @@ def test_api_error(monkeypatch, exception):
         post.return_value.raise_for_status.side_effect = exception
     else:
         post.side_effect = exception
-    with pytest.raises(ModelError, match="Ollama"):
+    with pytest.raises(ModelError):
         classify_pair(pair(), config=CONFIG)
 
 
@@ -106,24 +119,23 @@ def test_retry_only_failed_pairs_and_refresh_changed_input(tmp_path, monkeypatch
     source, target = tmp_path / "pairs.jsonl", tmp_path / "results.jsonl"
     rows = [pair(1, 2), pair(2, 3), pair(3, 4)]
     write_requests(source, rows)
-    predict = Mock(side_effect=["unclear", ModelError("timeout"), "different_branch", "same_location"])
-    monkeypatch.setattr(batch, "classify_pair", predict)
-    with pytest.raises(ModelError, match="Пар с ошибками: 1"):
-        batch.classify_file(source, target, CONFIG)
+    predict = Mock(side_effect=[answer("uncertain"), ModelError("timeout"), answer("different_branch"), answer("same_branch")])
+    monkeypatch.setattr(llm, "classify_pair", predict)
+    batch.classify_file(source, target, CONFIG)
     first, failed, last = read_rows(target)
-    assert first["label"] == "unclear" and "error" not in first
-    assert failed["label"] is None and failed["error"] == "timeout"
+    assert first["label"] == "uncertain" and "error" not in first
+    assert failed["label"] == "uncertain" and failed["error"] == "timeout"
     assert last["label"] == "different_branch"
 
     batch.classify_file(source, target, CONFIG)
     repeated = read_rows(target)
     assert repeated[0] == first and repeated[2] == last
-    assert repeated[1]["label"] == "same_location"
+    assert repeated[1]["label"] == "same_branch"
     assert all(row["elapsed_s"] >= 0 for row in repeated)
     assert predict.call_count == 4 and predict.call_args.args == (rows[1],)
 
     predict.side_effect = None
-    predict.return_value = "different_company"
+    predict.return_value = answer("different_company")
     batch.classify_file(source, target, CONFIG)
     assert read_rows(target) == repeated and predict.call_count == 4
     rows[0]["left"]["norm"]["name"] = "новая организация"
@@ -135,21 +147,21 @@ def test_retry_only_failed_pairs_and_refresh_changed_input(tmp_path, monkeypatch
     assert predict.call_count == 8
 
 
-def test_stop_after_three_failed_requests(tmp_path, monkeypatch):
+def test_continue_after_three_failed_requests(tmp_path, monkeypatch):
     source, target = tmp_path / "pairs.jsonl", tmp_path / "results.jsonl"
     write_requests(source, [pair(i, i + 1) for i in range(5)])
     predict = Mock(side_effect=ModelError("offline"))
-    monkeypatch.setattr(batch, "classify_pair", predict)
-    with pytest.raises(ModelError, match="Три ошибки"):
-        batch.classify_file(source, target, CONFIG)
-    assert predict.call_count == len(read_rows(target)) == 3
+    monkeypatch.setattr(llm, "classify_pair", predict)
+    batch.classify_file(source, target, CONFIG)
+    assert predict.call_count == len(read_rows(target)) == 5
+    assert all(r["label"] == "uncertain" and "offline" in r["reason"] for r in read_rows(target))
 
 
 def test_corrupt_cache_only_repeats_affected_request(tmp_path, monkeypatch):
     source, target = tmp_path / "pairs.jsonl", tmp_path / "results.jsonl"
     write_requests(source, [pair(1, 2), pair(2, 3)])
-    predict = Mock(return_value="different_company")
-    monkeypatch.setattr(batch, "classify_pair", predict)
+    predict = Mock(return_value=answer("different_company"))
+    monkeypatch.setattr(llm, "classify_pair", predict)
     batch.classify_file(source, target, CONFIG)
     first, second = read_rows(target)
     cached = tmp_path / "cache" / (first["request_id"] + ".json")
@@ -185,8 +197,8 @@ def test_review_keeps_model_decision_and_flags_ambiguous_addresses(tmp_path):
 
 
 def test_cli_offline_sample_and_all_share_cache(tmp_path, monkeypatch):
-    predict = Mock(return_value="unclear")
-    monkeypatch.setattr(batch, "classify_pair", predict)
+    predict = Mock(return_value=answer("uncertain"))
+    monkeypatch.setattr(llm, "classify_pair", predict)
     monkeypatch.setattr(run_candidates, "OUTPUT", tmp_path)
     run_candidates.main([])
     predict.assert_not_called()

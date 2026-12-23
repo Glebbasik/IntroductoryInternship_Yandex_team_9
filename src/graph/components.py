@@ -67,10 +67,10 @@ def build_components(
                 bans.add_edge(a, b, label=label)
         elif label in ("same_branch", "same_location"):
             proposals.add((a, b))
+        elif label in ("uncertain", "unclear", None) and "error" in decision:
+            pending.add((a, b, "model_error"))
         elif label in ("uncertain", "unclear"):
             pending.add((a, b, "uncertain"))
-        elif label is None and "error" in decision:
-            pending.add((a, b, "model_error"))
         else:
             raise ValueError(f"Неизвестная метка для пары {a}, {b}: {label!r}")
 

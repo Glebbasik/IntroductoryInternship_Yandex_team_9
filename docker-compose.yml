@@ -36,10 +36,11 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b}
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
-        ollama show qwen3:4b >/dev/null 2>&1 || exec ollama pull qwen3:4b
+        ollama show "$$LLM_MODEL" >/dev/null 2>&1 || exec ollama pull "$$LLM_MODEL"
 
 volumes:
   ollama-data:

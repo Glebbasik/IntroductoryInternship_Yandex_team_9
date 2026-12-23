@@ -1,5 +1,6 @@
-"""Собрать компоненты из карточек CSV и сохранённых ответов модели."""
+"""Собрать компоненты из карточек CSV или JSON и сохранённых ответов модели."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -10,26 +11,31 @@ PREDICTIONS = CANDIDATES / "predictions.jsonl"
 OUTPUT = Path("output/graph")
 
 
-def main() -> None:
-    cards = load_cards(CSV_PATH)
-    if not PREDICTIONS.is_file():
+def main(argv=()) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cards", type=Path, default=CSV_PATH)
+    parser.add_argument("--predictions", type=Path, default=PREDICTIONS)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args(argv)
+    cards = load_cards(args.cards)
+    if not args.predictions.is_file():
         raise SystemExit(
-            f"Нет файла {PREDICTIONS}. Сначала выполните "
+            f"Нет файла {args.predictions}. Сначала выполните "
             "poetry run python -m scripts.run_candidates --classify all"
         )
-    with PREDICTIONS.open(encoding="utf-8") as file:
+    with args.predictions.open(encoding="utf-8") as file:
         components, review = build_components(cards, map(json.loads, file))
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in (("components.json", components), ("review.json", review)):
-        (OUTPUT / name).write_text(
+        (args.output / name).write_text(
             json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     print(
         f"Карточек {len(cards)}, компонент {len(components)}, "
-        f"пар для проверки {len(review)}. Результаты в {OUTPUT}"
+        f"пар для проверки {len(review)}. Результаты в {args.output}"
     )
 
 
 if __name__ == "__main__":
-    main()
+    main(None)

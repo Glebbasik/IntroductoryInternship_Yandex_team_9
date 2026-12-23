@@ -131,10 +131,11 @@ def test_control_pairs_reach_classifier_once(tmp_path, monkeypatch):
 
     def spy(request, *, config):
         received.append(request)
-        return "unclear"
+        return {"label": "uncertain", "reason": "Нет данных"}
 
     monkeypatch.setattr(run_candidates, "OUTPUT", tmp_path)
-    monkeypatch.setattr("src.matcher.batch.classify_pair", spy)
+    monkeypatch.setattr("src.matcher.batch.check_model", lambda config: None)
+    monkeypatch.setattr("src.matcher.llm.classify_pair", spy)
     run_candidates.main(["--classify", "sample"])
     sample = (tmp_path / "sample.jsonl").read_text(encoding="utf-8").splitlines()
     all_pairs = (tmp_path / "candidates.jsonl").read_text(encoding="utf-8").splitlines()

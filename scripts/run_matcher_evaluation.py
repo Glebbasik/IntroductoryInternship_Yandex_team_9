@@ -22,7 +22,7 @@ def print_metrics(metrics):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=Path("data/extracted_websites.csv"))
+    parser.add_argument("--csv", "--cards", type=Path, default=Path("data/extracted_websites.csv"))
     parser.add_argument("--gold", type=Path, default=Path("tests/fixtures/gold.csv"))
     parser.add_argument(
         "--candidates", type=Path, default=Path("output/candidates/candidates.jsonl")
@@ -69,11 +69,7 @@ def main():
         try:
             classify_file(source, predictions_path, ModelConfig.from_env())
         except ModelError as error:
-            print(f"Классификация завершилась не полностью: {error}")
-            # Сохраняем неполный отчёт, а не превращаем отсутствие
-            # результата в метку unclear.
-            if not predictions_path.exists():
-                predictions_path = None
+            raise SystemExit(str(error)) from error
 
     if predictions_path is None and args.components is None:
         report = evaluate_matcher(
