@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 
 from src.collector.twogis import build_twogis_cards
+from src.normalizer.domain import is_catalog_domain
 
 logger = logging.getLogger(__name__)
 
@@ -18,37 +19,6 @@ def build_card_key(company_id: str, source: str, url: str) -> str:
     """Build a stable key from the organization, source, and source-card URL."""
     identity = "\0".join([company_id, source, url]).encode("utf-8")
     return hashlib.sha256(identity).hexdigest()
-
-
-CATALOG_DOMAINS = frozenset(
-    {
-        "2gis.ru",
-        "2gis.com",
-        "yandex.ru",
-        "yandex.com",
-        "ya.ru",
-        "zoon.ru",
-        "zoon.com",
-        "vk.com",
-        "vk.ru",
-        "ok.ru",
-        "t.me",
-        "telegram.me",
-        "telegram.org",
-        "wa.me",
-        "whatsapp.com",
-        "instagram.com",
-        "facebook.com",
-        "fb.com",
-        "youtube.com",
-        "youtu.be",
-        "google.com",
-        "tripadvisor.com",
-        "tripadvisor.ru",
-        "yell.ru",
-        "flamp.ru",
-    }
-)
 
 
 @dataclass
@@ -78,13 +48,6 @@ def normalize_domain(value: str | None) -> str:
     if host.startswith("www."):
         host = host[4:]
     return host.split(":")[0]
-
-
-def is_catalog_domain(domain: str | None) -> bool:
-    if not domain:
-        return False
-    host = domain.lower()
-    return any(host == cat or host.endswith(f".{cat}") for cat in CATALOG_DOMAINS)
 
 
 def resolve_own_domain(extracted_domain: str | None, fallback_domain: str | None) -> str | None:
