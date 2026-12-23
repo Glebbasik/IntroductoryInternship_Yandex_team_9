@@ -68,6 +68,16 @@ poetry run python -m scripts.run_candidates --classify all
 
 Результаты появятся в `output/candidates/sample_predictions.jsonl` и `output/candidates/predictions.jsonl`. Без `--classify` скрипт только отбирает пары и работает без Ollama.
 
+### Группировка карточек по филиалам
+
+После полного прогона модели выполните
+
+```bash
+poetry run python -m scripts.run_graph
+```
+
+Скрипт читает сохранённые решения, собирает [компоненты графа](src/graph/README.md) и записывает группы в `output/graph/components.json`, а спорные связи в `output/graph/review.json`. Повторный запуск Ollama не требуется.
+
 ### Извлечение карточек из `data/raw/` в базу
 
 Сначала скачайте исходные ответы и сохраните их в `data/raw/`:

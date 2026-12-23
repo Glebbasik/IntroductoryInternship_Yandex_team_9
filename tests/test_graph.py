@@ -1,0 +1,140 @@
+import json
+from itertools import permutations
+
+import pytest
+
+from scripts import run_graph
+from scripts.run_candidates import CSV_PATH, load_cards
+from src.graph import build_components
+
+
+def cards(*ids):
+    return [{"card_id": node, "flags": []} for node in ids]
+
+
+def decision(left, right, label="same_branch"):
+    return {"left_id": left, "right_id": right, "label": label}
+
+
+def test_empty_graph_and_singleton():
+    assert build_components([], []) == ([], [])
+    assert build_components(cards(7), []) == ([{"component_id": 7, "card_ids": [7]}], [])
+
+
+def test_chain_keeps_isolate_and_uses_smallest_id():
+    links = [decision(8, 3), decision(8, 5)]
+    components, review = build_components(cards(9, 8, 5, 3), links)
+    assert components == [
+        {"component_id": 3, "card_ids": [3, 5, 8]},
+        {"component_id": 9, "card_ids": [9]},
+    ]
+    assert review == []
+
+
+def test_order_of_cards_decisions_and_conflicts_is_stable():
+    links = [
+        decision(3, 4), decision(4, 1), decision(2, 3), decision(2, 1, "different_company"),
+        decision(1, 3, "different_branch"), decision(4, 5, "uncertain"),
+    ]
+    inputs = cards(1, 2, 3, 4, 5)
+    expected = build_components(inputs, links)
+    assert expected[1][0]["blocked_by"] == decision(1, 2, "different_company")
+    assert build_components(reversed(inputs), reversed(links)) == expected
+
+
+def test_cycle_and_repeated_links_do_not_duplicate_cards():
+    links = [decision(3, 1), decision(2, 3), decision(1, 2), decision(3, 2)]
+    assert build_components(cards(3, 1, 2), links) == (
+        [{"component_id": 1, "card_ids": [1, 2, 3]}], []
+    )
+
+
+@pytest.mark.parametrize("ban", ["different_branch", "different_company"])
+def test_ban_wins_over_indirect_link_in_every_order(ban):
+    decisions = [decision("B", "A"), decision("C", "B"), decision("C", "A", ban)]
+    expected = [
+        {"component_id": "A", "card_ids": ["A", "B"]},
+        {"component_id": "C", "card_ids": ["C"]},
+    ]
+    rejected = [{
+        "left_id": "B", "right_id": "C", "reason": "forbidden_pair",
+        "blocked_by": decision("A", "C", ban),
+    }]
+    for order in permutations(decisions):
+        assert build_components(cards("C", "A", "B"), iter(order)) == (expected, rejected)
+
+
+def test_conflict_between_non_endpoint_members_of_two_groups():
+    decisions = [
+        decision(3, 4), decision(4, 1), decision(2, 3),
+        decision(1, 2, "different_company"),
+    ]
+    groups, review = build_components(cards(1, 2, 3, 4), decisions)
+    assert [g["card_ids"] for g in groups] == [[1, 4], [2, 3]]
+    assert review == [{
+        "left_id": 3, "right_id": 4, "reason": "forbidden_pair",
+        "blocked_by": decision(1, 2, "different_company"),
+    }]
+
+
+def test_direct_contradiction_deduplicates_reversed_proposals():
+    links = [decision(2, 1, "same_location"), decision(1, 2), decision(2, 1, "different_branch")]
+    groups, review = build_components(cards(2, 1), links)
+    assert len(groups) == 2
+    assert len(review) == 1
+    assert review[0]["blocked_by"] == decision(1, 2, "different_branch")
+
+
+def test_a_fitness_network_page_cannot_bridge_two_real_clubs():
+    by_id = {card["card_id"]: card for card in load_cards(CSV_PATH)}
+    network, marata, kondratyevsky = [by_id[i] for i in (1, 31, 32)]
+    assert "multiple_addresses" in network["flags"]
+    assert "марата" in marata["norm"]["address"]
+    assert "кондратьевский" in kondratyevsky["norm"]["address"]
+    # Имитируем две ошибки модели без прямого запрета между клубами.
+    groups, review = build_components(
+        [network, marata, kondratyevsky], [decision(32, 1), decision(1, 31, "same_location")]
+    )
+    assert [g["card_ids"] for g in groups] == [[1], [31], [32]]
+    assert review == [
+        {"left_id": 1, "right_id": 31, "reason": "multiple_addresses"},
+        {"left_id": 1, "right_id": 32, "reason": "multiple_addresses"},
+    ]
+
+
+def test_task_10_labels_and_model_errors():
+    links = [
+        decision(4, 1, "uncertain"), decision(1, 4, "unclear"), decision(1, 2, "same_location"),
+        {**decision(2, 3, None), "error": "timeout"}, decision(3, 4, "unclear"),
+    ]
+    groups, review = build_components(cards(4, 3, 2, 1), links)
+    assert [g["card_ids"] for g in groups] == [[1, 2], [3], [4]]
+    assert review == [
+        {"left_id": 1, "right_id": 4, "reason": "uncertain"},
+        {"left_id": 2, "right_id": 3, "reason": "model_error"},
+        {"left_id": 3, "right_id": 4, "reason": "uncertain"},
+    ]
+
+
+@pytest.mark.parametrize("inputs, links", [
+    (cards(1, 1), []),
+    (cards(1), [decision(1, 2)]),
+    (cards(1), [decision(1, 1)]),
+    (cards(1, 2), [decision(1, 2, "unknown")]),
+])
+def test_bad_input_rejected(inputs, links):
+    with pytest.raises(ValueError):
+        build_components(inputs, links)
+
+
+def test_graph_script_includes_cards_without_candidates(tmp_path, monkeypatch):
+    source = tmp_path / "predictions.jsonl"
+    source.write_text(json.dumps(decision(24, 128, "same_location")) + "\n", encoding="utf-8")
+    monkeypatch.setattr(run_graph, "PREDICTIONS", source)
+    monkeypatch.setattr(run_graph, "OUTPUT", tmp_path)
+    run_graph.main()
+    components = json.loads((tmp_path / "components.json").read_text(encoding="utf-8"))
+    assert {"component_id": 24, "card_ids": [24, 128]} in components
+    all_ids = [node for group in components for node in group["card_ids"]]
+    assert sorted(all_ids) == sorted(card["card_id"] for card in load_cards(CSV_PATH))
+    assert json.loads((tmp_path / "review.json").read_text(encoding="utf-8")) == []
