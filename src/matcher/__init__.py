@@ -1,5 +1,5 @@
-"""Сопоставление карточек.
+"""Отбор пар по нормализованным полям карточек для последующей классификации."""
 
-Входная карточка описана типом src.normalizer.NormalizedCard.
-Для сравнения используются norm и flags, для проверки исходных значений — raw.
-"""
+from .candidates import CandidatePair, PreparedCard, build_pairs
+
+__all__ = ["CandidatePair", "PreparedCard", "build_pairs"]

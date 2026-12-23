@@ -59,6 +59,15 @@ curl -fsS http://127.0.0.1:11434/v1/chat/completions \
 
 Текст ответа находится в `choices[0].message.content`. Офлайн-парсер `scripts/run_extract.py` работает отдельно от модели.
 
+Для [сопоставления карточек из CSV](src/matcher/README.md) запустите сначала три контрольные пары, затем всех кандидатов. Второй запуск использует сохранённые ответы первого.
+
+```bash
+poetry run python -m scripts.run_candidates --classify sample
+poetry run python -m scripts.run_candidates --classify all
+```
+
+Результаты появятся в `output/candidates/sample_predictions.jsonl` и `output/candidates/predictions.jsonl`. Без `--classify` скрипт только отбирает пары и работает без Ollama.
+
 ### Извлечение карточек из `data/raw/` в базу
 
 Сначала скачайте исходные ответы и сохраните их в `data/raw/`:
