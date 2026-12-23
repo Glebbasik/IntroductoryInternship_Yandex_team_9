@@ -135,6 +135,28 @@ class MatchingPipelineTests(unittest.TestCase):
         self.assertEqual(metrics["metrics"]["uncertain_answers"]["denominator"], 2)
         self.assertEqual(metrics["metrics"]["uncertain_answers"]["numerator"], 1)
 
+    def test_replay_adapts_numeric_ids_without_overwriting_fixture(self):
+        rows = [json.loads(line) for line in self.saved.read_text(encoding="utf-8").splitlines()]
+        for row in rows:
+            row["left_id"] = self.urls.index(row["left_id"]) + 1
+            row["right_id"] = self.urls.index(row["right_id"]) + 1
+        run_matching.write_jsonl(self.saved, rows)
+        original = self.saved.read_bytes()
+
+        with patch.object(run_matching, "classify_pairs", side_effect=AssertionError("Model called")):
+            self.assertEqual(run_matching.main(self.args(self.saved)), 0)
+            self.assertEqual(self.saved.read_bytes(), original)
+            target = self.output / "decisions.jsonl"
+            result = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(result[0]["left_id"], self.urls[0])
+            self.assertEqual(result[0]["right_id"], self.urls[1])
+            self.assertEqual(result[0]["source_ids"], {"left_id": 1, "right_id": 2})
+            before = target.read_bytes()
+            groups = (self.output / "components.csv").read_bytes()
+            self.assertEqual(run_matching.main(self.args(target)), 0)
+            self.assertEqual(target.read_bytes(), before)
+            self.assertEqual((self.output / "components.csv").read_bytes(), groups)
+
     def test_unknown_id_is_rejected_before_outputs(self):
         self.saved.write_text(json.dumps({
             "left_id": "https://unknown.test/", "right_id": self.urls[1],

@@ -112,6 +112,38 @@ def classify_pairs(cards, pairs, target):
                         row["left_id"], row["right_id"], row["label"])
 
 
+def adapt_replay_ids(rows, csv_path):
+    """Translate legacy integer IDs using the team's loader on the same CSV."""
+    ids = [row[field] for row in rows for field in ("left_id", "right_id")]
+    if all(isinstance(value, str) for value in ids):
+        return rows, False
+    if not all(type(value) is int for value in ids):
+        raise ValueError("ID в файле решений должны быть либо URL, либо целыми номерами записей")
+
+    from scripts.run_candidates import load_cards
+
+    legacy_cards = load_cards(csv_path)
+    by_id = {}
+    seen_urls = set()
+    for card in legacy_cards:
+        card_id, url = card["card_id"], card["url"]
+        if not url or card_id in by_id or url in seen_urls:
+            raise ValueError(f"Неоднозначное соответствие ID и URL: {card_id!r}, {url!r}")
+        by_id[card_id] = url
+        seen_urls.add(url)
+
+    converted = []
+    for row in rows:
+        a, b = row["left_id"], row["right_id"]
+        if a not in by_id or b not in by_id:
+            raise ValueError(f"Числовой ID отсутствует в текущей выгрузке: {row}")
+        converted.append({
+            **row, "left_id": by_id[a], "right_id": by_id[b],
+            "source_ids": {"left_id": a, "right_id": b},
+        })
+    return converted, True
+
+
 def validate_decisions(rows, cards, pairs):
     ids = {card["card_id"] for card in cards}
     valid_pairs = {pair_key(pair) for pair in pairs}
@@ -232,8 +264,11 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     # Validate replay input before any output is changed.
     if decisions_path is not None:
         original_bytes = decisions_path.read_bytes()
-        decisions = validate_decisions(decode_jsonl(original_bytes), cards, pairs)
+        replay_rows, converted_ids = adapt_replay_ids(decode_jsonl(original_bytes), csv_path)
+        decisions = validate_decisions(replay_rows, cards, pairs)
         source = f"Повторный показ: сохранённые ответы из {decisions_path}"
+        if converted_ids:
+            source += " (числовые ID переведены в URL по текущему CSV)"
     else:
         source = "Локальная модель Ollama (режим --live)"
 
@@ -255,7 +290,11 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         decisions = validate_decisions(decode_jsonl(target.read_bytes()), cards, pairs)
     elif not same_file(decisions_path, target):
         # Never rewrite the input file, including replay from canonical output.
-        target.write_bytes(original_bytes)
+        # External legacy decisions are saved using canonical URL IDs.
+        if converted_ids:
+            write_jsonl(target, replay_rows)
+        else:
+            target.write_bytes(original_bytes)
 
     components, graph_review = build_components(cards, decisions)
     members = [card_id for group in components for card_id in group["card_ids"]]

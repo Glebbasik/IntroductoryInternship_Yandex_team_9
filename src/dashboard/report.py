@@ -108,6 +108,18 @@ def render_report(cards, pairs, decisions, components, review, unverified, issue
             expected = {"duplicate": "same_branch", "different_branch": "different_branch"}.get(label)
             return 0 if expected == model and same == (label == "duplicate") else 1
 
+        # For a partial replay, do not hide an actual uncertain answer behind
+        # an annotated pair that was not classified in this demonstration.
+        if label == "uncertain" and any(
+            answers.get(key(row), {}).get("label") == "uncertain"
+            and not answers.get(key(row), {}).get("error") for row in review
+        ):
+            matching = [
+                row for row in matching
+                if answers.get(frozenset((by_url[row["left_id"]], by_url[row["right_id"]])), {}).get("label")
+                is not None
+                and not answers.get(frozenset((by_url[row["left_id"]], by_url[row["right_id"]])), {}).get("error")
+            ]
         lines.extend([f"### {title}", ""])
         if matching:
             row = min(matching, key=preference)
@@ -119,7 +131,11 @@ def render_report(cards, pairs, decisions, components, review, unverified, issue
                 f"- {explanation(left, right)}", "",
             ])
         elif label == "uncertain" and review:
-            row = review[0]
+            row = next(
+                (r for r in review if answers.get(key(r), {}).get("label") == "uncertain"
+                 and not answers.get(key(r), {}).get("error")),
+                review[0],
+            )
             left, right = row["left_id"], row["right_id"]
             lines.extend([
                 f"- {pair_name(left)}", f"- {pair_name(right)}",
