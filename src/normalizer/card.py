@@ -2,7 +2,7 @@ from collections.abc import Callable, Mapping
 from typing import TypedDict
 
 from .domain import normalize_own_domain
-from .fields import normalize_address, normalize_city, normalize_name
+from .fields import SPB, is_other_city_address, normalize_address, normalize_city, normalize_name
 
 
 class CardFields(TypedDict):
@@ -24,8 +24,8 @@ def _variants(value: str | None, normalize: Callable[[str], str | None]) -> list
     return list(dict.fromkeys(item for item in normalized if item))
 
 
-def normalize_card(card: Mapping[str, str | None] | NormalizedCard) -> NormalizedCard:
-    """Сохраняет четыре исходных поля, порядок вариантов и границы адресов."""
+def normalize_card(card: Mapping[str, str | None] | NormalizedCard) -> NormalizedCard | None:
+    """Возвращает None для иногородней карточки. Пустой город оставляет неизвестным."""
     source = card["raw"] if isinstance(card.get("raw"), Mapping) else card
     raw = CardFields(
         name=source.get("name", source.get("название")),
@@ -34,11 +34,21 @@ def normalize_card(card: Mapping[str, str | None] | NormalizedCard) -> Normalize
         address=source.get("address", source.get("адрес точки")),
     )
     cities = _variants(raw["city"], normalize_city)
-    addresses = _variants(raw["address"], lambda address: normalize_address(address, cities))
+    if cities and SPB not in cities:
+        return None
+
+    # На сайте сети могут одновременно встречаться адреса нескольких городов.
+    variants = _variants(raw["address"], str.strip)
+    addresses = list(dict.fromkeys(
+        normalize_address(value, [SPB])
+        for value in variants if not is_other_city_address(value, cities)
+    ))
+    if variants and not addresses:
+        return None
     norm = CardFields(
         name=" | ".join(_variants(raw["name"], normalize_name)) or None,
         own_domain=" | ".join(_variants(raw["own_domain"], normalize_own_domain)) or None,
-        city=" | ".join(cities) or None,
+        city=SPB if cities else None,
         address=" | ".join(addresses) or None,
     )
     flags = []
