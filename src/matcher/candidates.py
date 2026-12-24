@@ -4,7 +4,7 @@ import logging
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
-from itertools import combinations
+from itertools import combinations, product
 from math import comb
 from typing import NotRequired, TypedDict
 
@@ -87,8 +87,12 @@ def _keys(card: PreparedCard) -> Iterator[tuple[str, ...]]:
             yield ("same_street_house", street, match.group(1))
 
 
-def build_pairs(cards: Iterable[PreparedCard]) -> list[CandidatePair]:
-    """Объединить пары из независимых групп. Все card_id должны быть сравнимы."""
+def build_pairs(
+    cards: Iterable[PreparedCard], *, touching: set[CardId] | None = None,
+) -> list[CandidatePair]:
+    """При заданном touching перечислять только пары с хотя бы одним ID из набора."""
+    if touching is not None and not touching:
+        return []
     groups = defaultdict(set)
     ids = set()
     for card in cards:
@@ -99,8 +103,14 @@ def build_pairs(cards: Iterable[PreparedCard]) -> list[CandidatePair]:
 
     reasons = defaultdict(set)
     for (rule, *_), group in groups.items():
-        for pair in combinations(sorted(group), 2):
+        active = group if touching is None else group & touching
+        if not active:
+            continue
+        for pair in combinations(sorted(active), 2):
             reasons[pair].add(rule)
+        if touching is not None:
+            for a, b in product(active, group - active):
+                reasons[min(a, b), max(a, b)].add(rule)
 
     total = comb(len(ids), 2)
     logger.info(
