@@ -11,7 +11,7 @@ from src.analyzer import load_gold
 from src.analyzer.matcher_output import evaluate_matcher
 from src.dashboard.builder import build_snapshot, write_dashboard
 from src.dashboard.report import render_report
-from src.graph import build_components
+from src.graph import build_graph
 from src.matcher.cards import CSV_FIELDS, prepare_cards
 from src.matcher.candidates import build_pairs
 from src.normalizer import normalize_card
@@ -244,7 +244,7 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     target = output / "decisions.jsonl"
     artifacts = [
         output / name for name in (
-            "cards.jsonl", "pairs.jsonl", "components.csv",
+            "cards.jsonl", "pairs.jsonl", "components.csv", "graph_links.json",
             "review.jsonl", "unverified.jsonl", "issues.jsonl", "evaluation.json",
         )
     ] + [report_path, html_path, data_path]
@@ -302,7 +302,8 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     write_jsonl(output / "cards.jsonl", cards)
     write_jsonl(output / "pairs.jsonl", requests)
     write_jsonl(output / "issues.jsonl", issues)
-    components, graph_review = build_components(cards, decisions)
+    graph = build_graph(cards, decisions)
+    components, graph_review = graph.components, graph.review
     seconds_through_graph = perf_counter() - started
     members = [card_id for group in components for card_id in group["card_ids"]]
     if len(members) != len(cards) or set(members) != {card["card_id"] for card in cards}:
@@ -316,6 +317,9 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         else:
             partial.replace(target)
     write_components(output / "components.csv", components)
+    (output / "graph_links.json").write_text(
+        json.dumps(graph.links, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     write_jsonl(output / "review.jsonl", review)
     write_jsonl(output / "unverified.jsonl", unverified)
 
@@ -342,6 +346,7 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         cards, pairs, decisions, components, review, unverified, evaluation,
         mode="live" if live else "replay", seconds=seconds_through_graph,
     )
+    snapshot["details"]["graph_links"] = graph.links
     write_dashboard(snapshot, html_path, data_path)
     print(f"HTML: {html_path}")
     print(f"Карточек: {len(cards)}, кандидатов: {len(pairs)}, компонент: {len(components)}")

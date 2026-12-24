@@ -366,6 +366,9 @@ if (details) {
   pages.set("pairs", ["Пары", "Пары-кандидаты"]);
   pages.set("groups", ["Группы", "Группы филиалов"]);
   const answers = new Map(details.decisions.map(row => [pairKey(row), row]));
+  // Старые снимки содержат только решения и итоговые группы.
+  const duplicates = details.graph_links && new Set(details.graph_links.same_branch.map(pairKey));
+  const network = details.graph_links && new Set(details.graph_links.different_branch.map(pairKey));
   const reviews = new Map();
   for (const review of details.review) {
     const key = pairKey(review);
@@ -382,14 +385,17 @@ if (details) {
     if (flags.some(row => row.origin === "graph")) tags.push("graph");
     const group = groupFor.get(pair.left_id);
     const together = group === groupFor.get(pair.right_id);
-    if (together && result === "same_branch") {
+    if (network ? network.has(key) : result === "different_branch") tags.push("network");
+    if (duplicates ? duplicates.has(key) : together && result === "same_branch") {
+      tags.push("duplicate_edge");
       if (!linksByGroup.has(group)) linksByGroup.set(group, []);
       linksByGroup.get(group).push(pair);
     }
     return {...pair, answer, flags, result, tags, together,
       search: pairSearch({...pair, reason: answer?.reason})};
   });
-  const filters = [["", "Все кандидаты"], ["graph", "На проверку графом"],
+  const filters = [["", "Все кандидаты"], ["duplicate_edge", "Принятые связи дублей"],
+    ["network", "Связи одной сети"], ["graph", "На проверку графом"],
     ["review", "Все причины проверки"], ...[...colors.keys(), "model_error", "not_classified"]
       .map(key => [key, label(key)])];
   setPairFilter = explorer("pairs", "Раскройте пару, чтобы сопоставить адреса, решение и итоговую группу.",
@@ -399,6 +405,9 @@ if (details) {
         annotate(content, "Отбор", row.reasons.map(label).join(", "));
         annotate(content, "Ответ до проверки", row.answer?.model_answer?.label);
         annotate(content, "Решение", label(row.result));
+        if (row.tags.includes("network")) {
+          annotate(content, "Связь сети", "Разные филиалы одной сети. Объединение запрещено.");
+        }
         annotate(content, "Объяснение", row.answer?.error || row.answer?.reason);
         for (const flag of row.flags) {
           const source = {graph: "Граф", matcher_review: "Проверка пары", gold_uncertain: "Эталон"};

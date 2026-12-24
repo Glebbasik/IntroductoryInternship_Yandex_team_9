@@ -5,7 +5,7 @@ import pytest
 
 from scripts import run_graph
 from scripts.run_candidates import CSV_PATH, load_cards
-from src.graph import build_components
+from src.graph import build_components, build_graph
 
 
 def cards(*ids):
@@ -19,6 +19,34 @@ def decision(left, right, label="same_branch"):
 def test_empty_graph_and_singleton():
     assert build_components([], []) == ([], [])
     assert build_components(cards(7), []) == ([{"component_id": 7, "card_ids": [7]}], [])
+
+
+def test_direct_links_are_unique_and_separate_from_network_and_bans():
+    links = [
+        decision(3, 1, "duplicate"), decision(2, 1), decision(2, 3), decision(3, 2),
+        decision(4, 3, "different_branch"), decision(3, 4, "different_branch"),
+        decision(5, 1, "different_company"), decision(2, 4), decision(5, 4, "uncertain"),
+        {**decision(5, 2, "different_branch"), "error": "timeout"},
+    ]
+    result = build_graph(cards(1, 2, 3, 4, 5), iter(links))
+    assert build_graph(cards(5, 2, 1, 4, 3), reversed(links)) == result
+    assert [g["card_ids"] for g in result.components] == [[1, 2, 3], [4], [5]]
+    assert result.links == {
+        "same_branch": [decision(1, 2), decision(1, 3), decision(2, 3)],
+        "different_branch": [decision(3, 4, "different_branch")],
+        "different_company": [decision(1, 5, "different_company")],
+    }
+    assert result.review[0]["blocked_by"] == decision(3, 4, "different_branch")
+
+
+def test_bfs_long_chain_and_isolated_vertex():
+    count = 2500
+    result = build_graph(cards(*range(count + 1)), (decision(i, i + 1) for i in range(count - 1)))
+    assert result.components == [
+        {"component_id": 0, "card_ids": list(range(count))},
+        {"component_id": count, "card_ids": [count]},
+    ]
+    assert len(result.links["same_branch"]) == count - 1
 
 
 def test_chain_keeps_isolate_and_uses_smallest_id():
@@ -138,6 +166,8 @@ def test_graph_script_includes_cards_without_candidates(tmp_path, monkeypatch):
     all_ids = [node for group in components for node in group["card_ids"]]
     assert sorted(all_ids) == sorted(card["card_id"] for card in load_cards(CSV_PATH))
     assert json.loads((tmp_path / "review.json").read_text(encoding="utf-8")) == []
+    links = json.loads((tmp_path / "graph_links.json").read_text(encoding="utf-8"))
+    assert links["same_branch"] == [decision(24, 128)]
 
 
 @pytest.mark.parametrize("address", [

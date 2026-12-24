@@ -78,6 +78,16 @@ class MatchingPipelineTests(unittest.TestCase):
         ids = {row["card_id"]: row["component_id"] for row in groups}
         self.assertEqual(ids[self.urls[0]], ids[self.urls[1]])
         self.assertNotEqual(ids[self.urls[0]], ids[self.urls[2]])
+        links = json.loads((self.output / "graph_links.json").read_text(encoding="utf-8"))
+        self.assertEqual(links, {
+            "same_branch": [{"left_id": self.urls[0], "right_id": self.urls[1], "label": "same_branch"}],
+            "different_branch": [
+                {"left_id": self.urls[0], "right_id": self.urls[2], "label": "different_branch"}
+            ],
+            "different_company": [],
+        })
+        snapshot = json.loads((self.output / "dashboard_data.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["details"]["graph_links"], links)
 
         report = self.report.read_text(encoding="utf-8")
         for heading in (
