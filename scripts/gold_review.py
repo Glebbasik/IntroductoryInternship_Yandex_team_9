@@ -130,8 +130,10 @@ def risk(a, b):
     return 3*name + 2.0*address + 0.9*shared_house + 0.65*bool(shared_domain) + .25*(a.get('source') != b.get('source'))
 
 
-def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, names, seed=24, include_path=None):
+def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, names, seed=24, include_path=None, replacements=None):
     paths = {'source.csv': Path(csv_path), 'cards.jsonl': Path(cards_path), 'pairs.jsonl': Path(pairs_path), 'original_gold.csv': Path(gold_path)}
+    if replacements:
+        paths['replacements.csv'] = Path(replacements)
     output = Path(output)
     if output.exists():
         raise ValueError('Каталог уже существует. Выберите новый --output, чтобы не потерять разметку.')
@@ -234,6 +236,23 @@ def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, n
                     peer.add(strata[tag].pop())
                     taken += 1
     assert len(peer) == peer_count
+    # Preserve the assignments of all unaffected pairs when correcting geography.
+    if replacements:
+        swaps = {}
+        for row in read_csv(replacements):
+            old = key(row['left_id'], row['right_id'])
+            new = key(to_url(row['left_new']), to_url(row['right_new']))
+            if old not in chosen or old in swaps or new in chosen or new in swaps.values():
+                raise ValueError(f'Некорректная замена пары {old} на {new}')
+            if row['pair_id'] != pair_id(old) or row['replacement_id'] != pair_id(new):
+                raise ValueError('ID замены не соответствует ссылкам')
+            swaps[old] = new
+        ordered = [swaps.get(p, p) for p in ordered]
+        peer = {swaps.get(p, p) for p in peer}
+        for old, new in swaps.items():
+            del chosen[old]
+            chosen[new] = 'replacement'
+
     manifest_rows, packets = [], defaultdict(list)
 
     def card_columns(c, side):
@@ -436,13 +455,14 @@ def main(argv=None):
     a.add_argument('--annotators', nargs='+', required=True)
     a.add_argument('--seed', type=int, default=24)
     a.add_argument('--include', type=Path, help='CSV известных/интересных пар left_id,right_id (без модельных ответов)')
+    a.add_argument('--replacements', type=Path, help='CSV замен пар с сохранением назначений остальных участников')
     for command in ('progress', 'compare', 'finalize'):
         b = sub.add_parser(command)
         b.add_argument('--output', type=Path, default=Path('output/gold_review'))
     args = p.parse_args(argv)
     try:
         if args.command=='prepare':
-            build_packets(args.csv,args.cards,args.pairs,args.gold,args.output,args.target,args.annotators,args.seed,args.include)
+            build_packets(args.csv,args.cards,args.pairs,args.gold,args.output,args.target,args.annotators,args.seed,args.include,args.replacements)
         elif args.command=='progress':
             progress(args.output)
         elif args.command=='compare':
