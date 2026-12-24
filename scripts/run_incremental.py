@@ -13,6 +13,7 @@ from scripts.run_matching import (
     decode_jsonl, prepare_input, same_file, validate_decisions,
 )
 from src.analyzer import load_gold
+from src.dataset.snapshots import load_dataset
 from src.matcher.incremental import pair_id, update_state
 
 
@@ -57,12 +58,12 @@ def calculate(previous, portion, replay, gold):
     return state, stats
 
 
-def run_experiment(csv_path, decisions_path, output, old_size, seed, gold_path=None):
+def run_experiment(csv_path, decisions_path, output, old_size, seed, gold_path=None, *, prepared=False):
     # При ошибке в файле ответов оставляем предыдущий результат целиком.
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         folder = Path(temp)
-        result = _compare_batches(csv_path, decisions_path, folder, old_size, seed, gold_path)
+        result = _compare_batches(csv_path, decisions_path, folder, old_size, seed, gold_path, prepared=prepared)
         paths = list(folder.iterdir())
         for source in (csv_path, decisions_path, gold_path):
             if source and any(same_file(source, output / path.name) for path in paths):
@@ -72,12 +73,17 @@ def run_experiment(csv_path, decisions_path, output, old_size, seed, gold_path=N
     return result
 
 
-def _compare_batches(csv_path, decisions_path, output, old_size, seed, gold_path):
-    cards, _ = prepare_input(csv_path)
+def _compare_batches(csv_path, decisions_path, output, old_size, seed, gold_path, *, prepared):
+    cards, _ = load_dataset(csv_path) if prepared else prepare_input(csv_path)
     if not 0 < old_size < len(cards):
         raise ValueError(f"Размер старой порции должен быть от 1 до {len(cards) - 1}")
     gold = load_gold(gold_path, (c["url"] for c in cards)) if gold_path else []
-    rows, _ = adapt_replay_ids(decode_jsonl(decisions_path.read_bytes()), csv_path)
+    rows = decode_jsonl(decisions_path.read_bytes())
+    if prepared:
+        if not all(isinstance(row[name], str) for row in rows for name in ("left_id", "right_id")):
+            raise ValueError("Для --cards файл решений должен использовать URL в качестве ID")
+    else:
+        rows, _ = adapt_replay_ids(rows, csv_path)
     answers = {}
     for row in rows:
         key = pair_id(row)
@@ -93,7 +99,8 @@ def _compare_batches(csv_path, decisions_path, output, old_size, seed, gold_path
         return validate_decisions(rows, current, pending)
 
     order = cards.copy()
-    Random(seed).shuffle(order)
+    if not prepared:
+        Random(seed).shuffle(order)
     batch = order[old_size:]
     old, initial = calculate(None, order[:old_size], replay, gold)
     save(output / "old.json", old)
@@ -108,7 +115,9 @@ def _compare_batches(csv_path, decisions_path, output, old_size, seed, gold_path
         raise ValueError(f"Есть ответы вне текущего снимка, например {min(extra)}")
     differences = compare_states(updated, full)
     result = {
-        "csv": str(csv_path), "decisions": str(decisions_path), "seed": seed,
+        "csv": str(csv_path) if not prepared else None,
+        "cards": str(csv_path) if prepared else None,
+        "decisions": str(decisions_path), "seed": seed if not prepared else None,
         "gold": str(gold_path) if gold_path else None,
         "old_size": old_size, "batch_size": len(batch),
         "initial": initial, "incremental": addition, "full": control,
@@ -122,17 +131,22 @@ def _compare_batches(csv_path, decisions_path, output, old_size, seed, gold_path
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    inputs.add_argument("--cards", type=Path, help="Готовый cards.json. Порядок строк задаёт порции.")
     parser.add_argument("--decisions", type=Path, default=DEFAULT_OUTPUT / "decisions.jsonl")
     parser.add_argument("--old-size", type=int, default=116)
     parser.add_argument("--seed", type=int, default=9)
     parser.add_argument("--output", type=Path, default=Path("output/incremental"))
     parser.add_argument("--gold", type=Path, help="Эталон для очереди ручной проверки")
     args = parser.parse_args(argv)
-    gold = args.gold or (DEFAULT_GOLD if args.csv == DEFAULT_CSV else None)
+    if args.cards and args.cards.suffix.lower() != ".json":
+        parser.error("--cards принимает JSON со стабильными URL-ID")
+    gold = args.gold or (DEFAULT_GOLD if not args.cards and args.csv == DEFAULT_CSV else None)
     try:
         result = run_experiment(
-            args.csv, args.decisions, args.output, args.old_size, args.seed, gold,
+            args.cards or args.csv, args.decisions, args.output, args.old_size, args.seed, gold,
+            prepared=args.cards is not None,
         )
     except (ValueError, KeyError, OSError) as exc:
         parser.error(str(exc))

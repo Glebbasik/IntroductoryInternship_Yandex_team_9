@@ -1,0 +1,28 @@
+{
+  "input": "data/extracted_websites.csv",
+  "input_sha256": "1174eb0bdfeb7c8072786f06f907f1a4e87bbf0069b10483e4b22767933e6d97",
+  "prepared_cards": 146,
+  "sources": {
+    "2gis": 116,
+    "official_website": 30
+  },
+  "required_for_big_data": 3000,
+  "target_met": false,
+  "shortfall": 2854,
+  "selection": "SHA-256 of seed + newline + card_id, then card_id",
+  "seed": 42,
+  "subset_sizes": [
+    50,
+    100,
+    146
+  ],
+  "unavailable_sizes": [
+    500,
+    1007,
+    3000
+  ],
+  "old_size": 116,
+  "new_size": 30,
+  "split": "deterministic simulated split, no chronological claim",
+  "preparation_issues": 22
+}
