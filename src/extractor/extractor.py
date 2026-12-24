@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 
 from src.collector.twogis import build_twogis_cards
+from src.collector.yandex import build_yandex_cards
 from src.normalizer.domain import is_catalog_domain
 
 logger = logging.getLogger(__name__)
@@ -135,6 +136,7 @@ def parse_raw_response(
 
     if is_twogis:
         try:
+            fallback_domain = ""
             payload = json.loads(raw_content)
         except (json.JSONDecodeError, TypeError) as err:
             logger.error(
@@ -154,6 +156,9 @@ def parse_raw_response(
             source=source or "2gis",
             max_cards=None,
         )
+    elif source == "yandex_maps":
+        records = build_yandex_cards(raw_content)
+        fallback_domain = ""
     else:
         page_url = str(raw_data.get("final_url") or request_url)
         records = [

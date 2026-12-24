@@ -3,6 +3,11 @@ import os
 import time
 from pathlib import Path
 
+import argparse
+from urllib.parse import quote
+
+from src.collector.yandex import build_yandex_cards
+
 from dotenv import load_dotenv
 
 from src.collector.fetcher import fetch_page
@@ -107,7 +112,6 @@ def process_twogis(company: dict, api_key: str) -> str:
             company_id=company_id,
             company_name=company["name"],
             city=company.get("city", ""),
-            fallback_domain=company.get("website", ""),
             api_key=api_key,
         )
 
@@ -138,11 +142,69 @@ def process_twogis(company: dict, api_key: str) -> str:
         )
         return "failed"
 
+def process_yandex(company: dict) -> str:
+    source = "yandex_maps"
+    cid = company["company_id"]
+
+    query = quote(company["name"] + " фитнес", safe="")
+    url = f"https://yandex.ru/maps/2/saint-petersburg/search/{query}/?lang=ru_RU"
+
+    # Проверяем, загружали ли мы уже эту страницу
+    if is_url_saved(cid, url, source=source):
+        return "raw_exists"
+
+    result = fetch_page(url)
+    status = result["http_status"]
+    html = result["raw_content"] or ""
+
+    if result["error"] or status != 200:
+        print("Ошибка запроса:", status, result["error"])
+        return "failed"
+
+    # Проверяем наличие подходящих карточек
+    cards = build_yandex_cards(html)
+
+    if not cards:
+        print("Нет подходящих карточек. Ответ не сохранён.")
+        return "empty"
+
+    # Сохраняем исходную страницу
+    save_raw_response(cid, source, result)
+
+    print("Карточек в выдаче:", len(cards))
+
+    return "raw_saved"
 
 if __name__ == "__main__":
     load_dotenv()
     companies = load_companies("data/companies.csv")
     api_key = (os.getenv("TWOGIS_API_KEY") or "").strip()
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--yandex", nargs="+", metavar="ID")
+    args = parser.parse_args()
+
+    if args.yandex:
+        by_id = {c["company_id"]: c for c in companies}
+
+        for cid in dict.fromkeys(args.yandex):
+            if cid not in by_id:
+                parser.error(f"Нет компании {cid}")
+
+            company = by_id[cid]
+
+            print(cid, company["name"])
+
+            status = process_yandex(company)
+            print(status)
+
+            if status == "failed":
+                raise SystemExit(1)
+
+            if status != "raw_exists":
+                time.sleep(2)
+
+        raise SystemExit(0)
 
     if not api_key:
         print("Внимание: переменная окружения TWOGIS_API_KEY не задана — этап 2ГИС будет пропущен.")

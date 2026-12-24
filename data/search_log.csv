@@ -64,3 +64,5 @@ c31,2gis,,2026-12-09T08:10:56.597756+00:00,"2GIS error: HTTPSConnectionPool(host
 c33,official_website,,2026-12-09T08:11:00.795154+00:00,Missing website in input CSV,
 c19,official_website,https://runa-sport.ru,2026-12-09T08:15:27.760019+00:00,"HTTPSConnectionPool(host='runa-sport.ru', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)')))",
 c33,official_website,,2026-12-09T08:15:59.923246+00:00,Missing website in input CSV,
+c35,official_website,https://spb.alexfitness.ru,2026-12-23T23:14:01.168511+00:00,HTTP error: 403,403
+c89,official_website,https://neva33.com,2026-12-23T23:16:16.674461+00:00,"HTTPSConnectionPool(host='neva33.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1148)')))",

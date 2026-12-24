@@ -47,7 +47,7 @@ def test_parse_saved_2gis_sample_keeps_only_company_domain():
     assert len(cards) == 2
     assert [card.own_domain for card in cards] == [
         "example-fitness.test",
-        "example-fitness.test",
+        None
     ]
     assert all(not is_catalog_domain(card.own_domain) for card in cards)
     assert cards[0].url == "https://2gis.ru/firm/70000000000000001"
