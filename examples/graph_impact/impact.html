@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как одна связь меняет граф филиалов</title><style>* { box-sizing: border-box }
+body { margin: 0; background: #f3f5fa; color: #172541; font: 15px/1.49 system-ui,sans-serif }
+main { width: min(1120px,94%); margin: 32px auto }
+header { font-weight: 720; font-size: 13px; letter-spacing: 1.5px; color: #3453bc }
+h1 { margin: 6px 0 20px; font-size: clamp(26px,3vw,38px); line-height: 1.14; letter-spacing: -.03em }
+h2 { font-size: 21px; margin: 20px 0 6px }
+h3, section h2 { margin: 0 }
+h3 { font-size: 17px }
+p, ul { margin: 8px 0 }
+section, article { background: white; border: 1px solid #dfe5ef; border-radius: 16px; padding: 18px 22px; break-inside: avoid }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 16px auto }
+.head, .diagram, .links, .metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px }
+.head, .metrics { justify-content: space-between }
+.head span, small, .links, .metrics { font-size: 13px; color: #4a5775 }
+.metrics { padding: 12px 0; border-block: 1px solid #dfe5ef; margin: 12px 0 }
+.metrics b { display: block; font-size: 22px; color: #1b397b }
+.group { padding: 4px; background: #e6ecfa; border: 1px solid #b8c8ed; border-radius: 25px; white-space: nowrap }
+.group b { display: inline-block; font-size: 13px; width: 25px; line-height: 25px; text-align: center; color: white; background: #3553c3; border-radius: 50% }
+.diagram { margin: 12px 0; gap: 5px }
+.diagram small { width: 100% }
+em { font-size: 22px; margin: 0 7px; font-style: normal }
+a { color: #314fb5; text-underline-offset: 3px; overflow-wrap: anywhere }
+@media screen and (max-width: 880px) { .grid { grid-template-columns: 1fr } }
+@page { size: A4; margin: 10mm }
+@media print {
+  body { background: white; font-size: 9pt; print-color-adjust: exact }
+  main { width: 100%; margin: 0 }
+  h1 { font-size: 19pt; margin-bottom: 8px }
+  h2 { font-size: 13pt; margin-top: 12px }
+  h3 { font-size: 10pt }
+  header, small, .links, .head span, .metrics { font-size: 8pt }
+  .metrics { padding: 4px 0; margin: 4px 0 }
+  .metrics b { font-size: 12pt }
+  section, article { padding: 8px 10px }
+  .diagram, .grid, p, ul { margin: 5px 0 }
+  .grid { gap: 8px }
+}
+</style>
+<main><header>КЕЙС 04 &nbsp; / &nbsp; КОМАНДА 9</header>
+<h1>Как одна связь меняет граф филиалов</h1>
+<section><h2>Исходный прогон</h2>
+<p>Карточек 146 · решений 296 · компонент 134 ·
+пар в ручной разметке 15.</p>
+<div class="metrics"><div>Ложные объединения<b>0/7 (0.0%)</b></div>
+<div>Пропущенные дубли<b>0/5 (0.0%)</b></div>
+<div>Точность классификации<b>10/12 (83.3%)</b></div></div>
+<p>Расхождения с эталоном. Неоднозначные примеры исключены из расчёта точности.</p>
+<ul><li>Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3. <a href="https://2gis.ru/firm/70000001088950488" target="_blank" rel="noopener noreferrer">different_branch</a> → <a href="https://2gis.ru/firm/70000001103163109" target="_blank" rel="noopener noreferrer">uncertain</a></li><li>Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2. <a href="https://2gis.ru/firm/70000001007314278" target="_blank" rel="noopener noreferrer">different_branch</a> → <a href="https://2gis.ru/firm/5348552841828993" target="_blank" rel="noopener noreferrer">uncertain</a></li></ul></section>
+<h2>Имитация ошибок</h2>
+<p>Каждый опыт меняет одно решение A–B. В одной рамке находятся карточки одной группы.
+Затронуты все карточки, у которых изменился состав группы. Ссылки ведут к источникам.</p>
+<div class="grid"><article>
+    <div class="head"><h3>GW Fitness · ложный мост</h3><span>Затронуто карточек <strong>3</strong></span></div>
+    <small>A–B · uncertain → same_branch</small>
+    <div class="diagram"><span class="group"><b>B</b></span><span class="group"><b>A</b> <b>C</b></span><em>→</em><span class="group"><b>A</b> <b>B</b> <b>C</b></span>
+    <small>Групп во всей выборке &nbsp; 134 → 133</small></div>
+    <p>В обоих расчётах у одного клуба оставили только «улица долгоозёрная» без номера дома. Проверка адреса не распознала конфликт. Ложная связь присоединила к группе ещё один клуб.</p><div class="links"><a href="https://2gis.ru/firm/70000001007314278" target="_blank" rel="noopener noreferrer">A · улица туристская, 25 литера а</a><a href="https://2gis.ru/firm/5348552841828993" target="_blank" rel="noopener noreferrer">B · улица долгоозёрная</a><a href="https://gwfitness.ru/" target="_blank" rel="noopener noreferrer">C · gwfitness.ru</a></div></article><article>
+    <div class="head"><h3>StarFitness · пропущенный дубль</h3><span>Затронуто карточек <strong>2</strong></span></div>
+    <small>A–B · same_branch → нет ответа</small>
+    <div class="diagram"><span class="group"><b>A</b> <b>B</b></span><em>→</em><span class="group"><b>B</b></span><span class="group"><b>A</b></span>
+    <small>Групп во всей выборке &nbsp; 134 → 135</small></div>
+    <p>Убрали ответ для сайта и карточки 2ГИС. Другого пути между ними нет.</p><div class="links"><a href="https://starfitclub.ru/" target="_blank" rel="noopener noreferrer">A · starfitclub.ru</a><a href="https://2gis.ru/firm/70000001059508759" target="_blank" rel="noopener noreferrer">B · проспект ветеранов, 167 корпус 1</a></div></article><article>
+    <div class="head"><h3>GW Fitness · проверка адресов</h3><span>Затронуто карточек <strong>0</strong></span></div>
+    <small>A–B · uncertain → same_branch</small>
+    <div class="diagram"><span class="group"><b>B</b></span><span class="group"><b>A</b> <b>C</b></span><em>→</em><span class="group"><b>B</b></span><span class="group"><b>A</b> <b>C</b></span>
+    <small>Групп во всей выборке &nbsp; 134 → 134</small></div>
+    <p>Повторили попытку с полным адресом. Граф отклонил ребро из-за разных адресов.</p><div class="links"><a href="https://2gis.ru/firm/70000001007314278" target="_blank" rel="noopener noreferrer">A · улица туристская, 25 литера а</a><a href="https://2gis.ru/firm/5348552841828993" target="_blank" rel="noopener noreferrer">B · улица долгоозёрная, 14/2</a><a href="https://gwfitness.ru/" target="_blank" rel="noopener noreferrer">C · gwfitness.ru</a></div></article><article>
+    <div class="head"><h3>«Север» · запрет объединения</h3><span>Затронуто карточек <strong>0</strong></span></div>
+    <small>A–B · different_company → same_branch</small>
+    <div class="diagram"><span class="group"><b>A</b> <b>C</b></span><span class="group"><b>B</b></span><em>→</em><span class="group"><b>A</b> <b>C</b></span><span class="group"><b>B</b></span>
+    <small>Групп во всей выборке &nbsp; 134 → 134</small></div>
+    <p>Предложили объединить сайт и кафе. В группе сайта уже есть спортклуб, для которого явно запрещено объединение с кафе.</p><div class="links"><a href="https://www.sever-crossbox.ru/" target="_blank" rel="noopener noreferrer">A · www.sever-crossbox.ru</a><a href="https://2gis.ru/firm/70000001097020086" target="_blank" rel="noopener noreferrer">B · Север, кафе-столовая</a><a href="https://2gis.ru/firm/70000001019198709" target="_blank" rel="noopener noreferrer">C · Север, спортивный клуб</a></div></article></div>
+<section><h2>Синтетический тест порядка</h2>
+<p>Для A–B и B–C предложено совпадение, для A–C действует запрет.
+Исходный результат <b>[A, B] [C]</b>, после перестановки строк
+<b>[A, B] [C]</b>. При обратной нумерации ID получается
+<b>[A] [B, C]</b>. Первое допустимое ребро определяется сортировкой ID.</p></section>
+</main></html>

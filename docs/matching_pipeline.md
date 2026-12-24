@@ -29,6 +29,7 @@ poetry run python -m scripts.run_matching --decisions data/processed/decisions.j
 - `pairs.jsonl` — полные запросы-кандидаты, включая причины отбора;
 - `decisions.jsonl` — решения текущего запуска или копия внешнего файла;
 - `components.csv` — одна строка на карточку, ID её компоненты;
+- `graph_links.json` — [принятые рёбра дублей, связи сети и запреты](../src/graph/README.md) в трёх отдельных списках;
 - `review.jsonl` — графовые конфликты, кандидаты на ручную проверку и неопределённые эталонные пары;
 - `unverified.jsonl` — кандидаты без успешного ответа;
 - `issues.jsonl` — проблемы подготовки, включая исключённые карточки;

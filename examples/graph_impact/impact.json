@@ -1,0 +1,374 @@
+{
+  "sources": {
+    "https://2gis.ru/firm/5348552841828993": {
+      "name": "GW Fitness, фитнес-клуб",
+      "address": "улица долгоозёрная, 14/2",
+      "source": "2gis"
+    },
+    "https://2gis.ru/firm/70000001007314278": {
+      "name": "GW Fitness, фитнес-клуб",
+      "address": "улица туристская, 25 литера а",
+      "source": "2gis"
+    },
+    "https://2gis.ru/firm/70000001019198709": {
+      "name": "Север, спортивный клуб",
+      "address": "улица цветочная, 6 литера н",
+      "source": "2gis"
+    },
+    "https://2gis.ru/firm/70000001059508759": {
+      "name": "StarFitness",
+      "address": "проспект ветеранов, 167 корпус 1",
+      "source": "2gis"
+    },
+    "https://2gis.ru/firm/70000001097020086": {
+      "name": "Север, кафе-столовая",
+      "address": "улица богородская, 3 литера д",
+      "source": "2gis"
+    },
+    "https://gwfitness.ru/": {
+      "name": "GW Fitness - фитнес клубы с бассейном и франшиза в СПб | GW Fitness",
+      "address": "улица туристская, 25",
+      "source": "official_website"
+    },
+    "https://starfitclub.ru/": {
+      "name": "StarFitness | Star-Fitness",
+      "address": "проспект ветеранов, 167 корпус 1",
+      "source": "official_website"
+    },
+    "https://www.sever-crossbox.ru/": {
+      "name": "СЕВЕР | СЕВЕР - аффилированный кроссфит клуб в Московском районе СПб | Север",
+      "address": "улица цветочная, 6н",
+      "source": "official_website"
+    }
+  },
+  "observed": {
+    "cards": 146,
+    "decisions": 296,
+    "components": 134,
+    "gold_pairs": 15,
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 5,
+        "denominator": 5,
+        "ratio": 1.0,
+        "display": "5/5 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 10,
+        "denominator": 12,
+        "ratio": 0.8333333333333334,
+        "display": "10/12 (83.3%)"
+      },
+      "uncertain_answers": {
+        "numerator": 3,
+        "denominator": 15,
+        "ratio": 0.2,
+        "display": "3/15 (20.0%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 7,
+        "ratio": 0.0,
+        "display": "0/7 (0.0%)"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 5,
+        "ratio": 0.0,
+        "display": "0/5 (0.0%)"
+      }
+    },
+    "errors": [
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001103163109",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3.",
+        "model_label": "uncertain",
+        "model_error": null,
+        "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001007314278",
+        "right_id": "https://2gis.ru/firm/5348552841828993",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2.",
+        "model_label": "uncertain",
+        "model_error": null,
+        "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+      }
+    ],
+    "address_conflicts": [
+      {
+        "left_id": "https://2gis.ru/firm/5348552838725114",
+        "right_id": "https://2gis.ru/firm/70000001023261136",
+        "reason": "address_conflict"
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001095224190",
+        "reason": "address_conflict"
+      }
+    ]
+  },
+  "simulations": {
+    "false_bridge": {
+      "pair": [
+        "https://2gis.ru/firm/70000001007314278",
+        "https://2gis.ru/firm/5348552841828993"
+      ],
+      "old_label": "uncertain",
+      "new_label": "same_branch",
+      "before": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/5348552841828993"
+          ],
+          [
+            "https://2gis.ru/firm/70000001007314278",
+            "https://gwfitness.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": [
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://2gis.ru/firm/70000001007314278",
+            "reason": "uncertain"
+          },
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://gwfitness.ru/",
+            "reason": "uncertain"
+          }
+        ]
+      },
+      "after": {
+        "component_count": 133,
+        "groups": [
+          [
+            "https://2gis.ru/firm/5348552841828993",
+            "https://2gis.ru/firm/70000001007314278",
+            "https://gwfitness.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": [
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://gwfitness.ru/",
+            "reason": "uncertain"
+          }
+        ]
+      },
+      "affected_count": 3,
+      "affected_ids": [
+        "https://2gis.ru/firm/5348552841828993",
+        "https://2gis.ru/firm/70000001007314278",
+        "https://gwfitness.ru/"
+      ],
+      "address_override": {
+        "card_id": "https://2gis.ru/firm/5348552841828993",
+        "original": "улица долгоозёрная, 14/2",
+        "both_runs": "улица долгоозёрная"
+      }
+    },
+    "missing_duplicate": {
+      "pair": [
+        "https://starfitclub.ru/",
+        "https://2gis.ru/firm/70000001059508759"
+      ],
+      "old_label": "same_branch",
+      "new_label": null,
+      "before": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/70000001059508759",
+            "https://starfitclub.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": []
+      },
+      "after": {
+        "component_count": 135,
+        "groups": [
+          [
+            "https://2gis.ru/firm/70000001059508759"
+          ],
+          [
+            "https://starfitclub.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": []
+      },
+      "affected_count": 2,
+      "affected_ids": [
+        "https://2gis.ru/firm/70000001059508759",
+        "https://starfitclub.ru/"
+      ]
+    },
+    "address_guard": {
+      "pair": [
+        "https://2gis.ru/firm/70000001007314278",
+        "https://2gis.ru/firm/5348552841828993"
+      ],
+      "old_label": "uncertain",
+      "new_label": "same_branch",
+      "before": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/5348552841828993"
+          ],
+          [
+            "https://2gis.ru/firm/70000001007314278",
+            "https://gwfitness.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": [
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://2gis.ru/firm/70000001007314278",
+            "reason": "uncertain"
+          },
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://gwfitness.ru/",
+            "reason": "uncertain"
+          }
+        ]
+      },
+      "after": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/5348552841828993"
+          ],
+          [
+            "https://2gis.ru/firm/70000001007314278",
+            "https://gwfitness.ru/"
+          ]
+        ],
+        "bans": [],
+        "review": [
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://2gis.ru/firm/70000001007314278",
+            "reason": "address_conflict"
+          },
+          {
+            "left_id": "https://2gis.ru/firm/5348552841828993",
+            "right_id": "https://gwfitness.ru/",
+            "reason": "uncertain"
+          }
+        ]
+      },
+      "affected_count": 0,
+      "affected_ids": []
+    },
+    "ban_guard": {
+      "pair": [
+        "https://www.sever-crossbox.ru/",
+        "https://2gis.ru/firm/70000001097020086"
+      ],
+      "old_label": "different_company",
+      "new_label": "same_branch",
+      "before": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/70000001019198709",
+            "https://www.sever-crossbox.ru/"
+          ],
+          [
+            "https://2gis.ru/firm/70000001097020086"
+          ]
+        ],
+        "bans": [
+          {
+            "left_id": "https://2gis.ru/firm/70000001019198709",
+            "right_id": "https://2gis.ru/firm/70000001097020086",
+            "label": "different_company"
+          },
+          {
+            "left_id": "https://2gis.ru/firm/70000001097020086",
+            "right_id": "https://www.sever-crossbox.ru/",
+            "label": "different_company"
+          }
+        ],
+        "review": []
+      },
+      "after": {
+        "component_count": 134,
+        "groups": [
+          [
+            "https://2gis.ru/firm/70000001019198709",
+            "https://www.sever-crossbox.ru/"
+          ],
+          [
+            "https://2gis.ru/firm/70000001097020086"
+          ]
+        ],
+        "bans": [
+          {
+            "left_id": "https://2gis.ru/firm/70000001019198709",
+            "right_id": "https://2gis.ru/firm/70000001097020086",
+            "label": "different_company"
+          }
+        ],
+        "review": [
+          {
+            "left_id": "https://2gis.ru/firm/70000001097020086",
+            "right_id": "https://www.sever-crossbox.ru/",
+            "reason": "forbidden_pair",
+            "blocked_by": {
+              "left_id": "https://2gis.ru/firm/70000001019198709",
+              "right_id": "https://2gis.ru/firm/70000001097020086",
+              "label": "different_company"
+            }
+          }
+        ]
+      },
+      "affected_count": 0,
+      "affected_ids": []
+    }
+  },
+  "synthetic_order_test": {
+    "original": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "reversed_input": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "reversed_ids": [
+      [
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ]
+  }
+}

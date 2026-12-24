@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from scripts.run_candidates import CSV_PATH, OUTPUT as CANDIDATES, load_cards
-from src.graph import build_components
+from src.graph import build_graph
 
 PREDICTIONS = CANDIDATES / "predictions.jsonl"
 OUTPUT = Path("output/graph")
@@ -24,16 +24,19 @@ def main(argv=()) -> None:
             "poetry run python -m scripts.run_candidates --classify all"
         )
     with args.predictions.open(encoding="utf-8") as file:
-        components, review = build_components(cards, map(json.loads, file))
+        graph = build_graph(cards, map(json.loads, file))
 
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("components.json", components), ("review.json", review)):
+    for name, rows in (
+        ("components.json", graph.components), ("review.json", graph.review),
+        ("graph_links.json", graph.links),
+    ):
         (args.output / name).write_text(
             json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     print(
-        f"Карточек {len(cards)}, компонент {len(components)}, "
-        f"пар для проверки {len(review)}. Результаты в {args.output}"
+        f"Карточек {len(cards)}, компонент {len(graph.components)}, "
+        f"пар для проверки {len(graph.review)}. Результаты в {args.output}"
     )
 
 
