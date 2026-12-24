@@ -5,9 +5,11 @@ import csv
 import json
 import logging
 from pathlib import Path
+from time import perf_counter
 
 from src.analyzer import load_gold
 from src.analyzer.matcher_output import evaluate_matcher
+from src.dashboard.builder import build_snapshot, write_dashboard
 from src.dashboard.report import render_report
 from src.graph import build_components
 from src.matcher.cards import CSV_FIELDS, prepare_cards
@@ -237,13 +239,15 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         raise ValueError("Укажите ровно один режим: --live или --decisions")
     csv_path, output, report_path = map(Path, (csv_path, output, report_path))
     decisions_path = Path(decisions_path) if decisions_path is not None else None
+    html_path = output / "report.html"
+    data_path = output / "dashboard_data.json"
     target = output / "decisions.jsonl"
     artifacts = [
         output / name for name in (
             "cards.jsonl", "pairs.jsonl", "components.csv",
             "review.jsonl", "unverified.jsonl", "issues.jsonl", "evaluation.json",
         )
-    ] + [report_path]
+    ] + [report_path, html_path, data_path]
     partial = output / "decisions.partial.jsonl"
     if live:
         artifacts.append(partial)
@@ -260,6 +264,7 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         if any(same_file(path, artifact) for artifact in artifacts):
             raise ValueError(f"Входной файл совпадает с выходным: {path}")
 
+    started = perf_counter()
     cards, issues = prepare_input(csv_path)
     pairs = build_pairs(cards)
     requests = make_requests(cards, pairs)
@@ -298,6 +303,7 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     write_jsonl(output / "pairs.jsonl", requests)
     write_jsonl(output / "issues.jsonl", issues)
     components, graph_review = build_components(cards, decisions)
+    seconds_through_graph = perf_counter() - started
     members = [card_id for group in components for card_id in group["card_ids"]]
     if len(members) != len(cards) or set(members) != {card["card_id"] for card in cards}:
         raise ValueError("Компоненты не являются разбиением подготовленных карточек")
@@ -332,6 +338,12 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
     )
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report, encoding="utf-8")
+    snapshot = build_snapshot(
+        cards, pairs, decisions, components, review, unverified, evaluation,
+        mode="live" if live else "replay", seconds=seconds_through_graph,
+    )
+    write_dashboard(snapshot, html_path, data_path)
+    print(f"HTML: {html_path}")
     print(f"Карточек: {len(cards)}, кандидатов: {len(pairs)}, компонент: {len(components)}")
     print(f"Непроверенных пар: {len(unverified)}. Отчёт: {report_path}")
     return 1 if live and unverified else 0

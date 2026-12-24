@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Сопоставление филиалов</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#3956d9"/>
+        <path d="M10 10v14M10 17h7q6 0 6-6" fill="none" stroke="white" stroke-width="2.4"/>
+        <g fill="white"><circle cx="10" cy="10" r="3.4"/><circle cx="10" cy="24" r="3.4"/><circle cx="23" cy="10" r="3.4"/></g>
+      </svg>
+      Филиалы
+    </div>
+    <nav aria-label="Разделы отчёта" id="nav"></nav>
+    <button class="bordered" id="download" title="Скачать данные этого отчёта в JSON">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      Скачать JSON
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <h1 id="title">Сопоставление филиалов</h1>
+      <div id="meta"></div>
+    </div>
+    <span class="status" id="status"></span>
+  </div>
+  <noscript>Для просмотра интерактивного отчёта включите JavaScript в браузере.</noscript>
+  <section id="overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <article>
+        <div class="panel-head">
+          <h2>Решения по парам</h2>
+          <div class="switch" id="unit" aria-label="Единицы измерения">
+            <button aria-pressed="true" data-unit="count">Число</button>
+            <button aria-pressed="false" data-unit="share">%</button>
+          </div>
+        </div>
+        <p id="decision-caption"></p>
+        <div id="bars"></div>
+      </article>
+      <article>
+        <h2>Источники карточек</h2>
+        <p>Доля каждого источника в выборке</p>
+        <div class="sources">
+          <div class="ring" id="ring"><div><strong id="ring-value"></strong><small id="ring-caption"></small></div></div>
+          <div id="legend"></div>
+        </div>
+      </article>
+    </div>
+    <article id="quality">
+      <div class="panel-head">
+        <h2>Качество сопоставления</h2>
+        <div class="switch" id="scope" aria-label="Выборка для метрик">
+          <button aria-pressed="true" data-scope="all">Весь эталон</button>
+          <button aria-pressed="false" data-scope="clean">Без пар настройки</button>
+        </div>
+      </div>
+      <p id="metric-caption"></p>
+      <div class="metrics" id="metrics"></div>
+      <div id="metric-note"></div>
+    </article>
+    <article>
+      <h2>Результат группировки</h2>
+      <div id="graph-stats" class="stats"></div>
+    </article>
+  </section>
+  <section id="diagnostics" hidden></section>
+  <section id="pairs" hidden></section>
+  <section id="groups" hidden></section>
+  <footer id="footer"></footer>
+</main>
+<script id="snapshot" type="application/json"><!-- SNAPSHOT --></script>
+<script>/* SCRIPT */</script>
+</body>
+</html>

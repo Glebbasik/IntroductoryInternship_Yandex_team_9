@@ -32,9 +32,11 @@ poetry run python -m scripts.run_matching --decisions data/processed/decisions.j
 - `review.jsonl` — графовые конфликты, кандидаты на ручную проверку и неопределённые эталонные пары;
 - `unverified.jsonl` — кандидаты без успешного ответа;
 - `issues.jsonl` — проблемы подготовки, включая исключённые карточки;
-- `evaluation.json` — метрики и диагностика по gold, либо null.
+- `evaluation.json` — метрики и диагностика по gold, либо null;
+- `report.html` — автономный интерактивный дашборд;
+- `dashboard_data.json` — снимок текущего прогона с исходными данными дашборда.
 
-Статический отчёт: `src/dashboard/report.md`.
+Markdown-отчёт создаётся в `src/dashboard/report.md`. Для пересборки HTML из сохранённого снимка выполните `python3 -m scripts.run_dashboard --data data/processed/dashboard_data.json`.
 
 **Идентификаторы:** единый пайплайн использует URL из prepare_cards.
 Для повторного показа поддерживаются также числовые ID из

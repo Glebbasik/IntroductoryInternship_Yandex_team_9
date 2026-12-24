@@ -117,6 +117,12 @@ class MatchingPipelineTests(unittest.TestCase):
         partial = self.output / "decisions.partial.jsonl"
         self.assertEqual(json.loads(partial.read_text(encoding="utf-8"))["error"], "timeout")
         self.assertIn(partial.name, self.report.read_text(encoding="utf-8"))
+        snapshot = json.loads((self.output / "dashboard_data.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["summary"]["status"], "partial")
+        self.assertEqual(snapshot["summary"]["model_errors"], 1)
+        self.assertEqual(snapshot["summary"]["decisions_after_address_checks"], {})
+        self.assertEqual(len(snapshot["details"]["decisions"]), 1)
+        self.assertTrue((self.output / "report.html").is_file())
 
     def test_live_uses_classifier_adapter(self):
         def fake_classifier(cards, pairs, target):

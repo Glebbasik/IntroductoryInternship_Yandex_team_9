@@ -44,6 +44,7 @@ data/raw/*.html
 data/processed/*.partial.jsonl
 data/processed/*.csv
 data/processed/*.json
+data/processed/report.html
 
 # Test
 .pytest_cache/
