@@ -1,0 +1,33 @@
+{
+  "status": "reports_only",
+  "run_status": "complete",
+  "missing_artifacts": [
+    "candidates.jsonl",
+    "decisions.jsonl",
+    "input_cards.json"
+  ],
+  "model": "qwen3:4b-cpu10",
+  "cards": 1007,
+  "sources": {
+    "yandex_maps": 260,
+    "official_website": 94,
+    "2gis": 653
+  },
+  "candidate_pairs": 7050,
+  "path_recorded_in_results": "output/spb_reports/20261224_034133/matcher_report.json",
+  "original_report_dir": "examples/spb",
+  "files": {
+    "summary.json": {
+      "from": "examples/spb/summary.json",
+      "sha256": "e6e872507ce9f5180b5537a739e7595a175449edc8f73a65e098912d0865b33b"
+    },
+    "matcher_report.json": {
+      "from": "examples/spb/matcher_report.json",
+      "sha256": "2d86d062637789fe88b7d1efba3abee365e17eb44147c49ef73f22e09c050417"
+    },
+    "results.txt": {
+      "from": "examples/spb/results.txt",
+      "sha256": "0ca9594666dafdaed959a17d25d9c1c1a6ae0cd64a071f519b66d43ee32aa6d1"
+    }
+  }
+}

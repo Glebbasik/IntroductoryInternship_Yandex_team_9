@@ -186,7 +186,7 @@ def add_page(page, path, cards, stats):
             cards[obj.url] = prepared[0]
 
 
-def run(client, cards, stats):
+def run(client, cards, stats, goal):
     city, region, areas, rubrics = discover(client)
     common = {"type": "branch", "region_id": region, "rubric_id": rubrics,
               "fields": FIELDS, "page_size": SIZE, "locale": "ru_RU"}
@@ -194,7 +194,7 @@ def run(client, cards, stats):
     scopes = [("city", "Санкт-Петербург")] + sorted(areas.items(), key=lambda x: x[1])
     print("Поиск по рубрикам. Регион:", region, "| ID города:", city)
     for area, name in scopes:
-        if len(cards) >= GOAL:
+        if len(cards) >= goal:
             return "Цель достигнута."
         for number in range(1, MAX_PAGES + 1):
             params = {**common, "page": number}
@@ -214,7 +214,7 @@ def run(client, cards, stats):
                 before = len(cards)
                 add_page(result, path, cards, stats)
                 print(f"{name}, стр. {number}: +{len(cards)-before}, в выборке {len(cards)}", flush=True)
-                if len(cards) >= GOAL:
+                if len(cards) >= goal:
                     return "Цель достигнута."
             if area == "city" and number == 1:
                 print("По городу 2ГИС сообщает всего по этим рубрикам:", result["total"])
@@ -230,13 +230,17 @@ def run(client, cards, stats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=int, default=0, help="Сколько новых запросов разрешить")
+    parser.add_argument("--goal", type=int, default=GOAL, help="Желаемый объём подготовленных карточек")
+    parser.add_argument("--base", type=Path, default=BASE, help="Подготовленные карточки для добора")
     args = parser.parse_args()
+    if args.goal < 1:
+        parser.error("Целевой объём должен быть положительным.")
     if args.requests < 0:
         parser.error("Лимит должен быть неотрицательным.")
-    if not BASE.exists():
-        parser.error(f"Нет {BASE}. Сначала запусти scripts.filter_fitness.")
+    if not args.base.exists():
+        parser.error(f"Нет {args.base}. Сначала подготовь начальную выборку.")
     load_dotenv()
-    base = read(BASE)
+    base = read(args.base)
     cards = {c["url"]: c for c in base}
     if not cards or len(cards) != len(base) or any(c["card_id"] != c["url"] for c in base):
         parser.error("Ожидались непустые карточки с уникальными URL в card_id.")
@@ -251,8 +255,8 @@ def main():
     print("База:", len(base), "| С учётом кэша:", cached_count)
     error = False
     try:
-        if len(cards) < GOAL and args.requests:
-            print(run(client, cards, stats))
+        if len(cards) < args.goal and args.requests:
+            print(run(client, cards, stats, args.goal))
         elif not args.requests:
             print("Офлайн. Для добора укажи --requests 5.")
     except Stop as exc:
@@ -277,7 +281,7 @@ def main():
     print("Запросов за запуск:", client.calls)
     print("Добавлено за запуск:", len(cards) - cached_count)
     print("Всего добавлено к базе:", len(added))
-    print("Всего карточек:", len(final), "| До 1000:", max(GOAL - len(final), 0))
+    print("Всего карточек:", len(final), "| Осталось до цели:", max(args.goal - len(final), 0))
     print("По источникам:", dict(Counter(c["source"] for c in final)))
     print("Отсеяно по всем сохранённым страницам:", dict(stats))
     print("Пар для модели:", len(build_pairs(final)))
