@@ -35,3 +35,23 @@ a { color: #314fb5; text-underline-offset: 3px; overflow-wrap: anywhere }
   .diagram, .grid, p, ul { margin: 5px 0 }
   .grid { gap: 8px }
 }
+
+/* Kinetic screen design. Print layout is defined above. */
+@media screen {
+  body { background: radial-gradient(ellipse at 88% 0%, #eee5ff, transparent 47rem), #f7f3f0; color: #201a38; }
+  main > header { color: #543bee; }
+  h1 { font-weight: 840; font-size: clamp(34px, 5.8vw, 71px); letter-spacing: -.067em; }
+  section, article { background: #fffdfb; border-color: #e4dceb; border-top: 3px solid #7857f2; }
+  article:nth-child(even) { border-top-color: #e77956; }
+  .metrics b { color: #543bee; }
+  .group { background: #f0eafa; border-color: #d7caf6; }
+  .group b { background: #543bee; }
+  .group:nth-of-type(even) b { background: #007e73; }
+  a { color: #4f35df; }
+  a:focus-visible { outline: 2px solid #7959ff; outline-offset: 3px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  main > section, .grid > article { animation: case-enter 420ms cubic-bezier(.19,.73,.26,1) both; }
+  .grid > article:nth-child(even) { animation-delay: 85ms; }
+  @keyframes case-enter { from { opacity: .72; transform: translateY(8px); } }
+}

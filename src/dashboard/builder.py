@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from .theme import add_theme
+
 ASSETS = Path(__file__).parent
 LABELS = ("same_branch", "different_branch", "different_company", "uncertain")
 
@@ -122,6 +124,7 @@ def write_dashboard(snapshot, html_path, data_path=None):
     template = (ASSETS / "dashboard.html").read_text(encoding="utf-8")
     page = template.replace("/* STYLE */", (ASSETS / "dashboard.css").read_text(encoding="utf-8"))
     page = page.replace("/* SCRIPT */", (ASSETS / "dashboard.js").read_text(encoding="utf-8"))
+    page = add_theme(page, "matching")
     # Embedded JSON is data. A card containing </script> must not close the element.
     page = page.replace("<!-- SNAPSHOT -->", payload.replace("<", r"\u003c"))
     if data_path is not None:

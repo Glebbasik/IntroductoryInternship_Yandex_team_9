@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ru" data-report="graph"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как одна связь меняет граф филиалов</title><style>* { box-sizing: border-box }
 body { margin: 0; background: #f3f5fa; color: #172541; font: 15px/1.49 system-ui,sans-serif }
 main { width: min(1120px,94%); margin: 32px auto }
@@ -37,7 +37,176 @@ a { color: #314fb5; text-underline-offset: 3px; overflow-wrap: anywhere }
   .diagram, .grid, p, ul { margin: 5px 0 }
   .grid { gap: 8px }
 }
+
+
+/* Kinetic screen design. Print layout is defined above. */
+@media screen {
+  body { background: radial-gradient(ellipse at 88% 0%, #eee5ff, transparent 47rem), #f7f3f0; color: #201a38; }
+  main > header { color: #543bee; }
+  h1 { font-weight: 840; font-size: clamp(34px, 5.8vw, 71px); letter-spacing: -.067em; }
+  section, article { background: #fffdfb; border-color: #e4dceb; border-top: 3px solid #7857f2; }
+  article:nth-child(even) { border-top-color: #e77956; }
+  .metrics b { color: #543bee; }
+  .group { background: #f0eafa; border-color: #d7caf6; }
+  .group b { background: #543bee; }
+  .group:nth-of-type(even) b { background: #007e73; }
+  a { color: #4f35df; }
+  a:focus-visible { outline: 2px solid #7959ff; outline-offset: 3px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  main > section, .grid > article { animation: case-enter 420ms cubic-bezier(.19,.73,.26,1) both; }
+  .grid > article:nth-child(even) { animation-delay: 85ms; }
+  @keyframes case-enter { from { opacity: .72; transform: translateY(8px); } }
+}
+
 </style>
+<style>.report-theme {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 650 13px/1.4 system-ui, sans-serif;
+  color: #5b516c;
+}
+.report-theme select {
+  font: inherit; cursor: pointer;
+  padding: 7px 9px;
+  border: 1px solid #d9cfed;
+  border-radius: 8px;
+  background: #fffdfb;
+  color: #201a38;
+}
+.report-theme-bar { width: min(1040px, 94%); margin: 13px auto 0; display: flex; justify-content: flex-end; }
+[data-report="matching"] .top { gap: clamp(12px, 2vw, 32px); }
+[data-report="matching"] .report-theme { margin-left: auto; }
+[data-report="matching"] #download { margin-left: 0; }
+@media screen and (max-width: 580px) {
+  [data-report="matching"] .top { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  [data-report="matching"] .top nav { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+  [data-report="matching"] .report-theme { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
+}
+@media print { .report-theme, .report-theme-bar { display: none !important; } }
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f6efff;
+    --sub: #c1b5d2;
+    --line: #413654;
+    --blue: #b6a4ff;
+    --pale: #2e2542;
+    --surface: #241c34;
+    --green: #7ce4c8;
+    --deep-bg: #160f24;
+    --raised: #302543;
+    --paper: #1c142d;
+    --link: #baa8ff;
+    background: var(--deep-bg);
+    color: var(--ink);
+  }
+  [data-theme="dark"] body {
+    background: radial-gradient(ellipse at 86% 0%, #32204e, transparent 48rem), var(--deep-bg);
+    color: var(--ink);
+  }
+  [data-theme="dark"] .report-theme,
+  [data-theme="dark"] small,
+  [data-theme="dark"] .muted,
+  [data-theme="dark"] .sub { color: var(--sub); }
+  [data-theme="dark"] :is(input, select, .bordered) {
+    background: var(--raised); color: var(--ink); border-color: #66577b;
+  }
+  [data-theme="dark"] :is(a, td a, td span) { color: var(--link); }
+  [data-theme="dark"] :focus-visible { outline: 2px solid #c6b5ff; outline-offset: 3px; }
+  [data-theme="dark"] :is(section, article, .panel, .kpi, .card, .list) {
+    background: var(--surface); border-color: var(--line);
+  }
+
+  [data-theme="dark"][data-report="matching"] :is(#overview, #pairs, #groups, #diagnostics) { background: transparent; }
+  [data-theme="dark"][data-report="matching"] header { background: var(--paper); }
+  [data-theme="dark"] .heading { background: linear-gradient(118deg, #24163d, #352058 62%, #493080); }
+  [data-theme="dark"] .heading .jump { color: var(--ink); }
+  [data-theme="dark"] .kpi { border-top-color: var(--tone, #9c7bff); }
+  [data-theme="dark"] #quality { border-top-color: #9c7bff; }
+  [data-theme="dark"] .track { background: #3e3154; }
+  [data-theme="dark"] .legend-row { border-color: var(--line); }
+  [data-theme="dark"] .legend-row[aria-pressed="true"],
+  [data-theme="dark"] :is(summary:hover, details[open] > summary) { background: var(--raised); }
+  [data-theme="dark"] .switch button[aria-pressed="true"],
+  [data-theme="dark"] .bordered:hover:not(:disabled) { background: #473567; color: #f7efff; }
+  [data-theme="dark"] .status { background: #234939; color: #9ff0d5; }
+  [data-theme="dark"] .status.partial,
+  [data-theme="dark"] .tag.warn { background: #503122; color: #ffd3a6; }
+  [data-theme="dark"] .tag { background: #3a2b57; color: #dfd0ff; }
+  [data-theme="dark"] .report-end { background: linear-gradient(110deg, #281940, #3c265f); }
+
+  [data-theme="dark"]:is([data-report="fields"], [data-report="gold"]) :is(th, .links div) {
+    background: #392b53; color: var(--ink);
+  }
+  [data-theme="dark"]:is([data-report="fields"], [data-report="gold"]) :is(th, td, details, footer, td hr) {
+    border-color: var(--line);
+  }
+  [data-theme="dark"][data-report="fields"] tr:nth-child(odd) td,
+  [data-theme="dark"][data-report="gold"] tr:hover td { background: var(--paper); }
+  [data-theme="dark"] .note { background: #193d39; color: #c2ffed; border-color: #57ccb0; }
+  [data-theme="dark"] :is(.warn, .notice) { background: #492e22; border-color: #95643b; color: #ffdfb7; }
+  [data-theme="dark"][data-report="fields"] :is(header, footer) { color: #c2aaff; }
+  [data-theme="dark"][data-report="gold"] :is(code, .card span, footer) { color: var(--sub); }
+  [data-theme="dark"][data-report="gold"] .pill { color: #e2d0ff; }
+  [data-theme="dark"][data-report="gold"] .bar { background: #433557; }
+  [data-theme="dark"][data-report="graph"] main > header,
+  [data-theme="dark"][data-report="graph"] .metrics b { color: #c6b2ff; }
+  [data-theme="dark"][data-report="graph"] :is(.head span, .links, .metrics) { color: var(--sub); border-color: var(--line); }
+  [data-theme="dark"][data-report="graph"] .group { background: #3a2d53; border-color: #786694; }
+}
+</style>
+<script>(() => {
+  "use strict";
+  const storageKey = "case4-report-theme";
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const options = [["system", "Как в системе"], ["light", "Светлая"], ["dark", "Тёмная"]];
+  let selected = "system";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (options.some(([value]) => value === saved)) selected = saved;
+  } catch {
+    // Some browsers restrict storage when opening standalone files.
+  }
+  function apply() {
+    document.documentElement.dataset.theme = selected === "system"
+      ? (system.matches ? "dark" : "light")
+      : selected;
+  }
+  apply();
+  system.addEventListener("change", apply);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const control = document.createElement("label");
+    control.className = "report-theme";
+    const caption = document.createElement("span");
+    caption.textContent = "Тема";
+    const select = document.createElement("select");
+    for (const [value, title] of options) select.add(new Option(title, value));
+    select.value = selected;
+    select.addEventListener("change", () => {
+      selected = select.value;
+      apply();
+      try {
+        localStorage.setItem(storageKey, selected);
+      } catch {
+        // Theme changes still apply for this open page.
+      }
+    });
+    control.append(caption, select);
+
+    const anchor = document.getElementById("download");
+    if (anchor) {
+      anchor.before(control);
+    } else {
+      const toolbar = document.createElement("div");
+      toolbar.className = "report-theme-bar";
+      toolbar.append(control);
+      document.querySelector("main").before(toolbar);
+    }
+  });
+})();
+</script>
 <main><header>КЕЙС 04 &nbsp; / &nbsp; КОМАНДА 9</header>
 <h1>Как одна связь меняет граф филиалов</h1>
 <section><h2>Исходный прогон</h2>

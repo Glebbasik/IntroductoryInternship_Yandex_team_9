@@ -24,10 +24,10 @@ const labels = new Map(Object.entries({
   unknown: "Источник не указан",
 }));
 const label = value => labels.get(value) || value || "—";
-const palette = ["#405bdc", "#17a99a", "#f1a440", "#885aca", "#e07681"];
+const palette = ["#6043ee", "#007e73", "#ee7450", "#a96fd4", "#b94468"];
 const colors = new Map([
-  ["uncertain", "#e9a23b"], ["different_branch", "#405bdc"],
-  ["different_company", "#8897b6"], ["same_branch", "#13a691"],
+  ["uncertain", "#ee7450"], ["different_branch", "#6043ee"],
+  ["different_company", "#8d82ae"], ["same_branch", "#007e73"],
 ]);
 
 function node(tag, text, className) {
@@ -75,14 +75,16 @@ byId("meta").textContent = [
 byId("footer").textContent = details
   ? "Данные текущего прогона · Все ссылки на карточки открываются в новой вкладке"
   : "Источник данных — сводка прогона" + (evaluation ? " и отчёт анализатора" : "");
-byId("download").onclick = () => {
+function downloadSnapshot() {
   const url = URL.createObjectURL(new Blob([payload], {type: "application/json"}));
   const anchor = node("a");
   anchor.download = "dashboard_data.json";
   anchor.href = url;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+}
+byId("download").addEventListener("click", downloadSnapshot);
+byId("download-end").addEventListener("click", downloadSnapshot);
 
 function kpi(title, value, caption, path) {
   const box = node("div", null, "kpi");
@@ -461,11 +463,11 @@ function drawNetwork(content, ids, links) {
   for (const link of links) {
     const [x1,y1] = points.get(link.left_id);
     const [x2,y2] = points.get(link.right_id);
-    shape("line", {x1, y1, x2, y2, stroke: "#9facdc", "stroke-width": 2});
+    shape("line", {x1, y1, x2, y2, stroke: "#a599e8", "stroke-width": 2});
   }
   ids.forEach((id,i) => {
     const [x,y] = points.get(id);
-    shape("circle", {cx: x, cy: y, r: 16, fill: "#405bdc"});
+    shape("circle", {cx: x, cy: y, r: 16, fill: "#543bee"});
     shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
   });
   content.append(svg);
@@ -474,12 +476,14 @@ function drawNetwork(content, ids, links) {
 function navigate(id) {
   if (!pages.has(id)) id = "overview";
   byId("title").textContent = pages.get(id)[1];
+  byId("report-heading").classList.toggle("compact", id !== "overview");
+  byId("jump").hidden = id !== "overview";
   for (const key of pages.keys()) byId(key).hidden = key !== id;
   for (const button of byId("nav").children) {
     if (button.dataset.page === id) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({top: 0, behavior: "instant"});
 }
 function openPairs(key) {
   setPairFilter(key);
@@ -491,3 +495,19 @@ for (const [id, [title]] of pages) {
   byId("nav").append(button);
 }
 navigate("overview");
+
+// Start the chart animation when it becomes visible. The content is readable
+// throughout, including in browsers without IntersectionObserver.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("in-view");
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.12});
+  for (const panel of document.querySelectorAll("#overview article, .report-end")) {
+    observer.observe(panel);
+  }
+}

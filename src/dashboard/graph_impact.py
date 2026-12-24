@@ -4,6 +4,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .theme import add_theme
+
 
 def _link(url, text):
     label = escape(text)
@@ -85,7 +87,7 @@ def render_impact(result):
         return " ".join("[" + ", ".join(group) + "]" for group in order[key])
 
     css = Path(__file__).with_name("graph_impact.css").read_text(encoding="utf-8")
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как одна связь меняет граф филиалов</title><style>{css}</style>
 <main><header>КЕЙС 04 &nbsp; / &nbsp; КОМАНДА 9</header>
@@ -108,3 +110,4 @@ def render_impact(result):
 <b>{groups("reversed_input")}</b>. При обратной нумерации ID получается
 <b>{groups("reversed_ids")}</b>. Первое допустимое ребро определяется сортировкой ID.</p></section>
 </main></html>"""
+    return add_theme(page, "graph")

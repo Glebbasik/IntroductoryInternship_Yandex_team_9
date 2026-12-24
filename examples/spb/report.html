@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-report="matching">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -166,14 +166,345 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
   nav { gap: 16px; font-size: 13px; }
   .page { gap: 8px; }
 }
+
+/* Kinetic. Color traces the path from the run summary to its evidence. */
+:root {
+  --ink: #201a38;
+  --sub: #5b516c;
+  --line: #e4dceb;
+  --blue: #543bee;
+  --pale: #efebfa;
+  --green: #086453;
+  --surface: #fffdfb;
+  --ease-out: cubic-bezier(.19, .73, .26, 1);
+}
+body {
+  background: radial-gradient(ellipse at 92% 12%, #f4eaff, transparent 42rem), #f7f3f0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { width: min(1310px, 92%); }
+header { background: #fffaf6; }
+.top { min-height: 68px; }
+.brand { font-weight: 800; }
+nav button { font-weight: 680; }
+.bordered { border-color: #d9cfed; }
+:focus-visible { outline: 2px solid #7959ff; outline-offset: 4px; }
+.heading {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: block;
+  padding: clamp(26px, 4.6vw, 63px);
+  margin: 25px 0 18px;
+  border-radius: 22px;
+  background: linear-gradient(118deg, #1b1436 0%, #2c1856 60%, #382373 100%);
+  color: #fffaf6;
+}
+.heading-copy { position: relative; z-index: 1; max-width: 65%; }
+.heading h1 {
+  font-size: clamp(35px, 6.25vw, 89px);
+  font-weight: 840;
+  letter-spacing: -.075em;
+  line-height: .98;
+  margin: 21px 0 16px;
+  max-width: 10.5em;
+}
+.heading.compact { padding-block: clamp(24px, 3vw, 45px); }
+.heading.compact h1 { font-size: clamp(32px, 4vw, 62px); }
+.heading #meta {
+  color: #e5d9fb;
+  font-size: 14px;
+  max-width: 525px;
+  line-height: 1.6;
+}
+.heading .status {
+  display: inline-flex;
+  background: #d5fae9;
+  color: #104d42;
+  font-weight: 740;
+  letter-spacing: .01em;
+}
+.heading .status.partial { background: #ffdfc1; color: #70360a; }
+.jump {
+  display: inline-flex;
+  gap: 13px;
+  align-items: center;
+  margin-top: 24px;
+  color: #fffaf6;
+  font-weight: 740;
+  text-decoration-color: #ff987a;
+  text-underline-offset: 5px;
+  min-height: 34px;
+}
+.jump span { color: #ffad96; font-size: 20px; transition: transform 160ms var(--ease-out); }
+.jump:hover span { transform: translateY(3px); }
+.flow {
+  position: absolute;
+  top: 0;
+  left: 61%;
+  width: 42%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 57% 58%, #5738b3 2%, transparent 67%);
+}
+.flow i {
+  position: absolute;
+  top: 50%;
+  left: 48%;
+  width: clamp(210px, 37vw, 540px);
+  aspect-ratio: 1.63;
+  border-radius: 50%;
+  border: 1px solid #c8b6ff;
+  transform: translate(-50%, -50%) rotate(-33deg) scale(var(--orbit, 1));
+}
+.flow i:nth-child(1) { --orbit: 1.22; border-color: #594689; }
+.flow i:nth-child(2) { --orbit: 1.03; border-width: 11px; border-color: #7958ff transparent #bcb0ff #7958ff; }
+.flow i:nth-child(3) { --orbit: .86; border-width: 13px; border-color: #ff8e69 #ff8e69 transparent #ff8e69; }
+.flow i:nth-child(4) { --orbit: .67; border-width: 10px; border-color: transparent #28d6bb #28d6bb #4cf5d3; }
+.flow i:nth-child(5) { --orbit: .43; border-width: 2px; border-color: #e9d9ff; opacity: .65; }
+.kpis, .charts, #overview { gap: 14px; }
+article, .kpi, .list { background: var(--surface); border-radius: 19px; box-shadow: 0 3px 10px #2c184508; }
+article { padding: 26px; }
+.kpi { padding: 20px 22px; border-top: 3px solid var(--tone, #7255f5); }
+.kpi:nth-child(2) { --tone: #f28161; }
+.kpi:nth-child(3) { --tone: #22a995; }
+.kpi:nth-child(4) { --tone: #ae76d9; }
+.kpi strong { font-size: clamp(30px, 4.3vw, 60px); font-weight: 820; letter-spacing: -.048em; }
+.kpi-label { gap: 6px; font-weight: 710; color: var(--ink); }
+.icon { flex: 0 0 34px; }
+h2 { font-size: 22px; font-weight: 800; }
+.track { height: 13px; background: #efeaf6; }
+.fill {
+  transform-origin: left;
+  background-image: linear-gradient(93deg, transparent, #ffffff3b);
+}
+.bar { grid-template-columns: minmax(120px, 155px) minmax(32px, 1fr) 66px; }
+.bar span, .legend-row span { font-weight: 650; }
+.ring div { background: var(--surface); }
+.switch button, .bordered, summary, .bar, .legend-row {
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+.switch button[aria-pressed="true"], #download:hover { color: #4325d4; }
+.legend-row[aria-pressed="true"] { background: #f4eefc; border-radius: 6px; }
+details[open] summary { background: #f0ebfb; }
+#quality { border-top: 3px solid #7454ee; }
+.stats b { font-size: 27px; letter-spacing: -.045em; }
+.report-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 16px 0 25px;
+  padding: 18px 23px;
+  border-radius: 14px;
+  background: linear-gradient(104deg, #251b44, #3d2472);
+  color: #efe6ff;
+  text-align: left;
+}
+.report-end button { background: #efe7ff; color: #2b1e52; }
+.report-end button:hover:not(:disabled) { background: #fff3ec; color: #321749; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .heading-copy, .kpi, .in-view, details[open] > .detail {
+    animation: kinetic-enter 450ms var(--ease-out) both;
+  }
+  .kpi:nth-child(2) { animation-delay: 50ms; }
+  .kpi:nth-child(3) { animation-delay: 100ms; }
+  .kpi:nth-child(4) { animation-delay: 150ms; }
+  .flow i { animation: kinetic-orbit 790ms var(--ease-out) both; }
+  .flow i:nth-child(even) { animation-delay: 75ms; }
+  .in-view .fill { animation: kinetic-fill 520ms var(--ease-out) both; }
+  .in-view .bar:nth-child(2) .fill { animation-delay: 50ms; }
+  .in-view .bar:nth-child(3) .fill { animation-delay: 100ms; }
+  .in-view .bar:nth-child(4) .fill { animation-delay: 150ms; }
+  details[open] > .detail { animation-duration: 210ms; }
+}
+@keyframes kinetic-enter {
+  from { transform: translateY(9px); opacity: .7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes kinetic-orbit {
+  from { transform: translate(-28%, -54%) rotate(-54deg) scale(var(--orbit, 1)); opacity: .14; }
+}
+@keyframes kinetic-fill { from { transform: scaleX(.03); } }
+
+@media (max-width: 920px) {
+  .heading-copy { max-width: 76%; }
+  .flow { left: 69%; opacity: .75; }
+}
+@media (max-width: 580px) {
+  .wrap { width: 93%; }
+  .heading { padding: 23px 18px; margin-top: 15px; }
+  .heading-copy { max-width: 100%; }
+  .heading h1 { max-width: 11em; font-size: clamp(31px, 8.8vw, 49px); }
+  .heading #meta { font-size: 12px; }
+  .flow { left: 79%; opacity: .32; }
+  .kpi, article { padding: 15px; }
+  .kpi strong { font-size: 34px; }
+  .bar { grid-template-columns: 1fr auto; }
+  h2 { font-size: 18px; }
+  .report-end { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
 </style>
+<style>.report-theme {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 650 13px/1.4 system-ui, sans-serif;
+  color: #5b516c;
+}
+.report-theme select {
+  font: inherit; cursor: pointer;
+  padding: 7px 9px;
+  border: 1px solid #d9cfed;
+  border-radius: 8px;
+  background: #fffdfb;
+  color: #201a38;
+}
+.report-theme-bar { width: min(1040px, 94%); margin: 13px auto 0; display: flex; justify-content: flex-end; }
+[data-report="matching"] .top { gap: clamp(12px, 2vw, 32px); }
+[data-report="matching"] .report-theme { margin-left: auto; }
+[data-report="matching"] #download { margin-left: 0; }
+@media screen and (max-width: 580px) {
+  [data-report="matching"] .top { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  [data-report="matching"] .top nav { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+  [data-report="matching"] .report-theme { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
+}
+@media print { .report-theme, .report-theme-bar { display: none !important; } }
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f6efff;
+    --sub: #c1b5d2;
+    --line: #413654;
+    --blue: #b6a4ff;
+    --pale: #2e2542;
+    --surface: #241c34;
+    --green: #7ce4c8;
+    --deep-bg: #160f24;
+    --raised: #302543;
+    --paper: #1c142d;
+    --link: #baa8ff;
+    background: var(--deep-bg);
+    color: var(--ink);
+  }
+  [data-theme="dark"] body {
+    background: radial-gradient(ellipse at 86% 0%, #32204e, transparent 48rem), var(--deep-bg);
+    color: var(--ink);
+  }
+  [data-theme="dark"] .report-theme,
+  [data-theme="dark"] small,
+  [data-theme="dark"] .muted,
+  [data-theme="dark"] .sub { color: var(--sub); }
+  [data-theme="dark"] :is(input, select, .bordered) {
+    background: var(--raised); color: var(--ink); border-color: #66577b;
+  }
+  [data-theme="dark"] :is(a, td a, td span) { color: var(--link); }
+  [data-theme="dark"] :focus-visible { outline: 2px solid #c6b5ff; outline-offset: 3px; }
+  [data-theme="dark"] :is(section, article, .panel, .kpi, .card, .list) {
+    background: var(--surface); border-color: var(--line);
+  }
+
+  [data-theme="dark"][data-report="matching"] :is(#overview, #pairs, #groups, #diagnostics) { background: transparent; }
+  [data-theme="dark"][data-report="matching"] header { background: var(--paper); }
+  [data-theme="dark"] .heading { background: linear-gradient(118deg, #24163d, #352058 62%, #493080); }
+  [data-theme="dark"] .heading .jump { color: var(--ink); }
+  [data-theme="dark"] .kpi { border-top-color: var(--tone, #9c7bff); }
+  [data-theme="dark"] #quality { border-top-color: #9c7bff; }
+  [data-theme="dark"] .track { background: #3e3154; }
+  [data-theme="dark"] .legend-row { border-color: var(--line); }
+  [data-theme="dark"] .legend-row[aria-pressed="true"],
+  [data-theme="dark"] :is(summary:hover, details[open] > summary) { background: var(--raised); }
+  [data-theme="dark"] .switch button[aria-pressed="true"],
+  [data-theme="dark"] .bordered:hover:not(:disabled) { background: #473567; color: #f7efff; }
+  [data-theme="dark"] .status { background: #234939; color: #9ff0d5; }
+  [data-theme="dark"] .status.partial,
+  [data-theme="dark"] .tag.warn { background: #503122; color: #ffd3a6; }
+  [data-theme="dark"] .tag { background: #3a2b57; color: #dfd0ff; }
+  [data-theme="dark"] .report-end { background: linear-gradient(110deg, #281940, #3c265f); }
+
+  [data-theme="dark"]:is([data-report="fields"], [data-report="gold"]) :is(th, .links div) {
+    background: #392b53; color: var(--ink);
+  }
+  [data-theme="dark"]:is([data-report="fields"], [data-report="gold"]) :is(th, td, details, footer, td hr) {
+    border-color: var(--line);
+  }
+  [data-theme="dark"][data-report="fields"] tr:nth-child(odd) td,
+  [data-theme="dark"][data-report="gold"] tr:hover td { background: var(--paper); }
+  [data-theme="dark"] .note { background: #193d39; color: #c2ffed; border-color: #57ccb0; }
+  [data-theme="dark"] :is(.warn, .notice) { background: #492e22; border-color: #95643b; color: #ffdfb7; }
+  [data-theme="dark"][data-report="fields"] :is(header, footer) { color: #c2aaff; }
+  [data-theme="dark"][data-report="gold"] :is(code, .card span, footer) { color: var(--sub); }
+  [data-theme="dark"][data-report="gold"] .pill { color: #e2d0ff; }
+  [data-theme="dark"][data-report="gold"] .bar { background: #433557; }
+  [data-theme="dark"][data-report="graph"] main > header,
+  [data-theme="dark"][data-report="graph"] .metrics b { color: #c6b2ff; }
+  [data-theme="dark"][data-report="graph"] :is(.head span, .links, .metrics) { color: var(--sub); border-color: var(--line); }
+  [data-theme="dark"][data-report="graph"] .group { background: #3a2d53; border-color: #786694; }
+}
+</style>
+<script>(() => {
+  "use strict";
+  const storageKey = "case4-report-theme";
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const options = [["system", "Как в системе"], ["light", "Светлая"], ["dark", "Тёмная"]];
+  let selected = "system";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (options.some(([value]) => value === saved)) selected = saved;
+  } catch {
+    // Some browsers restrict storage when opening standalone files.
+  }
+  function apply() {
+    document.documentElement.dataset.theme = selected === "system"
+      ? (system.matches ? "dark" : "light")
+      : selected;
+  }
+  apply();
+  system.addEventListener("change", apply);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const control = document.createElement("label");
+    control.className = "report-theme";
+    const caption = document.createElement("span");
+    caption.textContent = "Тема";
+    const select = document.createElement("select");
+    for (const [value, title] of options) select.add(new Option(title, value));
+    select.value = selected;
+    select.addEventListener("change", () => {
+      selected = select.value;
+      apply();
+      try {
+        localStorage.setItem(storageKey, selected);
+      } catch {
+        // Theme changes still apply for this open page.
+      }
+    });
+    control.append(caption, select);
+
+    const anchor = document.getElementById("download");
+    if (anchor) {
+      anchor.before(control);
+    } else {
+      const toolbar = document.createElement("div");
+      toolbar.className = "report-theme-bar";
+      toolbar.append(control);
+      document.querySelector("main").before(toolbar);
+    }
+  });
+})();
+</script>
 </head>
 <body>
 <header>
   <div class="wrap top">
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <rect width="34" height="34" rx="10" fill="#3956d9"/>
+        <rect width="34" height="34" rx="10" fill="#543bee"/>
         <path d="M10 10v14M10 17h7q6 0 6-6" fill="none" stroke="white" stroke-width="2.4"/>
         <g fill="white"><circle cx="10" cy="10" r="3.4"/><circle cx="10" cy="24" r="3.4"/><circle cx="23" cy="10" r="3.4"/></g>
       </svg>
@@ -187,12 +518,16 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
   </div>
 </header>
 <main class="wrap">
-  <div class="heading">
-    <div>
+  <div class="heading" id="report-heading">
+    <div class="heading-copy">
+      <span class="status" id="status"></span>
       <h1 id="title">Сопоставление филиалов</h1>
       <div id="meta"></div>
+      <a class="jump" href="#kpis" id="jump">К показателям <span aria-hidden="true">↓</span></a>
     </div>
-    <span class="status" id="status"></span>
+    <div class="flow" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
   </div>
   <noscript>Для просмотра интерактивного отчёта включите JavaScript в браузере.</noscript>
   <section id="overview">
@@ -238,7 +573,10 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 6px; }
   <section id="diagnostics" hidden></section>
   <section id="pairs" hidden></section>
   <section id="groups" hidden></section>
-  <footer id="footer"></footer>
+  <footer class="report-end">
+    <div id="footer"></div>
+    <button class="bordered" id="download-end">Скачать снимок JSON <span aria-hidden="true">↓</span></button>
+  </footer>
 </main>
 <script id="snapshot" type="application/json">{"summary":{"status":"complete","model":"qwen3:4b-cpu10","cards":1007,"sources":{"yandex_maps":260,"official_website":94,"2gis":653},"candidate_pairs":7050,"model_errors":0,"decisions_after_address_checks":{"uncertain":4254,"different_company":501,"same_branch":421,"different_branch":1874},"components":752,"singletons":522,"graph_review_pairs":4396,"gold_total":15,"gold_available":11,"gold_by_label":{"different_branch":4,"different_company":0,"duplicate":5,"uncertain":2},"seconds_through_graph_this_run":31959.45,"city":"Санкт-Петербург"},"evaluation":{"metrics":{"duplicate_candidate_recall":{"numerator":5,"denominator":5,"ratio":1.0,"display":"5/5 (100.0%)"},"classification_accuracy":{"numerator":3,"denominator":9,"ratio":0.3333333333333333,"display":"3/9 (33.3%)"},"uncertain_answers":{"numerator":5,"denominator":11,"ratio":0.45454545454545453,"display":"5/11 (45.5%)"},"false_merges":{"numerator":0,"denominator":4,"ratio":0.0,"display":"0/4 (0.0%)"},"missed_duplicates":{"numerator":2,"denominator":5,"ratio":0.4,"display":"2/5 (40.0%)"}},"counts":{"gold_pairs":11,"candidate_pairs":7050,"gold_candidates":11,"classified_gold_pairs":11,"unanswered_gold_candidates":0,"ambiguous_gold_pairs":2,"uncheckable_component_pairs":0},"stages":{"classification_available":true,"components_available":true},"errors":[{"left_id":"https://starfitclub.ru/","right_id":"https://2gis.ru/firm/70000001059508759","expected":"duplicate","actual":"different_branch","stage":"classification","reason":"Совпадают название, домен и адрес: проспект Ветеранов, 167 к1.","model_label":"different_branch","model_error":null,"model_reason":"Общая сеть StarFitness, но разные адреса и услуги: левый — фитнес-клубы, правый — детские спортивные программы"},{"left_id":"https://starfitclub.ru/","right_id":"https://2gis.ru/firm/70000001059508759","expected":"duplicate","actual":"different_components","stage":"components","reason":"Совпадают название, домен и адрес: проспект Ветеранов, 167 к1.","model_label":"different_branch","model_error":null,"model_reason":"Общая сеть StarFitness, но разные адреса и услуги: левый — фитнес-клубы, правый — детские спортивные программы"},{"left_id":"https://www.sever-crossbox.ru/","right_id":"https://2gis.ru/firm/70000001019198709","expected":"duplicate","actual":"different_branch","stage":"classification","reason":"Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен.","model_label":"different_branch","model_error":null,"model_reason":"Общее название 'Север' и совпадение адреса 'улица цветочная, 6н', но разные услуги и домен 'sever-crossbox.ru' указывают на разные точки в одной сети"},{"left_id":"https://www.sever-crossbox.ru/","right_id":"https://2gis.ru/firm/70000001019198709","expected":"duplicate","actual":"different_components","stage":"components","reason":"Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен.","model_label":"different_branch","model_error":null,"model_reason":"Общее название 'Север' и совпадение адреса 'улица цветочная, 6н', но разные услуги и домен 'sever-crossbox.ru' указывают на разные точки в одной сети"},{"left_id":"https://2gis.ru/firm/5348553839042184","right_id":"https://2gis.ru/firm/70000001075705456","expected":"different_branch","actual":"uncertain","stage":"classification","reason":"Одна сеть A-Fitness, но Кондратьевский, 64 к6 и Авиаконструкторов, 54 ст1.","model_label":"same_branch","model_error":null,"model_reason":"Оба объекта относятся к одной сети с одинаковым названием и услугами, но разные физические адреса в Санкт-Петербурге."},{"left_id":"https://2gis.ru/firm/70000001102930034","right_id":"https://2gis.ru/firm/70000001036713293","expected":"different_branch","actual":"uncertain","stage":"classification","reason":"Одна сеть Crocus Fitness; Юрия Гагарина, 8 и Владимирский, 19.","model_label":"same_branch","model_error":null,"model_reason":"Обе организации имеют одинаковое название и одинаковые услуги, но разные адреса в Санкт-Петербурге — фитнес-клубы одной сети."},{"left_id":"https://2gis.ru/firm/70000001088950488","right_id":"https://2gis.ru/firm/70000001103163109","expected":"different_branch","actual":"uncertain","stage":"classification","reason":"Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3.","model_label":"same_branch","model_error":null,"model_reason":"Оба объекта имеют одинаковое название, одинаковые услуги и разные адреса в одном городе, что указывает на одну сеть с несколькими точками."},{"left_id":"https://2gis.ru/firm/70000001007314278","right_id":"https://2gis.ru/firm/5348552841828993","expected":"different_branch","actual":"uncertain","stage":"classification","reason":"Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2.","model_label":"same_branch","model_error":null,"model_reason":"Обе организации имеют одинаковое название 'GW Fitness, фитнес-клуб', совместимые услуги (фитнес-клубы, тренажёрные залы, центры йоги, аквааэробика), и оба адреса находятся в Санкт-Петербурге, но в разных улицах (Долгоозёрная улица, 14/2 и Туристская улица,  25 лит А)."}],"ambiguous":[{"left_id":"https://fitstationclub.ru/","right_id":"https://2gis.ru/firm/70000001033534517","expected":"uncertain","actual":"different_company","stage":"ambiguous","reason":"У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1.","selected":true,"same_component":false,"model_label":"different_company","model_error":null,"model_reason":"Несовместимые сферы деятельности: фитнес-клубы и тренажёрные залы противопоставлены тренажерным залам и групповым занятиям, но основное различие — отсутствие адреса у правой организации и разные названия (Fit station vs Главная | Fit.Station | Fit Station)."},{"left_id":"https://urbanfitclub.ru/","right_id":"https://2gis.ru/firm/70000001114227304","expected":"uncertain","actual":"uncertain","stage":"ambiguous","reason":"У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.","selected":true,"same_component":false,"model_label":"same_branch","model_error":null,"model_reason":"Обе организации — фитнес-клубы с одинаковым названием и городом, но правильный адрес отсутствует в правой карточке, поэтому это одна сеть с одной точкой."}],"unanswered":[],"uncheckable_components":[],"without_prompt_controls":{"excluded_gold_pairs":2,"metrics":{"duplicate_candidate_recall":{"numerator":4,"denominator":4,"ratio":1.0,"display":"4/4 (100.0%)"},"classification_accuracy":{"numerator":3,"denominator":7,"ratio":0.42857142857142855,"display":"3/7 (42.9%)"},"uncertain_answers":{"numerator":4,"denominator":9,"ratio":0.4444444444444444,"display":"4/9 (44.4%)"},"false_merges":{"numerator":0,"denominator":3,"ratio":0.0,"display":"0/3 (0.0%)"},"missed_duplicates":{"numerator":1,"denominator":4,"ratio":0.25,"display":"1/4 (25.0%)"}},"counts":{"gold_pairs":9,"candidate_pairs":7050,"gold_candidates":9,"classified_gold_pairs":9,"unanswered_gold_candidates":0,"ambiguous_gold_pairs":2,"uncheckable_component_pairs":0}}}}</script>
 <script>"use strict";
@@ -267,10 +605,10 @@ const labels = new Map(Object.entries({
   unknown: "Источник не указан",
 }));
 const label = value => labels.get(value) || value || "—";
-const palette = ["#405bdc", "#17a99a", "#f1a440", "#885aca", "#e07681"];
+const palette = ["#6043ee", "#007e73", "#ee7450", "#a96fd4", "#b94468"];
 const colors = new Map([
-  ["uncertain", "#e9a23b"], ["different_branch", "#405bdc"],
-  ["different_company", "#8897b6"], ["same_branch", "#13a691"],
+  ["uncertain", "#ee7450"], ["different_branch", "#6043ee"],
+  ["different_company", "#8d82ae"], ["same_branch", "#007e73"],
 ]);
 
 function node(tag, text, className) {
@@ -318,14 +656,16 @@ byId("meta").textContent = [
 byId("footer").textContent = details
   ? "Данные текущего прогона · Все ссылки на карточки открываются в новой вкладке"
   : "Источник данных — сводка прогона" + (evaluation ? " и отчёт анализатора" : "");
-byId("download").onclick = () => {
+function downloadSnapshot() {
   const url = URL.createObjectURL(new Blob([payload], {type: "application/json"}));
   const anchor = node("a");
   anchor.download = "dashboard_data.json";
   anchor.href = url;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+}
+byId("download").addEventListener("click", downloadSnapshot);
+byId("download-end").addEventListener("click", downloadSnapshot);
 
 function kpi(title, value, caption, path) {
   const box = node("div", null, "kpi");
@@ -609,6 +949,9 @@ if (details) {
   pages.set("pairs", ["Пары", "Пары-кандидаты"]);
   pages.set("groups", ["Группы", "Группы филиалов"]);
   const answers = new Map(details.decisions.map(row => [pairKey(row), row]));
+  // Старые снимки содержат только решения и итоговые группы.
+  const duplicates = details.graph_links && new Set(details.graph_links.same_branch.map(pairKey));
+  const network = details.graph_links && new Set(details.graph_links.different_branch.map(pairKey));
   const reviews = new Map();
   for (const review of details.review) {
     const key = pairKey(review);
@@ -625,14 +968,17 @@ if (details) {
     if (flags.some(row => row.origin === "graph")) tags.push("graph");
     const group = groupFor.get(pair.left_id);
     const together = group === groupFor.get(pair.right_id);
-    if (together && result === "same_branch") {
+    if (network ? network.has(key) : result === "different_branch") tags.push("network");
+    if (duplicates ? duplicates.has(key) : together && result === "same_branch") {
+      tags.push("duplicate_edge");
       if (!linksByGroup.has(group)) linksByGroup.set(group, []);
       linksByGroup.get(group).push(pair);
     }
     return {...pair, answer, flags, result, tags, together,
       search: pairSearch({...pair, reason: answer?.reason})};
   });
-  const filters = [["", "Все кандидаты"], ["graph", "На проверку графом"],
+  const filters = [["", "Все кандидаты"], ["duplicate_edge", "Принятые связи дублей"],
+    ["network", "Связи одной сети"], ["graph", "На проверку графом"],
     ["review", "Все причины проверки"], ...[...colors.keys(), "model_error", "not_classified"]
       .map(key => [key, label(key)])];
   setPairFilter = explorer("pairs", "Раскройте пару, чтобы сопоставить адреса, решение и итоговую группу.",
@@ -642,6 +988,9 @@ if (details) {
         annotate(content, "Отбор", row.reasons.map(label).join(", "));
         annotate(content, "Ответ до проверки", row.answer?.model_answer?.label);
         annotate(content, "Решение", label(row.result));
+        if (row.tags.includes("network")) {
+          annotate(content, "Связь сети", "Разные филиалы одной сети. Объединение запрещено.");
+        }
         annotate(content, "Объяснение", row.answer?.error || row.answer?.reason);
         for (const flag of row.flags) {
           const source = {graph: "Граф", matcher_review: "Проверка пары", gold_uncertain: "Эталон"};
@@ -695,11 +1044,11 @@ function drawNetwork(content, ids, links) {
   for (const link of links) {
     const [x1,y1] = points.get(link.left_id);
     const [x2,y2] = points.get(link.right_id);
-    shape("line", {x1, y1, x2, y2, stroke: "#9facdc", "stroke-width": 2});
+    shape("line", {x1, y1, x2, y2, stroke: "#a599e8", "stroke-width": 2});
   }
   ids.forEach((id,i) => {
     const [x,y] = points.get(id);
-    shape("circle", {cx: x, cy: y, r: 16, fill: "#405bdc"});
+    shape("circle", {cx: x, cy: y, r: 16, fill: "#543bee"});
     shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
   });
   content.append(svg);
@@ -708,12 +1057,14 @@ function drawNetwork(content, ids, links) {
 function navigate(id) {
   if (!pages.has(id)) id = "overview";
   byId("title").textContent = pages.get(id)[1];
+  byId("report-heading").classList.toggle("compact", id !== "overview");
+  byId("jump").hidden = id !== "overview";
   for (const key of pages.keys()) byId(key).hidden = key !== id;
   for (const button of byId("nav").children) {
     if (button.dataset.page === id) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({top: 0, behavior: "instant"});
 }
 function openPairs(key) {
   setPairFilter(key);
@@ -725,6 +1076,22 @@ for (const [id, [title]] of pages) {
   byId("nav").append(button);
 }
 navigate("overview");
+
+// Start the chart animation when it becomes visible. The content is readable
+// throughout, including in browsers without IntersectionObserver.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("in-view");
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.12});
+  for (const panel of document.querySelectorAll("#overview article, .report-end")) {
+    observer.observe(panel);
+  }
+}
 </script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <div class="wrap top">
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <rect width="34" height="34" rx="10" fill="#3956d9"/>
+        <rect width="34" height="34" rx="10" fill="#543bee"/>
         <path d="M10 10v14M10 17h7q6 0 6-6" fill="none" stroke="white" stroke-width="2.4"/>
         <g fill="white"><circle cx="10" cy="10" r="3.4"/><circle cx="10" cy="24" r="3.4"/><circle cx="23" cy="10" r="3.4"/></g>
       </svg>
@@ -26,12 +26,16 @@
   </div>
 </header>
 <main class="wrap">
-  <div class="heading">
-    <div>
+  <div class="heading" id="report-heading">
+    <div class="heading-copy">
+      <span class="status" id="status"></span>
       <h1 id="title">Сопоставление филиалов</h1>
       <div id="meta"></div>
+      <a class="jump" href="#kpis" id="jump">К показателям <span aria-hidden="true">↓</span></a>
     </div>
-    <span class="status" id="status"></span>
+    <div class="flow" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
   </div>
   <noscript>Для просмотра интерактивного отчёта включите JavaScript в браузере.</noscript>
   <section id="overview">
@@ -77,7 +81,10 @@
   <section id="diagnostics" hidden></section>
   <section id="pairs" hidden></section>
   <section id="groups" hidden></section>
-  <footer id="footer"></footer>
+  <footer class="report-end">
+    <div id="footer"></div>
+    <button class="bordered" id="download-end">Скачать снимок JSON <span aria-hidden="true">↓</span></button>
+  </footer>
 </main>
 <script id="snapshot" type="application/json"><!-- SNAPSHOT --></script>
 <script>/* SCRIPT */</script>

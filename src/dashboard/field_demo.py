@@ -3,6 +3,8 @@ from html import escape
 
 from src.analyzer.field_comparison import FIELDS
 
+from .theme import add_theme
+
 
 def grid(rows, fields, titles):
     header = "<tr><th>Поле</th>" + "".join(f"<th>{s}</th>" for s in titles) + "</tr>"
@@ -14,7 +16,7 @@ def grid(rows, fields, titles):
 
 
 def render(data, stats, summary, rows):
-    html = (data / "report_template.html").read_text(encoding="utf-8")
+    html = add_theme((data / "report_template.html").read_text(encoding="utf-8"), "fields")
     keys = ("total", "comparable", "match", "different", "left_missing",
             "right_missing", "both_missing")
     names = ("Пар", "Сравнимы", "Совпали", "Различны", "Нет А", "Нет Б", "Нет обоих")
