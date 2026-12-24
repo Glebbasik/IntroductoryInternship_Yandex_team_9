@@ -1,0 +1,869 @@
+{
+  "status": "AI-assisted preliminary; model output extracted from supplied historical console log; current graph unavailable",
+  "all": {
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0,
+        "display": "10/10 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 21,
+        "denominator": 31,
+        "ratio": 0.6774193548387096,
+        "display": "21/31 (67.7%)"
+      },
+      "uncertain_answers": {
+        "numerator": 29,
+        "denominator": 61,
+        "ratio": 0.47540983606557374,
+        "display": "29/61 (47.5%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      }
+    },
+    "counts": {
+      "gold_pairs": 100,
+      "candidate_pairs": 296,
+      "gold_candidates": 61,
+      "classified_gold_pairs": 61,
+      "unanswered_gold_candidates": 0,
+      "ambiguous_gold_pairs": 30,
+      "uncheckable_component_pairs": 0
+    },
+    "stages": {
+      "classification_available": true,
+      "components_available": false
+    },
+    "errors": [
+      {
+        "left_id": "https://2gis.ru/firm/70000001113605018",
+        "right_id": "https://2gis.ru/firm/70000001114227304",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба Urbanfit одной сети: Академика Павлова, 5 лит В и Красного Текстильщика, 10–12 лит С — разные адреса."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://2gis.ru/firm/70000001050237878",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть Fitness 24 с одним доменом, но адреса Солдата Корзуна, 1 к2 и Кустодиева, 7 к2 ст1 различаются."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001033534517",
+        "right_id": "https://fitstationclub.ru/",
+        "expected": "duplicate",
+        "actual": "different_company",
+        "stage": "classification",
+        "reason": "Официальный сайт Fit Station указывает Энергетиков, 8/1, а оферта уточняет корпус 1. Карточка 2ГИС содержит тот же адрес и бренд. В исходной выгрузке сайт был без адреса, поэтому прежняя метка была uncertain."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001103163109",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://2gis.ru/firm/70000001093356072",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть Fitness 24, но клубы находятся на Солдата Корзуна, 1 к2 и Савушкина, 126."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841828993",
+        "right_id": "https://2gis.ru/firm/70000001007314278",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838702879",
+        "right_id": "https://2gis.ru/firm/70000001006324926",
+        "expected": "different_company",
+        "actual": "different_branch",
+        "stage": "classification",
+        "reason": "Молодёжный клуб «Парус» на Ушинского, 35 к1 и фитнес-клуб «Парус» на Парадной, 3 к2 — разные объекты и категории."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001116761603",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness одной сети: Невский, 48 и Чкаловский, 7 — разные физические адреса."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001098079306",
+        "right_id": "https://2gis.ru/firm/70000001116761603",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness одной сети по адресам Гражданский, 41 лит А и Чкаловский, 7."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001098079306",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness: Невский, 48 и Гражданский, 41 лит А. Совпадает сеть, различаются адреса."
+      }
+    ],
+    "ambiguous": [
+      {
+        "left_id": "https://2gis.ru/firm/70000001114227304",
+        "right_id": "https://urbanfitclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838725114",
+        "right_id": "https://2gis.ru/firm/70000001023261136",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "Обе карточки носят название «Мои документы», но одна на Малой улице, 17, другая в Мурино на Вокзальной, 17а. Принадлежность к одной региональной сети и тип объектов не подтверждены.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001079974031",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Profitness описывает несколько точек, включая Красноармейскую, 15а; в 2ГИС указан дом 15. Недостаточно привязки сайта к одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001035004071",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт A-Fitness содержит несколько адресов, включая Шувалова, 6. Он описывает сеть, а не только клуб на Шувалова.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001090577139",
+        "right_id": "https://dathletics.com/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "D’Athletics на Руставели, 12 указан на сайте сети наряду с другим клубом. Общий сайт нельзя считать карточкой одной точки.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001021067437",
+        "right_id": "https://dathletics.com/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт D’Athletics описывает клубы на Политехнической, 17 к2 и Руставели, 12. Нет оснований присвоить общий сайт только одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001036713293",
+        "right_id": "https://2gis.ru/firm/70000001080950400",
+        "expected": "uncertain",
+        "actual": "different_branch",
+        "stage": "ambiguous",
+        "reason": "Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001007231799",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Сайт A-Fitness перечисляет несколько филиалов, включая Марата, 5/21; карточка указывает 5–7/21. Общая страница не определяет одну точку.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001018359149",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Fitness 24 на Народной, 4 имеет общий бренд и домен с многоадресной страницей сети. Её нельзя однозначно считать карточкой одного филиала.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841421773",
+        "right_id": "https://2gis.ru/firm/5348553839133362",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Два городских МФЦ «Мои документы» по разным адресам, но общий фитнес-домен из выгрузки ошибочен. Для уверенной метки одной сети нужны подтверждения обоих подразделений из официального перечня.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001031084630",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Спортлайф перечисляет несколько клубов, включая Маршала Захарова, 14; в карточке 14 к1. Нельзя привязать общую страницу к одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001075705456",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Карточка A-Fitness на Авиаконструкторов, 54 ст1 относится к сети; сайт перечисляет несколько филиалов без однозначной привязки этой общей страницы к указанному адресу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001093356072",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Адрес Савушкина, 126 присутствует на сайте Fitness 24, но сайт также перечисляет несколько других клубов; общая карточка сети не равна одной точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838528780",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У Спортлайф общий бренд и домен; сайт указывает Обводный канал, 118 наряду с другими адресами, а карточка — 118 лит С. Не подтверждена привязка общей страницы к точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001050237878",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт сети Fitness 24 содержит Кустодиева, 7 наряду с другими адресами; карта указывает 7 к2 ст1. Нет однозначной привязки общей страницы к филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001094218804",
+        "right_id": "https://fitroom.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У Fitroom совпадает домен, но название сайта повреждено кодировкой и адрес отсутствует. Нельзя подтвердить филиал в переулке Нестерова, 9.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001051898736",
+        "right_id": "https://2gis.ru/firm/70000001076498392",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Совпадают Fitness Family, домен и Кондратьевский, 15 к2 лит З, но одна карточка — кабинет эпиляции, другая — фитнес-клуб. Неясно, одна это организация или отдельная услуга.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552840008221",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Спортлайф на Балканской, 5 лит И входит в сеть, но сайт описывает сразу несколько точек; конкретная принадлежность общей страницы не установлена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838505697",
+        "right_id": "https://2gis.ru/firm/70000001067867435",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "Эверест — стоматология и клиника эстетической медицины в одном здании Галерный, 5, но категории различаются. Нет сведений о самостоятельности подразделений; домен фитнес-сайта нерелевантен.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт сети Fitness 24 перечисляет несколько адресов, включая Солдата Корзуна, 1 к2 лит Б. Карточка указывает 1 к2, но общая страница не привязана к одной точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838678286",
+        "right_id": "https://2gis.ru/firm/70000001065350912",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Fresh Fitness: один бренд, домен и Выборгское шоссе, 6, но карточки описывают фитнес-клуб и кафе. Требуется уточнить, самостоятельное ли кафе.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838682277",
+        "right_id": "https://2gis.ru/firm/70000001047283509",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "World Class и World Class SPA имеют один домен и адрес Мартынова, 38, но различную деятельность. Неясно, является ли SPA отдельной точкой или услугой клуба.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001048105555",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Совпадает название ProFitness; карточка на Ленинградском шоссе, 22, а сайт указывает несколько других филиалов. Принадлежность карточки к сети и конкретной странице недостаточно подтверждена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001044321338",
+        "right_id": "https://fitfashion.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitfashion описывает точки на Казанской и Макарова; карточка на Макарова, 60 ст1 относится к конкретному филиалу. Общая страница не идентифицирует только этот клуб.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001007314278",
+        "right_id": "https://gwfitness.ru/",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "В выгрузке сайта GW Fitness указан только адрес Туристская, 25, но актуальная главная страница перечисляет три клуба сети. Нельзя уверенно отнести общий URL исключительно к точке на Туристской.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841382344",
+        "right_id": "https://fitness-family-spb.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitness Family описывает сеть, в том числе Типанова, 27/39; карточка — Типанова, 27. Общая страница и различия номера не позволяют уверенно выделить точку.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348553838621288",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Спортлайф на Новорощинской, 4 и общий сайт сети: страница перечисляет несколько адресов, принадлежность к одному филиалу не определена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841102574",
+        "right_id": "https://2gis.ru/firm/70000001033872507",
+        "expected": "uncertain",
+        "actual": "different_branch",
+        "stage": "ambiguous",
+        "reason": "Newtone: один бренд, домен и Свердловская набережная, 62, но фитнес-центр и центр красоты/здоровья имеют разные услуги. Неясно, самостоятельны ли они.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001053014143",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Адрес Коллонтай, 31 к1 совпадает с одним из адресов сети PROFITNESS, но сайт относится к нескольким клубам.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552839536519",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitness 24 включает Ново-Рыбинскую, 19–21, но одновременно перечисляет другие филиалы. Нельзя отождествить общую карточку сайта с одной точкой.",
+        "selected": true,
+        "same_component": null
+      }
+    ],
+    "unanswered": [],
+    "uncheckable_components": []
+  },
+  "without_prompt_examples": {
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 9,
+        "denominator": 9,
+        "ratio": 1.0,
+        "display": "9/9 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 18,
+        "denominator": 28,
+        "ratio": 0.6428571428571429,
+        "display": "18/28 (64.3%)"
+      },
+      "uncertain_answers": {
+        "numerator": 29,
+        "denominator": 58,
+        "ratio": 0.5,
+        "display": "29/58 (50.0%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null,
+        "display": "нет данных"
+      }
+    },
+    "counts": {
+      "gold_pairs": 97,
+      "candidate_pairs": 296,
+      "gold_candidates": 58,
+      "classified_gold_pairs": 58,
+      "unanswered_gold_candidates": 0,
+      "ambiguous_gold_pairs": 30,
+      "uncheckable_component_pairs": 0
+    },
+    "stages": {
+      "classification_available": true,
+      "components_available": false
+    },
+    "errors": [
+      {
+        "left_id": "https://2gis.ru/firm/70000001113605018",
+        "right_id": "https://2gis.ru/firm/70000001114227304",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба Urbanfit одной сети: Академика Павлова, 5 лит В и Красного Текстильщика, 10–12 лит С — разные адреса."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://2gis.ru/firm/70000001050237878",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть Fitness 24 с одним доменом, но адреса Солдата Корзуна, 1 к2 и Кустодиева, 7 к2 ст1 различаются."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001033534517",
+        "right_id": "https://fitstationclub.ru/",
+        "expected": "duplicate",
+        "actual": "different_company",
+        "stage": "classification",
+        "reason": "Официальный сайт Fit Station указывает Энергетиков, 8/1, а оферта уточняет корпус 1. Карточка 2ГИС содержит тот же адрес и бренд. В исходной выгрузке сайт был без адреса, поэтому прежняя метка была uncertain."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001103163109",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://2gis.ru/firm/70000001093356072",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть Fitness 24, но клубы находятся на Солдата Корзуна, 1 к2 и Савушкина, 126."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841828993",
+        "right_id": "https://2gis.ru/firm/70000001007314278",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838702879",
+        "right_id": "https://2gis.ru/firm/70000001006324926",
+        "expected": "different_company",
+        "actual": "different_branch",
+        "stage": "classification",
+        "reason": "Молодёжный клуб «Парус» на Ушинского, 35 к1 и фитнес-клуб «Парус» на Парадной, 3 к2 — разные объекты и категории."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001116761603",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness одной сети: Невский, 48 и Чкаловский, 7 — разные физические адреса."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001098079306",
+        "right_id": "https://2gis.ru/firm/70000001116761603",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness одной сети по адресам Гражданский, 41 лит А и Чкаловский, 7."
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001088950488",
+        "right_id": "https://2gis.ru/firm/70000001098079306",
+        "expected": "different_branch",
+        "actual": "uncertain",
+        "stage": "classification",
+        "reason": "Два клуба DDX Fitness: Невский, 48 и Гражданский, 41 лит А. Совпадает сеть, различаются адреса."
+      }
+    ],
+    "ambiguous": [
+      {
+        "left_id": "https://2gis.ru/firm/70000001114227304",
+        "right_id": "https://urbanfitclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838725114",
+        "right_id": "https://2gis.ru/firm/70000001023261136",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "Обе карточки носят название «Мои документы», но одна на Малой улице, 17, другая в Мурино на Вокзальной, 17а. Принадлежность к одной региональной сети и тип объектов не подтверждены.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001079974031",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Profitness описывает несколько точек, включая Красноармейскую, 15а; в 2ГИС указан дом 15. Недостаточно привязки сайта к одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001035004071",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт A-Fitness содержит несколько адресов, включая Шувалова, 6. Он описывает сеть, а не только клуб на Шувалова.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001090577139",
+        "right_id": "https://dathletics.com/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "D’Athletics на Руставели, 12 указан на сайте сети наряду с другим клубом. Общий сайт нельзя считать карточкой одной точки.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001021067437",
+        "right_id": "https://dathletics.com/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт D’Athletics описывает клубы на Политехнической, 17 к2 и Руставели, 12. Нет оснований присвоить общий сайт только одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001036713293",
+        "right_id": "https://2gis.ru/firm/70000001080950400",
+        "expected": "uncertain",
+        "actual": "different_branch",
+        "stage": "ambiguous",
+        "reason": "Клуб и фитобар на Владимирском, 19; не хватает сведений о самостоятельности фитобара и принадлежности к клубу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001007231799",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Сайт A-Fitness перечисляет несколько филиалов, включая Марата, 5/21; карточка указывает 5–7/21. Общая страница не определяет одну точку.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001018359149",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Fitness 24 на Народной, 4 имеет общий бренд и домен с многоадресной страницей сети. Её нельзя однозначно считать карточкой одного филиала.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841421773",
+        "right_id": "https://2gis.ru/firm/5348553839133362",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Два городских МФЦ «Мои документы» по разным адресам, но общий фитнес-домен из выгрузки ошибочен. Для уверенной метки одной сети нужны подтверждения обоих подразделений из официального перечня.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001031084630",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Спортлайф перечисляет несколько клубов, включая Маршала Захарова, 14; в карточке 14 к1. Нельзя привязать общую страницу к одному филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001075705456",
+        "right_id": "https://afitness.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Карточка A-Fitness на Авиаконструкторов, 54 ст1 относится к сети; сайт перечисляет несколько филиалов без однозначной привязки этой общей страницы к указанному адресу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001093356072",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Адрес Савушкина, 126 присутствует на сайте Fitness 24, но сайт также перечисляет несколько других клубов; общая карточка сети не равна одной точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838528780",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У Спортлайф общий бренд и домен; сайт указывает Обводный канал, 118 наряду с другими адресами, а карточка — 118 лит С. Не подтверждена привязка общей страницы к точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001050237878",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт сети Fitness 24 содержит Кустодиева, 7 наряду с другими адресами; карта указывает 7 к2 ст1. Нет однозначной привязки общей страницы к филиалу.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001094218804",
+        "right_id": "https://fitroom.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "У Fitroom совпадает домен, но название сайта повреждено кодировкой и адрес отсутствует. Нельзя подтвердить филиал в переулке Нестерова, 9.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001051898736",
+        "right_id": "https://2gis.ru/firm/70000001076498392",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Совпадают Fitness Family, домен и Кондратьевский, 15 к2 лит З, но одна карточка — кабинет эпиляции, другая — фитнес-клуб. Неясно, одна это организация или отдельная услуга.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552840008221",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Спортлайф на Балканской, 5 лит И входит в сеть, но сайт описывает сразу несколько точек; конкретная принадлежность общей страницы не установлена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838505697",
+        "right_id": "https://2gis.ru/firm/70000001067867435",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "Эверест — стоматология и клиника эстетической медицины в одном здании Галерный, 5, но категории различаются. Нет сведений о самостоятельности подразделений; домен фитнес-сайта нерелевантен.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001023818256",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт сети Fitness 24 перечисляет несколько адресов, включая Солдата Корзуна, 1 к2 лит Б. Карточка указывает 1 к2, но общая страница не привязана к одной точке.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838678286",
+        "right_id": "https://2gis.ru/firm/70000001065350912",
+        "expected": "uncertain",
+        "actual": "different_company",
+        "stage": "ambiguous",
+        "reason": "Fresh Fitness: один бренд, домен и Выборгское шоссе, 6, но карточки описывают фитнес-клуб и кафе. Требуется уточнить, самостоятельное ли кафе.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552838682277",
+        "right_id": "https://2gis.ru/firm/70000001047283509",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "World Class и World Class SPA имеют один домен и адрес Мартынова, 38, но различную деятельность. Неясно, является ли SPA отдельной точкой или услугой клуба.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001048105555",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Совпадает название ProFitness; карточка на Ленинградском шоссе, 22, а сайт указывает несколько других филиалов. Принадлежность карточки к сети и конкретной странице недостаточно подтверждена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001044321338",
+        "right_id": "https://fitfashion.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitfashion описывает точки на Казанской и Макарова; карточка на Макарова, 60 ст1 относится к конкретному филиалу. Общая страница не идентифицирует только этот клуб.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001007314278",
+        "right_id": "https://gwfitness.ru/",
+        "expected": "uncertain",
+        "actual": "duplicate",
+        "stage": "ambiguous",
+        "reason": "В выгрузке сайта GW Fitness указан только адрес Туристская, 25, но актуальная главная страница перечисляет три клуба сети. Нельзя уверенно отнести общий URL исключительно к точке на Туристской.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841382344",
+        "right_id": "https://fitness-family-spb.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitness Family описывает сеть, в том числе Типанова, 27/39; карточка — Типанова, 27. Общая страница и различия номера не позволяют уверенно выделить точку.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348553838621288",
+        "right_id": "https://sportlifeclub.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Спортлайф на Новорощинской, 4 и общий сайт сети: страница перечисляет несколько адресов, принадлежность к одному филиалу не определена.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552841102574",
+        "right_id": "https://2gis.ru/firm/70000001033872507",
+        "expected": "uncertain",
+        "actual": "different_branch",
+        "stage": "ambiguous",
+        "reason": "Newtone: один бренд, домен и Свердловская набережная, 62, но фитнес-центр и центр красоты/здоровья имеют разные услуги. Неясно, самостоятельны ли они.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/70000001053014143",
+        "right_id": "https://profitness-club.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Адрес Коллонтай, 31 к1 совпадает с одним из адресов сети PROFITNESS, но сайт относится к нескольким клубам.",
+        "selected": true,
+        "same_component": null
+      },
+      {
+        "left_id": "https://2gis.ru/firm/5348552839536519",
+        "right_id": "https://fitnessclub24.ru/",
+        "expected": "uncertain",
+        "actual": "uncertain",
+        "stage": "ambiguous",
+        "reason": "Сайт Fitness 24 включает Ново-Рыбинскую, 19–21, но одновременно перечисляет другие филиалы. Нельзя отождествить общую карточку сайта с одной точкой.",
+        "selected": true,
+        "same_component": null
+      }
+    ],
+    "unanswered": [],
+    "uncheckable_components": []
+  }
+}
