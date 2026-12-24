@@ -42,6 +42,18 @@ class GoldReviewTests(unittest.TestCase):
                 row.update(label=label,reason='SYNTHETIC TEST ONLY',confirmation_source=row['left_url'])
             g.write_csv(path, rows, g.WORK_FIELDS)
 
+    def test_progress_distinguishes_assignments_and_actual_reviews(self):
+        manifest = self.prepare()
+        empty = g.progress(self.out)
+        self.assertEqual(empty['required_overlap'], 25)
+        self.assertEqual(empty['independent_pairs'], 0)
+        self.fill(manifest, conflict=True)
+        filled = g.progress(self.out)
+        self.assertEqual(filled['primary_completed'], 100)
+        self.assertEqual(filled['independent_pairs'], 25)
+        self.assertEqual(filled['disagreements'], 1)
+        self.assertFalse((self.out/'gold.csv').exists())
+
     def test_blind_packets_review_quota_and_reconciliation(self):
         m = self.prepare()
         self.assertEqual(len(m['pairs']),100)

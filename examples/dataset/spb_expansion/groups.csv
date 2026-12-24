@@ -1,0 +1,43 @@
+rule,key,cards,pairs_in_group,action,delta_candidates,result_candidates
+same_domain,fitnesshouse.ru,66,2145,remove,0,15216
+same_domain,fitroom.ru,42,861,remove,0,15216
+same_domain,ddxfitness.ru,28,378,remove,0,15216
+same_domain,sportlifeclub.ru,17,136,remove,-38,15178
+same_domain,urbanfitclub.ru,14,91,remove,0,15216
+same_domain,ladystretch.com,11,55,remove,0,15216
+same_domain,fitnessclub24.ru,10,45,remove,-3,15213
+same_domain,spiritfit.ru,9,36,remove,0,15216
+same_domain,spb.afitness.ru,6,15,remove,0,15216
+same_domain,xfit.ru,6,15,remove,0,15216
+similar_name_city,санкт-петербург / house,113,6328,remove,-3880,11336
+similar_name_city,санкт-петербург / fitroom,81,3240,remove,-196,15020
+similar_name_city,санкт-петербург / fitroomru,78,3003,remove,0,15216
+similar_name_city,санкт-петербург / fitnesshouse,70,2415,remove,0,15216
+similar_name_city,санкт-петербург / stretch,57,1596,remove,-1009,14207
+similar_name_city,санкт-петербург / ddx,44,946,remove,-16,15200
+similar_name_city,санкт-петербург / ddxfitness,43,903,remove,0,15216
+similar_name_city,санкт-петербург / urbanfit,32,496,remove,-395,14821
+similar_name_city,санкт-петербург / you,30,435,remove,0,15216
+similar_name_city,санкт-петербург / youstretch,29,406,remove,0,15216
+same_street_house,набережная реки смоленки / 3,6,15,remove,-11,15205
+same_street_house,улица маршала говорова / 35,6,15,remove,-9,15207
+same_street_house,набережная чёрной речки / 35,5,10,remove,-6,15210
+same_street_house,проспект владимирский / 19,5,10,remove,-4,15212
+same_street_house,проспект маршала блюхера / 9,5,10,remove,-8,15208
+same_street_house,проспект энгельса / 154,5,10,remove,-7,15209
+same_street_house,улица манчестерская / 3,5,10,remove,-6,15210
+same_street_house,улица маршала захарова / 14,5,10,remove,-1,15215
+same_street_house,улица парфёновская / 9,5,10,remove,-8,15208
+same_street_house,улица савушкина / 126,5,10,remove,-7,15209
+catalog_url,2gis.ru,653,212878,add,210418,225634
+catalog_url,yandex.ru,260,33670,add,32778,47994
+common_word,санкт-петербург / fitness,282,39621,add,32257,47473
+common_word,санкт-петербург / фитнес,96,4560,add,4500,19716
+common_word,санкт-петербург / клуб,48,1128,add,1104,16320
+common_word,санкт-петербург / fit,33,528,add,486,15702
+common_word,санкт-петербург / санкт,33,528,add,498,15714
+common_word,санкт-петербург / gym,26,325,add,304,15520
+common_word,санкт-петербург / петербурге,26,325,add,311,15527
+common_word,санкт-петербург / студия,21,210,add,200,15416
+common_word,санкт-петербург / спб,18,153,add,151,15367
+common_word,санкт-петербург / сеть,16,120,add,115,15331

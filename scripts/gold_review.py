@@ -271,7 +271,7 @@ def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, n
     for p in sorted(outside, key=lambda p: (-scores[p], p)):
         outside_rows.append({'left_id': p[0], 'right_id': p[1], 'left_name': sheet_text(text(by_url[p[0]], 'name')), 'right_name': sheet_text(text(by_url[p[1]], 'name')), 'left_address': sheet_text(text(by_url[p[0]], 'address')), 'right_address': sheet_text(text(by_url[p[1]], 'address')), 'selected_for_annotation': p in chosen})
     write_csv(output/'outside_pairs.csv', outside_rows, ['left_id','right_id','left_name','right_name','left_address','right_address','selected_for_annotation'])
-    print(f'Подготовлено пар: {target}; независимых проверок: {peer_count}; вне отбора: {sum(p not in candidates for p in chosen)}')
+    print(f'Подготовлено пар: {target}; назначено независимых проверок: {peer_count}; вне отбора: {sum(p not in candidates for p in chosen)}')
     print('Пакеты:', output/'packets')
     return manifest
 
@@ -294,7 +294,7 @@ def verified_answer(row, where):
     return label, reason, source
 
 
-def collect(output):
+def _read_answers(output, *, allow_empty=False):
     output = Path(output)
     manifest = load_manifest(output)
     by_pid = {r['pair_id']: r for r in manifest['pairs']}
@@ -306,12 +306,42 @@ def collect(output):
             if pid not in packet['pair_ids'] or pid in actual:
                 raise ValueError(f"Неожиданный или повторный ID в {packet['file']}: {pid}")
             expected = by_pid[pid]
+            role = packet['role']
+            if expected[f'{role}_annotator'] != packet['annotator'] or (
+                role == 'secondary' and expected['primary_annotator'] == packet['annotator']
+            ):
+                raise ValueError(f'Некорректное назначение участника для {pid}')
             if row['annotator'] != packet['annotator'] or any(row[f] != expected[f] for f in ('left_id', 'right_id', 'left_card_id', 'right_card_id')) or row['left_url'] != expected['left_id'] or row['right_url'] != expected['right_id']:
                 raise ValueError(f'Изменены идентификаторы или участник в паре {pid}')
             actual.add(pid)
+            if allow_empty and not any((row.get(k) or '').strip() for k in ('label', 'reason', 'confirmation_source')):
+                continue
             answers[pid, packet['role']] = verified_answer(row, f"{packet['file']} / {pid}")
         if actual != set(packet['pair_ids']):
             raise ValueError(f"Пропущены пары в {packet['file']}")
+    return manifest, answers
+
+
+def progress(output):
+    """Считать только полные ответы, не раскрывая участникам метки друг друга."""
+    manifest, answers = _read_answers(output, allow_empty=True)
+    primary = {pid for pid, role in answers if role == 'primary'}
+    secondary = {pid for pid, role in answers if role == 'secondary'}
+    paired = primary & secondary
+    result = {
+        'target': manifest['target'],
+        'primary_completed': len(primary),
+        'secondary_completed': len(secondary),
+        'independent_pairs': len(paired),
+        'required_overlap': manifest['minimum_peer_reviews'],
+        'disagreements': sum(answers[p, 'primary'][0] != answers[p, 'secondary'][0] for p in paired),
+    }
+    print(json.dumps(result, indent=2))
+    return result
+
+
+def collect(output):
+    manifest, answers = _read_answers(output)
     audit = []
     for row in manifest['pairs']:
         p = row['pair_id']
@@ -406,13 +436,15 @@ def main(argv=None):
     a.add_argument('--annotators', nargs='+', required=True)
     a.add_argument('--seed', type=int, default=24)
     a.add_argument('--include', type=Path, help='CSV известных/интересных пар left_id,right_id (без модельных ответов)')
-    for command in ('compare', 'finalize'):
+    for command in ('progress', 'compare', 'finalize'):
         b = sub.add_parser(command)
         b.add_argument('--output', type=Path, default=Path('output/gold_review'))
     args = p.parse_args(argv)
     try:
         if args.command=='prepare':
             build_packets(args.csv,args.cards,args.pairs,args.gold,args.output,args.target,args.annotators,args.seed,args.include)
+        elif args.command=='progress':
+            progress(args.output)
         elif args.command=='compare':
             compare(args.output)
         else:
