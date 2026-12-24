@@ -31,8 +31,8 @@ same_branch — один бренд, совместимые услуги и од
 different_branch — явно одна сеть, но две конкретные точки по разным адресам.
 uncertain — данных недостаточно или они противоречат друг другу.
 
-У сети общий сайт. В 2ГИС (2gis) домен иногда подставлен из поискового запроса.
-При domain_conflict или conflicting_domains не опирайся на домен.
+Поле source указывает происхождение данных. Не учитывай его при выборе метки.
+Домен может быть общим для сети или подставленным при сборе. Одного совпадения сайта недостаточно.
 В одном здании могут находиться разные организации. Совпадения адреса недостаточно.
 Общая страница сети с несколькими адресами (multiple_addresses или разделитель |)
 без однозначной привязки к точке — uncertain, даже если один адрес совпал.
@@ -70,12 +70,22 @@ def _card_data(card: PreparedCard) -> dict:
     # В raw могут быть также пути к файлам, ID запросов, служебные поля БД и даты.
     raw = card["raw"]
     fields = ("name", "address", "city", "own_domain")
+    raw_fields = {key: raw.get(key) for key in fields}
+    norm_fields = {key: card["norm"].get(key) for key in fields}
+    flags = card.get("flags", [])
+    domain = norm_fields["own_domain"]
+    # Не возвращаем отвергнутый нормализатором или спорный сайт через raw.
+    if not domain or "|" in domain or {"domain_conflict", "conflicting_domains"}.intersection(flags):
+        raw_fields["own_domain"] = norm_fields["own_domain"] = None
+    elif "|" in (raw_fields["own_domain"] or ""):
+        # Среди исходных вариантов могут быть ссылки на каталоги.
+        raw_fields["own_domain"] = None
     return {
-        "raw": {key: raw.get(key) for key in fields},
-        "norm": {key: card["norm"].get(key) for key in fields},
+        "raw": raw_fields,
+        "norm": norm_fields,
         "source": card.get("source") or raw.get("source"),
         "services": card.get("services") or raw.get("services") or None,
-        "flags": card.get("flags", []),
+        "flags": flags,
     }
 
 

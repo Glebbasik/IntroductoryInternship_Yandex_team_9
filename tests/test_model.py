@@ -77,11 +77,54 @@ def test_prompt_preserves_variants_and_does_not_assert_a_match():
         request[side] = normalize_card({"name": "Луна", "address": "ул. Седова, 1 | ул. Седова, 2"})
     system, user = request_body(request, "model")["messages"]
     assert "multiple_addresses" in system["content"]
-    assert "2ГИС" in system["content"]
     data = json.loads(user["content"])
     for card in data.values():
         assert "multiple_addresses" in card["flags"]
         assert card["norm"]["address"] == "улица седова, 1 | улица седова, 2"
+
+
+def test_new_catalog_changes_only_source_metadata():
+    request = pair()
+    request["left"]["source"] = "2gis"
+    original = request_body(request, "model")
+    request["left"]["source"] = "new_catalog"
+    updated = request_body(request, "model")
+
+    system, user = updated["messages"]
+    assert system == original["messages"][0]
+    for name in ("2гис", "2gis", "new_catalog"):
+        assert name not in system["content"].casefold()
+    expected = json.loads(original["messages"][1]["content"])
+    expected["left"]["source"] = "new_catalog"
+    assert json.loads(user["content"]) == expected
+
+
+@pytest.mark.parametrize(("domain", "flags"), [
+    ("fallback.test", ["domain_conflict"]),
+    ("fallback.test", ["conflicting_domains"]),
+    ("first.test | second.test", []),
+    (None, []),
+])
+def test_rejected_domains_cannot_leak_through_raw(domain, flags):
+    request = pair()
+    card = request["left"]
+    card["source"] = "new_catalog"
+    card["norm"]["own_domain"] = domain
+    card["flags"] = flags
+    data = json.loads(request_body(request, "model")["messages"][1]["content"])
+    for key in ("raw", "norm"):
+        assert data["left"][key]["own_domain"] is None
+        assert data["right"][key]["own_domain"] == "fallback.test"
+    assert card["raw"]["own_domain"] == "fallback.test"
+    assert card["norm"]["own_domain"] == domain
+
+
+def test_only_valid_domain_survives_mixed_raw_urls():
+    request = pair()
+    request["left"] = normalize_card({"own_domain": "https://2gis.ru/firm/1 | site.test"})
+    left = json.loads(request_body(request, "model")["messages"][1]["content"])["left"]
+    assert left["raw"]["own_domain"] is None
+    assert left["norm"]["own_domain"] == "site.test"
 
 
 @pytest.mark.parametrize("payload", [
