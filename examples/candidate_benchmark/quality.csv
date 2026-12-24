@@ -1,0 +1,10 @@
+sample,gold,cards,gold_pairs,ambiguous,gold_selected,recall_num,recall_den,precision_num,precision_den
+snapshot,manual,50,0,0,0,0,0,,
+snapshot,manual,100,0,0,0,0,0,,
+snapshot,manual,146,0,0,0,0,0,,
+snapshot,manual,250,2,0,2,1,1,,
+snapshot,manual,500,6,0,6,3,3,,
+snapshot,manual,750,9,1,9,4,4,,
+snapshot,manual,1007,11,2,11,5,5,3,3
+replay,manual,146,15,3,15,5,5,5,5
+replay,AI_pending,146,100,30,61,10,10,9,9
