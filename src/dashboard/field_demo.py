@@ -1,4 +1,5 @@
 """HTML-отчёт для фиксированной учебной выборки Санкт-Петербурга."""
+from datetime import date
 from html import escape
 
 from src.analyzer.field_comparison import FIELDS
@@ -15,8 +16,16 @@ def grid(rows, fields, titles):
     return '<table class="numbers">' + header + "".join(body) + "</table>"
 
 
-def render(data, stats, summary, rows):
+def render(data, stats, summary, rows, status):
     html = add_theme((data / "report_template.html").read_text(encoding="utf-8"), "fields")
+    checked = status["confirmed_in_window"]
+    selected = status["selected"]
+    if type(checked) is not int or type(selected) is not int or not 0 <= checked <= selected:
+        raise ValueError("Некорректные счётчики фактической повторной проверки")
+    as_of = date.fromisoformat(status["as_of"]).strftime("%d.%m.%Y")
+    html = html.replace("{{recheck_status}}", (
+        f"В отдельном плане на {as_of} подтверждено в срок {checked} из {selected} проверок."
+    ))
     keys = ("total", "comparable", "match", "different", "left_missing",
             "right_missing", "both_missing")
     names = ("Пар", "Сравнимы", "Совпали", "Различны", "Нет А", "Нет Б", "Нет обоих")

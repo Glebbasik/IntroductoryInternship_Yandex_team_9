@@ -17,7 +17,8 @@ RUN_FILES = {
     "cards": "input_cards.json", "candidates": "candidates.jsonl",
     "decisions": "decisions.jsonl", "gold": "gold_available.csv",
 }
-REQUIRED = {"cards", "candidates", "decisions"}
+INPUTS = {"cards", "candidates"}
+REQUIRED = INPUTS | {"decisions"}
 
 
 def read_json(path):
@@ -87,14 +88,20 @@ def load_dataset(path):
 def prepare_dataset(source, output, *, seed, sizes, old_size, minimum, initial_ids=None):
     cards, issues = load_dataset(source)
     ordered = stable_order(validate_cards(cards), seed)
-    if initial_ids is not None:
-        if len(initial_ids) != old_size or not initial_ids <= {c["card_id"] for c in ordered}:
-            raise ValueError("Исходные ID не совпадают с размером порции или отсутствуют в снимке")
-        # Устойчивая сортировка сохраняет порядок по seed внутри каждой порции.
-        ordered.sort(key=lambda c: c["card_id"] not in initial_ids)
     size = len(ordered)
     if not size:
         raise ValueError("В наборе нет подготовленных карточек")
+    split = "deterministic simulated split, no chronological claim"
+    if initial_ids is not None:
+        initial_ids = set(initial_ids)
+        if not initial_ids <= {card["card_id"] for card in ordered}:
+            raise ValueError("Исходная порция содержит неизвестные ID")
+        if old_size is not None and old_size != len(initial_ids):
+            raise ValueError("Размер исходной порции не совпадает с числом ID")
+        old_size = len(initial_ids)
+        # Стабильная сортировка сохраняет порядок по seed внутри обеих порций.
+        ordered.sort(key=lambda card: card["card_id"] not in initial_ids)
+        split = "original snapshot followed by additional sources, stable order within each"
     if old_size is None:
         old_size = min(size - 1, max(1, size * 4 // 5)) if size > 1 else 0
     if not 0 <= old_size < size or (not old_size and size > 1):
@@ -110,11 +117,9 @@ def prepare_dataset(source, output, *, seed, sizes, old_size, minimum, initial_i
         "seed": seed, "subset_sizes": available,
         "unavailable_sizes": sorted({n for n in sizes if n > size}),
         "old_size": old_size, "new_size": size - old_size,
-        "split": "deterministic simulated split, no chronological claim",
+        "split": split,
         "preparation_issues": len(issues),
     }
-    if initial_ids is not None:
-        info["split"] = "original snapshot followed by additional sources, stable order within each"
     with publish_directory(output) as dest:
         write_json(dest / "cards.json", ordered)
         write_json(dest / "old_cards.json", ordered[:old_size])
@@ -126,7 +131,7 @@ def prepare_dataset(source, output, *, seed, sizes, old_size, minimum, initial_i
     return info
 
 
-def _check_run(summary, report, cards, candidates, decisions=None):
+def _check_run(summary, report, cards, candidates, decisions):
     counts = report["counts"]
     if len(cards) != summary["cards"] or source_counts(cards) != summary["sources"]:
         raise ValueError("Карточки или разбивка по источникам не совпадают со сводкой")
@@ -136,6 +141,8 @@ def _check_run(summary, report, cards, candidates, decisions=None):
     keys = set()
     for row in candidates:
         key = pair_key(row)
+        if not key <= by_id.keys():
+            raise ValueError("Кандидат содержит неизвестный ID")
         if len(key) != 2 or key in keys:
             raise ValueError("В кандидатах есть повтор или пара карточки с собой")
         for side in ("left", "right"):
@@ -159,8 +166,8 @@ def _check_run(summary, report, cards, candidates, decisions=None):
 def archive_run(report_dir, output, *, cards=None, candidates=None, decisions=None, gold=None):
     inputs = {"cards": cards, "candidates": candidates, "decisions": decisions, "gold": gold}
     present = {key for key, path in inputs.items() if path is not None}
-    if present & REQUIRED and not {"cards", "candidates"} <= present:
-        raise ValueError("Для архива входных данных нужны --cards и --candidates")
+    if present & REQUIRED and not INPUTS <= present:
+        raise ValueError("Передайте вместе --cards и --candidates. Решения и эталон необязательны.")
     files = {name: report_dir / name for name in REPORTS}
     files.update({RUN_FILES[key]: inputs[key] for key in present})
     with publish_directory(output) as dest:
@@ -188,15 +195,16 @@ def _describe_run(dest, present):
     if summary["gold_available"] != report["counts"]["gold_pairs"]:
         raise ValueError("Не совпадает количество эталонных пар")
     status = "reports_only"
-    if "cards" in present:
-        cards = validate_cards(read_json(dest / RUN_FILES["cards"]))
+    if INPUTS <= present:
+        status = "inputs_verified"
         decisions = None
         if "decisions" in present:
             decisions = decode_jsonl((dest / RUN_FILES["decisions"]).read_bytes())
+            status = "input_and_decisions_verified"
+        cards = validate_cards(read_json(dest / RUN_FILES["cards"]))
         _check_run(summary, report, cards,
                    decode_jsonl((dest / RUN_FILES["candidates"]).read_bytes()),
                    decisions)
-        status = "input_and_decisions_verified" if decisions is not None else "inputs_verified"
         if "gold" in present:
             from src.analyzer import load_gold
 

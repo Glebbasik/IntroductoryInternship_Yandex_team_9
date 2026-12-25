@@ -42,18 +42,6 @@ class GoldReviewTests(unittest.TestCase):
                 row.update(label=label,reason='SYNTHETIC TEST ONLY',confirmation_source=row['left_url'])
             g.write_csv(path, rows, g.WORK_FIELDS)
 
-    def test_progress_distinguishes_assignments_and_actual_reviews(self):
-        manifest = self.prepare()
-        empty = g.progress(self.out)
-        self.assertEqual(empty['required_overlap'], 25)
-        self.assertEqual(empty['independent_pairs'], 0)
-        self.fill(manifest, conflict=True)
-        filled = g.progress(self.out)
-        self.assertEqual(filled['primary_completed'], 100)
-        self.assertEqual(filled['independent_pairs'], 25)
-        self.assertEqual(filled['disagreements'], 1)
-        self.assertFalse((self.out/'gold.csv').exists())
-
     def test_blind_packets_review_quota_and_reconciliation(self):
         m = self.prepare()
         self.assertEqual(len(m['pairs']),100)
@@ -94,6 +82,36 @@ class GoldReviewTests(unittest.TestCase):
         (self.out/'snapshot'/'source.csv').write_text('changed')
         with self.assertRaises(ValueError):
             g.finalize(self.out)
+
+    def test_progress_requires_two_complete_answers(self):
+        manifest = self.prepare()
+        self.fill(manifest)
+        self.assertEqual(g.progress(self.out)['independent_pairs'], 25)
+        packet = next(item for item in manifest['packets'] if item['role'] == 'secondary')
+        path = self.out / 'packets' / packet['file']
+        rows = g.read_csv(path)
+        rows[0]['confirmation_source'] = ''
+        g.write_csv(path, rows, g.WORK_FIELDS)
+        before = path.read_bytes()
+        result = g.progress(self.out)
+        self.assertEqual(result['primary_completed'], 100)
+        self.assertEqual(result['secondary_completed'], 24)
+        self.assertEqual(result['independent_pairs'], 24)
+        self.assertEqual(path.read_bytes(), before)
+        with self.assertRaises(ValueError):
+            g.compare(self.out)
+
+    def test_replacements_reject_duplicate_destination(self):
+        pairs = [('a', 'b'), ('a', 'c')]
+        chosen = dict.fromkeys(pairs, 'original_gold')
+        path = self.root / 'replacements.csv'
+        rows = [dict(left_id=a, right_id=b, pair_id=g.pair_id((a, b)),
+                     left_new='b', right_new='c', replacement_id=g.pair_id(('b', 'c')))
+                for a, b in pairs]
+        g.write_csv(path, rows, list(rows[0]))
+        with self.assertRaisesRegex(ValueError, 'повторяется'):
+            g.apply_replacements(path, pairs, chosen, set(), {'a', 'b', 'c'})
+        self.assertEqual(set(chosen), set(pairs))
 
     def test_existing_directory_not_overwritten(self):
         self.prepare()

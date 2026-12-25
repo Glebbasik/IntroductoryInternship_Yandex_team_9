@@ -127,6 +127,8 @@ def benchmark(args):
         "python": platform.python_implementation() + " " + platform.python_version(),
         "snapshot_sha256": hashlib.sha256(args.cards.read_bytes()).hexdigest(),
         "real_cards": len(snapshot), "seed": args.seed, "copies": args.copies,
+        "stress_sample": "Copies of real profiles with distinct IDs, including originals"
+                         if args.copies > 1 else None,
         "time": "median perf_counter_ns, ms", "repeats": args.repeats,
         "peak": "tracemalloc bytes, separate run", "llm_calls": 0,
         "incremental": {"seed": 9, "old_size": 116, "identical": True},

@@ -107,6 +107,15 @@ def evaluate_matcher(
         "metrics": independent["metrics"],
         "counts": independent["counts"],
     }
+    pending = sum(row.get("human_review_status") == "pending" for row in gold)
+    if pending:
+        required = sum(row.get("peer_review_required") == "true" for row in gold)
+        report["annotation_note"] = (
+            f"Предварительная разметка. Ожидают ручной проверки {pending} из {len(gold)} пар. "
+            f"Для независимой проверки назначено пар — {required}."
+        )
+        if required and pending == len(gold):
+            report["annotation_note"] += " Подтверждённых проверок пока нет."
     return report
 
 

@@ -184,6 +184,8 @@ def render_report(cards, pairs, decisions, components, review, unverified, issue
     if evaluation is None:
         lines.append("Эталонная разметка не передана.")
     else:
+        if evaluation.get("annotation_note"):
+            lines.extend([f"> **{cell(evaluation['annotation_note'])}**", ""])
         titles = {
             "duplicate_candidate_recall": "Полнота отбора дублей",
             "classification_accuracy": "Точность классификации",

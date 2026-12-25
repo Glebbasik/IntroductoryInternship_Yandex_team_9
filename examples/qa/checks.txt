@@ -1,0 +1,205 @@
+The currently activated Python version 3.12.16 is not supported by the project (>=3.15).
+Trying to find and use a compatible version.
+Using python3 (3.15.3)
+Creating virtualenv introductoryinternship in .venv
+Installing dependencies from lock file
+
+Package operations: 31 installs, 0 updates, 0 removals
+
+  - Installing beautifulsoup4 (4.15.0)
+  - Installing certifi (2026.11.20)
+  - Installing charset-normalizer (3.5.3)
+  - Installing contourpy (1.4.0)
+  - Installing coverage (7.18.0)
+  - Installing cycler (0.12.1)
+  - Installing fonttools (4.69.1)
+  - Installing idna (3.21)
+  - Installing iniconfig (2.3.1)
+  - Installing kiwisolver (1.5.1)
+  - Installing lxml (6.2.1)
+  - Installing matplotlib (3.11.2)
+  - Installing numpy (2.5.5)
+  - Installing packaging (26.4)
+  - Installing pandas (3.1.2)
+  - Installing pillow (13.0.0)
+  - Installing pluggy (1.7.0)
+  - Installing psycopg2-binary (2.9.13)
+  - Installing pygments (2.21.0)
+  - Installing pyparsing (3.3.3)
+  - Installing pytest (9.2.0)
+  - Installing pytest-cov (7.1.0)
+  - Installing python-dateutil (4.0.0)
+  - Installing python-dotenv (1.2.4)
+  - Installing requests (2.34.2)
+  - Installing soupsieve (4.1.4)
+  - Installing sqlalchemy (2.1.10)
+  - Installing tqdm (4.70.1)
+  - Installing typing-extensions (4.16.0)
+  - Installing tzdata (2026.6)
+  - Installing urllib3 (2.8.0)
+........................................................................ [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 87%]
+..............................                                           [100%]
+246 passed in 10.93s
+INFO Карточек=146, возможных пар=10585, кандидатов=296, доля=2.80%
+HTML: data/processed/report.html
+Карточек: 146, кандидатов: 296, компонент: 134
+Непроверенных пар: 0. Отчёт: src/dashboard/report.md
+Для https://2gis.ru/firm/70000001007231799 домены расходятся, отбор по ним отключён
+Карточек 146, компонент 145, пар для проверки 0. Результаты в output/sample_graph
+Результаты: output/a
+{
+  "input": "data/extracted_websites.csv",
+  "input_sha256": "1174eb0bdfeb7c8072786f06f907f1a4e87bbf0069b10483e4b22767933e6d97",
+  "prepared_cards": 146,
+  "sources": {
+    "2gis": 116,
+    "official_website": 30
+  },
+  "required_for_big_data": 3000,
+  "target_met": false,
+  "shortfall": 2854,
+  "selection": "SHA-256 of seed + newline + card_id, then card_id",
+  "seed": 42,
+  "subset_sizes": [
+    50,
+    100,
+    146
+  ],
+  "unavailable_sizes": [
+    500,
+    1007,
+    3000
+  ],
+  "old_size": 116,
+  "new_size": 30,
+  "split": "deterministic simulated split, no chronological claim",
+  "preparation_issues": 22
+}
+Результаты: output/b
+{
+  "input": "data/extracted_websites.csv",
+  "input_sha256": "1174eb0bdfeb7c8072786f06f907f1a4e87bbf0069b10483e4b22767933e6d97",
+  "prepared_cards": 146,
+  "sources": {
+    "2gis": 116,
+    "official_website": 30
+  },
+  "required_for_big_data": 3000,
+  "target_met": false,
+  "shortfall": 2854,
+  "selection": "SHA-256 of seed + newline + card_id, then card_id",
+  "seed": 42,
+  "subset_sizes": [
+    50,
+    100,
+    146
+  ],
+  "unavailable_sizes": [
+    500,
+    1007,
+    3000
+  ],
+  "old_size": 116,
+  "new_size": 30,
+  "split": "deterministic simulated split, no chronological claim",
+  "preparation_issues": 22
+}
+Карточки: 116 + 30 = 146
+Новая — старая: 95, новая — новая: 14
+Решения: повторно использовано 187, новых 109
+Добавление: 5.523 мс, из них граф: 1.173 мс
+Полный пересчёт: 6.803 мс. Отчёт: output/dataset_incremental/comparison.json
+Состав групп, пары, решения, связи, запреты и очереди проверки совпали.
+Результаты: output/actual
+{
+  "selected": 25,
+  "confirmed_in_window": 0,
+  "available_in_window": 0,
+  "unavailable_in_window": 0,
+  "statuses": {
+    "not_checked": 25
+  },
+  "windows": {
+    "expired": 25
+  },
+  "field_counts_in_window": {},
+  "as_of": "2026-12-24"
+}
+Результаты: output/spb_archive
+{
+  "status": "reports_only",
+  "run_status": "complete",
+  "missing_artifacts": [
+    "candidates.jsonl",
+    "decisions.jsonl",
+    "input_cards.json"
+  ],
+  "model": "qwen3:4b-cpu10",
+  "cards": 1007,
+  "sources": {
+    "yandex_maps": 260,
+    "official_website": 94,
+    "2gis": 653
+  },
+  "candidate_pairs": 7050,
+  "path_recorded_in_results": "output/spb_reports/20261224_034133/matcher_report.json",
+  "original_report_dir": "examples/spb",
+  "files": {
+    "summary.json": {
+      "from": "examples/spb/summary.json",
+      "sha256": "e6e872507ce9f5180b5537a739e7595a175449edc8f73a65e098912d0865b33b"
+    },
+    "matcher_report.json": {
+      "from": "examples/spb/matcher_report.json",
+      "sha256": "2d86d062637789fe88b7d1efba3abee365e17eb44147c49ef73f22e09c050417"
+    },
+    "results.txt": {
+      "from": "examples/spb/results.txt",
+      "sha256": "0ca9594666dafdaed959a17d25d9c1c1a6ae0cd64a071f519b66d43ee32aa6d1"
+    }
+  }
+}
+Подготовлено пар: 100. Назначено независимых проверок: 25; вне отбора: 39
+Пакеты: output/gold_review/packets
+INFO Карточек=146, возможных пар=10585, кандидатов=296, доля=2.80%
+HTML: output/demo/report.html
+Карточек: 146, кандидатов: 296, компонент: 134
+Непроверенных пар: 0. Отчёт: output/demo/report.md
+INFO Карточек=146, возможных пар=10585, кандидатов=296, доля=2.80%
+INFO Запись 2 пропущена: Санкт-Петербург не подтверждён
+INFO Повтор URL https://2gis.ru/firm/70000001007231799 в записях 31 и 117
+WARNING Для https://2gis.ru/firm/70000001007231799 домены расходятся, отбор по ним отключён
+HTML: output/partial/report.html
+Карточек: 146, кандидатов: 296, компонент: 145
+Непроверенных пар: 292. Отчёт: output/partial/report.md
+INFO Карточек=146, возможных пар=10585, кандидатов=296, доля=2.80%
+HTML: output/extended/report.html
+Карточек: 146, кандидатов: 296, компонент: 134
+Непроверенных пар: 0. Отчёт: output/extended/report.md
+Карточки: 116 + 30 = 146
+Новая — старая: 100, новая — новая: 10
+Решения: повторно использовано 186, новых 110
+Добавление: 5.557 мс, из них граф: 1.009 мс
+Полный пересчёт: 11.685 мс. Отчёт: output/incremental/comparison.json
+Состав групп, пары, решения, связи, запреты и очереди проверки совпали.
+Результаты и исходные ссылки в output/graph_impact/impact.json и output/graph_impact/impact.html
+Имитация false_bridge: 134 → 133 групп, затронуто карточек 3
+Имитация missing_duplicate: 134 → 135 групп, затронуто карточек 2
+Имитация address_guard: 134 → 134 групп, затронуто карточек 0
+Имитация ban_guard: 134 → 134 групп, затронуто карточек 0
+Учебный сценарий K4-02 Counter({'stable': 136, 'both_missing': 5, 'changed': 2, 'appeared': 1})
+output/field_demo/spb_fields.html
+HTML: output/spb/report.html
+HTML: output/demo/rebuilt.html
+real 50 карточек, 14 кандидатов
+real 100 карточек, 58 кандидатов
+real 146 карточек, 131 кандидатов
+real 250 карточек, 451 кандидатов
+real 500 карточек, 1702 кандидатов
+real 750 карточек, 3874 кандидатов
+real 1007 карточек, 7050 кандидатов
+stress 3021 карточек, 66471 кандидатов
+Результаты: output/candidate_benchmark
+DONE

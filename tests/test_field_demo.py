@@ -48,6 +48,7 @@ def test_demo_report(tmp_path):
     build(tmp_path)
     html = (tmp_path / "spb_fields.html").read_text(encoding="utf-8")
     assert "98,6%" in html and "Учебный сценарий" in html
+    assert "на 24.12.2026 подтверждено в срок 0 из 25 проверок" in html
     assert "второго участника" not in html and "{{" not in html
     assert html.count("<details>") == 120
     assert html.count("<footer>") == 16

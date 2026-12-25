@@ -57,6 +57,71 @@ def build_snapshot(cards, pairs, decisions, components, review, unverified, eval
     }
 
 
+def _validate_details(details, summary):
+    """Проверить состав снимка, включая случаи с одинаковым числом записей."""
+    cards = details["cards"]
+    ids = {card["id"] for card in cards}
+    if len(ids) != len(cards) or any(not isinstance(uid, str) or not uid.strip() for uid in ids):
+        raise ValueError("Пустой или повторяющийся ID карточки")
+    if Counter(card.get("source") or "unknown" for card in cards) != Counter(summary["sources"]):
+        raise ValueError("Источники карточек не совпадают со сводкой")
+
+    groups = details["components"]
+    membership = {}
+    group_ids = set()
+    for group in groups:
+        gid = group["component_id"]
+        if gid in group_ids or not group["card_ids"]:
+            raise ValueError("Пустая группа или повторный ID группы")
+        group_ids.add(gid)
+        for uid in group["card_ids"]:
+            if uid in membership or uid not in ids:
+                raise ValueError("Карточка повторяется в группах или отсутствует в снимке")
+            membership[uid] = gid
+    if membership.keys() != ids or sum(len(g["card_ids"]) == 1 for g in groups) != summary["singletons"]:
+        raise ValueError("Состав групп не соответствует карточкам или сводке")
+
+    def key(row):
+        pair = frozenset((row["left_id"], row["right_id"]))
+        if len(pair) != 2 or not pair <= ids:
+            raise ValueError("Ссылка на отсутствующую карточку или пару с собой")
+        return pair
+
+    candidates = {key(row) for row in details["pairs"]}
+    if len(candidates) != len(details["pairs"]):
+        raise ValueError("Повтор пары кандидатов")
+    if any(not isinstance(row.get("reasons"), list) for row in details["pairs"]):
+        raise ValueError("У кандидата нет списка причин отбора")
+    answers = {}
+    for row in details["decisions"]:
+        pair = key(row)
+        if pair not in candidates or pair in answers:
+            raise ValueError("Лишнее или повторное решение в снимке")
+        answers[pair] = None if row.get("error") else row["label"]
+    labels = Counter(answers.values())
+    if (labels.pop(None, 0) != summary["model_errors"]
+            or labels != Counter(summary["decisions_after_address_checks"])):
+        raise ValueError("Ответы не соответствуют сводке")
+    missing = {pair for pair in candidates if not answers.get(pair)}
+    if missing != {key(row) for row in details["unverified"]}:
+        raise ValueError("Список пар без ответа не соответствует решениям")
+    graph_review = set()
+    for row in details["review"]:
+        pair = key(row)
+        if row["origin"] == "graph":
+            graph_review.add(pair)
+        elif row["origin"] != "gold_uncertain" and pair not in candidates:
+            raise ValueError("Проверка относится к другой выборке")
+    if len(graph_review) != summary["graph_review_pairs"] or not graph_review <= candidates:
+        raise ValueError("Очередь графа не соответствует сводке")
+    if "graph_links" in details:
+        for label in ("same_branch", "different_branch", "different_company"):
+            for row in details["graph_links"][label]:
+                together = membership.get(row["left_id"]) == membership.get(row["right_id"])
+                if answers.get(key(row)) != label or together != (label == "same_branch"):
+                    raise ValueError("Связь графа противоречит решениям или составу групп")
+
+
 def validate_snapshot(snapshot):
     """Reject mismatched summary/evaluation files before replacing an existing report."""
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("summary"), dict):
@@ -81,7 +146,11 @@ def validate_snapshot(snapshot):
     answered = sum(counts.values())
     if answered + summary["model_errors"] > total:
         raise ValueError("Число ответов и ошибок превышает число кандидатов")
-    if summary.get("status") == "complete" and answered != total:
+    if summary.get("status") not in ("complete", "partial"):
+        raise ValueError("Неизвестный статус прогона")
+    if summary["status"] == "partial" and answered == total:
+        raise ValueError("Для неполного прогона указаны ответы на все пары")
+    if summary["status"] == "complete" and answered != total:
         raise ValueError("В полном прогоне должны быть ответы на все пары")
     seconds = summary.get("seconds_through_graph_this_run")
     if seconds is not None and not (isinstance(seconds, (int, float))
@@ -96,8 +165,15 @@ def validate_snapshot(snapshot):
             raise ValueError("Размер эталона в сводке и отчёте анализатора различается")
         for section in (evaluation, evaluation.get("without_prompt_controls")):
             if section is not None:
+                if section["counts"]["candidate_pairs"] != total:
+                    raise ValueError("Число пар в срезе оценки отличается от сводки")
+                if section is not evaluation and (
+                    section["counts"]["gold_pairs"] + section["excluded_gold_pairs"] != gold_count
+                ):
+                    raise ValueError("Неверное число исключённых пар настройки")
                 for item in section["metrics"].values():
-                    if not 0 <= item["numerator"] <= item["denominator"]:
+                    n, d = item["numerator"], item["denominator"]
+                    if type(n) is not int or type(d) is not int or not 0 <= n <= d:
                         raise ValueError("Некорректная доля в результатах оценки")
     details = snapshot.get("details")
     if details is not None:
@@ -105,6 +181,7 @@ def validate_snapshot(snapshot):
             raise ValueError("Детализация не соответствует сводке")
         if len(details["components"]) != summary["components"] or len(details["unverified"]) != total - answered:
             raise ValueError("Проверьте компоненты и непроверенные пары")
+        _validate_details(details, summary)
 
 
 def _publish(path, content):

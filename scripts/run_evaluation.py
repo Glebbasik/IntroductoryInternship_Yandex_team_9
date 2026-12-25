@@ -1,10 +1,10 @@
 """Офлайн-проверка решений с URL в качестве идентификаторов карточек."""
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
+from scripts.run_matching import prepare_input, validate_decisions
 from src.analyzer import evaluate, load_gold
 from src.analyzer.matcher_output import decision_label
 
@@ -29,16 +29,15 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("output/analyzer/report.json"))
     args = parser.parse_args()
 
-    from src.matcher.cards import prepare_cards
     from src.matcher.candidates import build_pairs
 
-    with args.csv.open(encoding="utf-8-sig", newline="") as file:
-        cards, _ = prepare_cards(csv.DictReader(file))
+    cards, _ = prepare_input(args.csv)
     gold = load_gold(args.gold, (card["card_id"] for card in cards))
     pairs = build_pairs(cards)
     decisions = read_json(args.decisions)
-    for row in decisions or []:
-        if row["label"] != "duplicate":
+    if decisions is not None:
+        decisions = validate_decisions(decisions, cards, pairs)
+        for row in decisions:
             row["label"] = decision_label(row)
     groups = read_json(args.components)
     if groups is not None:

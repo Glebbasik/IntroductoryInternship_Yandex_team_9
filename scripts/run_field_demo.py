@@ -131,8 +131,9 @@ def build(out):
     csv_out(out / "source_comparison.csv", [
         dict(group=key, **s) for key, group in stats.items() for s in group])
     from src.dashboard.field_demo import render
+    status = json.loads((DATA.parent / "dataset/recheck_status/summary.json").read_bytes())
     (out / "spb_fields.html").write_text(
-        render(DATA, stats, summary, rows), encoding="utf-8")
+        render(DATA, stats, summary, rows, status), encoding="utf-8")
     return rows
 
 

@@ -26,11 +26,17 @@ python -m unittest discover -s tests -p test_analyzer.py -v
 python -m unittest discover -s tests -p test_matcher_output.py -v
 ```
 
-Все 10 тестов успешно пройдены.
+Контрольные метрики на текущих данных проверяет [test_acceptance.py](../tests/test_acceptance.py).
 
 ## Запуск
 
-После объединения модулей matcher и graph:
+Для воспроизведения по сохранённым ответам выполните
+
+```bash
+poetry run python -m scripts.run_matching --decisions data/processed/decisions.jsonl
+```
+
+[Текущие результаты](QA.md) включают срез без пар настройки. Для нового запуска с Ollama выполните следующие команды в окружении Poetry.
 
 ```bash
 python -m scripts.run_candidates --classify all
@@ -130,7 +136,7 @@ python -m scripts.run_matcher_evaluation --predictions output/candidates/predict
 - Отделять бренд организации от рекламного текста.
 - Дополнительно проверять решения о совпадении филиалов при неполном адресе.
 
-## Вывод и ограничения
+## Вывод и ограничения архивного прогона
 
 На проверенной выборке отбор кандидатов не потерял ни одного размеченного дубля. Основным источником выявленных ошибок стала классификация. Итоговый граф унаследовал две ошибки модели; дополнительных подтверждённых ошибок объединения на однозначно размеченных парах не обнаружено.
 

@@ -1,0 +1,19 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "CPython 3.15.3",
+  "snapshot_sha256": "5c9ae64fcd0061a2ced2b702582be575a804feb3433f14a0288cf7d152a9956c",
+  "real_cards": 1007,
+  "seed": 9,
+  "copies": 3,
+  "stress_sample": "Copies of real profiles with distinct IDs, including originals",
+  "time": "median perf_counter_ns, ms",
+  "repeats": 5,
+  "peak": "tracemalloc bytes, separate run",
+  "llm_calls": 0,
+  "incremental": {
+    "seed": 9,
+    "old_size": 116,
+    "identical": true
+  }
+}

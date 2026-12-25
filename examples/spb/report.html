@@ -751,6 +751,7 @@ function drawMetrics(clean) {
   const caption = ["Пар в оценке · " + count(pairs)];
   if (clean) caption.push("Исключено пар настройки · " + report.excluded_gold_pairs);
   else if (summary.gold_total != null) caption.push("Всего размечено · " + count(summary.gold_total));
+  if (evaluation.annotation_note) caption.push(evaluation.annotation_note);
   byId("metric-caption").textContent = caption.join("    /    ");
   const root = byId("metrics");
   root.replaceChildren();
@@ -774,6 +775,9 @@ function drawMetrics(clean) {
   }
 }
 if (evaluation) {
+  if (evaluation.annotation_note) {
+    byId("scope").querySelector('[data-scope="all"]').textContent = "Все пары";
+  }
   byId("scope").hidden = !evaluation.without_prompt_controls?.excluded_gold_pairs;
   switchButtons("scope", data => drawMetrics(data.scope === "clean"));
   drawMetrics(false);

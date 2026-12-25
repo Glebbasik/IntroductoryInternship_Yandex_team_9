@@ -1,6 +1,7 @@
 """Сохранить прогон, подготовить выборки и сверить повторные наблюдения."""
 
 import argparse
+import csv
 import json
 from datetime import datetime
 from pathlib import Path
@@ -102,7 +103,7 @@ def main(argv=None):
                 result = compare(args.baseline, args.observations, args.output, as_of=args.as_of)
             case "export-db":
                 result = export_db(args.output, args.compare_csv)
-    except (KeyError, ValueError, TypeError, OSError, RuntimeError) as exc:
+    except (KeyError, ValueError, TypeError, OSError, RuntimeError, csv.Error) as exc:
         parser.error(str(exc))
 
     print(f"Результаты: {args.output}")

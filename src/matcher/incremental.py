@@ -35,13 +35,15 @@ def _failed(row: dict) -> bool:
 
 def _reuse_decisions(previous, retained):
     answers = {}
-    invalidated = []
+    invalidated = set()
     for row in previous["decisions"]:
         key = pair_id(row)
+        if key in answers or key in invalidated:
+            raise ValueError(f"Повтор решения в состоянии: {key}")
         if key in retained and not _failed(row):
             answers[key] = row
         else:
-            invalidated.append(key)
+            invalidated.add(key)
     return answers, invalidated
 
 
@@ -87,10 +89,16 @@ def update_state(
 
     # После правки карточки пара может исчезнуть или сменить причины отбора.
     pairs = {}
+    seen = set()
     for pair in previous["pairs"]:
         key = pair_id(pair)
+        if key in seen or key[0] == key[1] or any(uid not in old for uid in key):
+            raise ValueError(f"Некорректная или повторная пара в состоянии: {key}")
+        seen.add(key)
         if changed.isdisjoint(key):
             pairs[key] = pair
+    if any(pair_id(row) not in seen for row in previous["decisions"]):
+        raise ValueError("Решение вне списка кандидатов в состоянии")
     answers, invalidated = _reuse_decisions(previous, pairs)
     reused = len(answers)
 

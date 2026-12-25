@@ -45,7 +45,10 @@ def decode_jsonl(data):
     rows = []
     for number, line in enumerate(data.decode("utf-8-sig").splitlines(), 1):
         if line.strip():
-            row = json.loads(line)
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Строка {number}: некорректный JSON ({exc.msg})") from exc
             if not isinstance(row, dict):
                 raise ValueError(f"Строка {number}: ожидается JSON-объект")
             rows.append(row)
@@ -60,7 +63,15 @@ def prepare_input(path):
     """Use prepare_cards; explicitly log rows that normalization rejects."""
     eligible, original_numbers, excluded = [], [], []
     with path.open(encoding="utf-8-sig", newline="") as file:
-        for number, row in enumerate(csv.DictReader(file), 1):
+        reader = csv.DictReader(file, strict=True)
+        header = reader.fieldnames or []
+        names = header if "url" in header else [CSV_FIELDS.get(key, key) for key in header]
+        required = {"company_id", "url", "address", "city"}
+        if not required.issubset(names) or len(names) != len(set(names)):
+            raise ValueError("Проверьте заголовки CSV. Обязательные поля: company_id, URL, адрес точки, город")
+        for number, row in enumerate(reader, 1):
+            if None in row or None in row.values():
+                raise ValueError(f"Запись {number}: неверное число полей CSV")
             fields = (
                 dict(row) if "url" in row
                 else {CSV_FIELDS.get(key, key): value for key, value in row.items()}
@@ -116,6 +127,9 @@ def classify_pairs(cards, pairs, target):
 
 def adapt_replay_ids(rows, csv_path):
     """Translate legacy integer IDs using the team's loader on the same CSV."""
+    for row in rows:
+        if not {"left_id", "right_id", "label"} <= row.keys():
+            raise ValueError("В решении нужны left_id, right_id и label")
     ids = [row[field] for row in rows for field in ("left_id", "right_id")]
     if all(isinstance(value, str) for value in ids):
         return rows, False
@@ -147,19 +161,30 @@ def adapt_replay_ids(rows, csv_path):
 
 
 def validate_decisions(rows, cards, pairs):
-    ids = {card["card_id"] for card in cards}
+    by_id = {card["card_id"]: card for card in cards}
+    ids = by_id.keys()
     valid_pairs = {pair_key(pair) for pair in pairs}
     seen, decisions = set(), []
     for row in rows:
         key = pair_key(row)
         if len(key) != 2 or not key <= ids:
             raise ValueError(f"Неизвестный или некорректный ID решения: {row}")
+        for side in ("left", "right"):
+            if side in row and row[side] != by_id[row[f"{side}_id"]]:
+                raise ValueError("Вложенная карточка решения относится к другому снимку")
         if key not in valid_pairs:
             raise ValueError(f"Решение относится не к текущим кандидатам: {row}")
         if key in seen:
             raise ValueError(f"Повтор решения для пары: {row}")
         seen.add(key)
         label = row["label"]
+        for field in ("label", "reason", "model"):
+            if row.get(field) is not None and not isinstance(row[field], str):
+                raise ValueError(f"В решении поле {field} должно быть строкой или null")
+        if "model_answer" in row and (
+            not isinstance(row["model_answer"], dict) or "label" not in row["model_answer"]
+        ):
+            raise ValueError("Некорректное поле model_answer в решении")
         if label not in LABELS:
             raise ValueError(f"Неизвестная метка: {label!r}")
         result = {**row, "label": LABELS[label]}
@@ -274,7 +299,14 @@ def run_pipeline(csv_path, output, report_path, *, live=False, decisions_path=No
         original_bytes = decisions_path.read_bytes()
         replay_rows, converted_ids = adapt_replay_ids(decode_jsonl(original_bytes), csv_path)
         decisions = validate_decisions(replay_rows, cards, pairs)
+        incomplete = len(decisions) < len(pairs) or any(d.get("error") for d in decisions)
+        if incomplete and target.exists() and not same_file(decisions_path, target):
+            previous = decode_jsonl(target.read_bytes())
+            if previous != replay_rows:
+                raise ValueError("Неполный прогон заменит сохранённые решения. Укажите отдельный --output")
         source = f"Повторный показ: сохранённые ответы из {decisions_path}"
+        if incomplete:
+            source += ". Неполный прогон"
         if converted_ids:
             source += " (числовые ID переведены в URL по текущему CSV)"
     else:
@@ -377,4 +409,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, csv.Error, KeyError) as exc:
+        raise SystemExit(f"Ошибка сопоставления: {exc}") from exc

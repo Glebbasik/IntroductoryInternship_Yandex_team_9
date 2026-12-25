@@ -130,9 +130,33 @@ def risk(a, b):
     return 3*name + 2.0*address + 0.9*shared_house + 0.65*bool(shared_domain) + .25*(a.get('source') != b.get('source'))
 
 
-def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, names, seed=24, include_path=None, replacements=None):
+def apply_replacements(path, ordered, chosen, peer, by_url):
+    """Заменить пары на тех же местах, сохранив распределение независимых проверок."""
+    changes = {}
+    added = set()
+    for row in read_csv(path):
+        old = key(row['left_id'], row['right_id'])
+        new = key(row['left_new'], row['right_new'])
+        if row['pair_id'] != pair_id(old) or row['replacement_id'] != pair_id(new):
+            raise ValueError('ID замены расходится с URL пары')
+        if old not in chosen or old in changes:
+            raise ValueError(f'Повтор замены или пара вне выборки: {old}')
+        if new in chosen or new in added or any(url not in by_url for url in new):
+            raise ValueError(f'Новая пара повторяется или содержит неизвестный URL: {new}')
+        changes[old] = new
+        added.add(new)
+    if not changes:
+        raise ValueError('Файл замен пуст')
+    for old, new in changes.items():
+        del chosen[old]
+        chosen[new] = 'replacement'
+    return [changes.get(pair, pair) for pair in ordered], {changes.get(pair, pair) for pair in peer}
+
+
+def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, names, seed=24,
+                  include_path=None, replacements=None):
     paths = {'source.csv': Path(csv_path), 'cards.jsonl': Path(cards_path), 'pairs.jsonl': Path(pairs_path), 'original_gold.csv': Path(gold_path)}
-    if replacements:
+    if replacements is not None:
         paths['replacements.csv'] = Path(replacements)
     output = Path(output)
     if output.exists():
@@ -236,23 +260,8 @@ def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, n
                     peer.add(strata[tag].pop())
                     taken += 1
     assert len(peer) == peer_count
-    # Preserve the assignments of all unaffected pairs when correcting geography.
-    if replacements:
-        swaps = {}
-        for row in read_csv(replacements):
-            old = key(row['left_id'], row['right_id'])
-            new = key(to_url(row['left_new']), to_url(row['right_new']))
-            if old not in chosen or old in swaps or new in chosen or new in swaps.values():
-                raise ValueError(f'Некорректная замена пары {old} на {new}')
-            if row['pair_id'] != pair_id(old) or row['replacement_id'] != pair_id(new):
-                raise ValueError('ID замены не соответствует ссылкам')
-            swaps[old] = new
-        ordered = [swaps.get(p, p) for p in ordered]
-        peer = {swaps.get(p, p) for p in peer}
-        for old, new in swaps.items():
-            del chosen[old]
-            chosen[new] = 'replacement'
-
+    if replacements is not None:
+        ordered, peer = apply_replacements(replacements, ordered, chosen, peer, by_url)
     manifest_rows, packets = [], defaultdict(list)
 
     def card_columns(c, side):
@@ -290,7 +299,7 @@ def build_packets(csv_path, cards_path, pairs_path, gold_path, output, target, n
     for p in sorted(outside, key=lambda p: (-scores[p], p)):
         outside_rows.append({'left_id': p[0], 'right_id': p[1], 'left_name': sheet_text(text(by_url[p[0]], 'name')), 'right_name': sheet_text(text(by_url[p[1]], 'name')), 'left_address': sheet_text(text(by_url[p[0]], 'address')), 'right_address': sheet_text(text(by_url[p[1]], 'address')), 'selected_for_annotation': p in chosen})
     write_csv(output/'outside_pairs.csv', outside_rows, ['left_id','right_id','left_name','right_name','left_address','right_address','selected_for_annotation'])
-    print(f'Подготовлено пар: {target}; назначено независимых проверок: {peer_count}; вне отбора: {sum(p not in candidates for p in chosen)}')
+    print(f'Подготовлено пар: {target}. Назначено независимых проверок: {peer_count}; вне отбора: {sum(p not in candidates for p in chosen)}')
     print('Пакеты:', output/'packets')
     return manifest
 
@@ -313,7 +322,7 @@ def verified_answer(row, where):
     return label, reason, source
 
 
-def _read_answers(output, *, allow_empty=False):
+def read_answers(output, *, allow_incomplete=False):
     output = Path(output)
     manifest = load_manifest(output)
     by_pid = {r['pair_id']: r for r in manifest['pairs']}
@@ -325,42 +334,43 @@ def _read_answers(output, *, allow_empty=False):
             if pid not in packet['pair_ids'] or pid in actual:
                 raise ValueError(f"Неожиданный или повторный ID в {packet['file']}: {pid}")
             expected = by_pid[pid]
-            role = packet['role']
-            if expected[f'{role}_annotator'] != packet['annotator'] or (
-                role == 'secondary' and expected['primary_annotator'] == packet['annotator']
-            ):
-                raise ValueError(f'Некорректное назначение участника для {pid}')
             if row['annotator'] != packet['annotator'] or any(row[f] != expected[f] for f in ('left_id', 'right_id', 'left_card_id', 'right_card_id')) or row['left_url'] != expected['left_id'] or row['right_url'] != expected['right_id']:
                 raise ValueError(f'Изменены идентификаторы или участник в паре {pid}')
             actual.add(pid)
-            if allow_empty and not any((row.get(k) or '').strip() for k in ('label', 'reason', 'confirmation_source')):
+            role = packet['role']
+            if role not in ('primary', 'secondary') or row['annotator'] != expected[f'{role}_annotator']:
+                raise ValueError(f'Назначение участника изменено для пары {pid}')
+            if allow_incomplete and not all(clean(row.get(field)) for field in (
+                'label', 'reason', 'confirmation_source'
+            )):
                 continue
-            answers[pid, packet['role']] = verified_answer(row, f"{packet['file']} / {pid}")
+            answers[pid, role] = verified_answer(row, f"{packet['file']} / {pid}")
         if actual != set(packet['pair_ids']):
             raise ValueError(f"Пропущены пары в {packet['file']}")
     return manifest, answers
 
 
 def progress(output):
-    """Считать только полные ответы, не раскрывая участникам метки друг друга."""
-    manifest, answers = _read_answers(output, allow_empty=True)
+    """Подсчитать заполненные ответы без публикации меток и запуска согласования."""
+    manifest, answers = read_answers(output, allow_incomplete=True)
     primary = {pid for pid, role in answers if role == 'primary'}
     secondary = {pid for pid, role in answers if role == 'secondary'}
-    paired = primary & secondary
-    result = {
-        'target': manifest['target'],
+    independent = sum(
+        row['pair_id'] in primary and row['pair_id'] in secondary
+        and row['primary_annotator'] != row['secondary_annotator']
+        for row in manifest['pairs']
+    )
+    return {
+        'total_pairs': len(manifest['pairs']),
         'primary_completed': len(primary),
         'secondary_completed': len(secondary),
-        'independent_pairs': len(paired),
-        'required_overlap': manifest['minimum_peer_reviews'],
-        'disagreements': sum(answers[p, 'primary'][0] != answers[p, 'secondary'][0] for p in paired),
+        'independent_pairs': independent,
+        'minimum_peer_reviews': manifest['minimum_peer_reviews'],
     }
-    print(json.dumps(result, indent=2))
-    return result
 
 
 def collect(output):
-    manifest, answers = _read_answers(output)
+    manifest, answers = read_answers(output)
     audit = []
     for row in manifest['pairs']:
         p = row['pair_id']
@@ -455,16 +465,17 @@ def main(argv=None):
     a.add_argument('--annotators', nargs='+', required=True)
     a.add_argument('--seed', type=int, default=24)
     a.add_argument('--include', type=Path, help='CSV известных/интересных пар left_id,right_id (без модельных ответов)')
-    a.add_argument('--replacements', type=Path, help='CSV замен пар с сохранением назначений остальных участников')
+    a.add_argument('--replacements', type=Path, help='CSV исключённых пар и их замен')
     for command in ('progress', 'compare', 'finalize'):
         b = sub.add_parser(command)
         b.add_argument('--output', type=Path, default=Path('output/gold_review'))
     args = p.parse_args(argv)
     try:
         if args.command=='prepare':
-            build_packets(args.csv,args.cards,args.pairs,args.gold,args.output,args.target,args.annotators,args.seed,args.include,args.replacements)
-        elif args.command=='progress':
-            progress(args.output)
+            build_packets(args.csv, args.cards, args.pairs, args.gold, args.output, args.target,
+                          args.annotators, args.seed, args.include, replacements=args.replacements)
+        elif args.command == 'progress':
+            print(json.dumps(progress(args.output), ensure_ascii=False, indent=2))
         elif args.command=='compare':
             compare(args.output)
         else:

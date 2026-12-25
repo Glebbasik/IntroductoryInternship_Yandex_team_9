@@ -94,10 +94,14 @@ def build_pairs(
     if touching is not None and not touching:
         return []
     groups = defaultdict(set)
-    ids = set()
+    by_id = {}
     for card in cards:
         card_id = card["card_id"]
-        ids.add(card_id)
+        if card_id in by_id:
+            if card != by_id[card_id]:
+                raise ValueError(f"Разные карточки с одним card_id: {card_id}")
+            continue
+        by_id[card_id] = card
         for key in _keys(card):
             groups[key].add(card_id)
 
@@ -112,10 +116,10 @@ def build_pairs(
             for a, b in product(active, group - active):
                 reasons[min(a, b), max(a, b)].add(rule)
 
-    total = comb(len(ids), 2)
+    total = comb(len(by_id), 2)
     logger.info(
         "Карточек=%d, возможных пар=%d, кандидатов=%d, доля=%.2f%%",
-        len(ids), total, len(reasons), 100 * len(reasons) / total if total else 0,
+        len(by_id), total, len(reasons), 100 * len(reasons) / total if total else 0,
     )
     return [
         CandidatePair(

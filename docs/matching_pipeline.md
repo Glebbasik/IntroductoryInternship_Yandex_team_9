@@ -79,6 +79,5 @@ poetry run pytest tests/test_matching_pipeline.py
 poetry run python -m scripts.run_matching --decisions examples/decisions_fixture.jsonl --output output/pipeline_fixture --report output/pipeline_fixture/report.md
 ```
 
-Fixture содержит лишь часть кандидатов, поэтому контроль качества
-описывает ограниченную выборку. Остальные пары остаются непроверенными.
+В этом примере есть 4 ответа и 292 пары без ответа. Для неполного replay используйте отдельный каталог. Если в нём уже есть другой `decisions.jsonl`, программа остановится до записи файлов. Вложенные карточки решений, если они переданы, сверяются с входным снимком. Остальные пары остаются непроверенными.
 Для финальной оценки всех компонент нужен полный набор решений.

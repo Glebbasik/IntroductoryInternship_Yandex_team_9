@@ -1,0 +1,12 @@
+{
+  "db_rows": 148,
+  "prepared_cards": 146,
+  "issues": 22,
+  "comparison": {
+    "csv": "data/extracted_websites.csv",
+    "only_export": [],
+    "only_csv": [],
+    "changed": [],
+    "equal": true
+  }
+}

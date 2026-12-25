@@ -17,6 +17,7 @@ from src.collector.twogis import fetch_twogis_cards
 
 def load_companies(file_path: str) -> list[dict]:
     companies = []
+    seen = set()
 
     with open(file_path, "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
@@ -26,6 +27,10 @@ def load_companies(file_path: str) -> list[dict]:
             row["name"] = (row.get("name") or "").strip()
             row["city"] = (row.get("city") or "").strip()
             row["website"] = (row.get("website") or "").strip()
+            uid = row["company_id"]
+            if not uid or uid in seen:
+                raise ValueError(f"Пустой или повторный company_id в строке {reader.line_num}: {uid!r}")
+            seen.add(uid)
             companies.append(row)
 
     return companies
@@ -69,6 +74,8 @@ def process_website(company: dict) -> str:
     status = result["http_status"]
     error = result["error"]
 
+    if not error and not (result.get("raw_content") or "").strip():
+        error = result["error"] = "Пустой ответ сайта"
     if status is not None and result["raw_content"] is not None:
         file_path = save_raw_response(company_id, source, result)
         print("  [WEB] Сохранён ответ:", file_path)
@@ -158,7 +165,9 @@ def process_yandex(company: dict) -> str:
     html = result["raw_content"] or ""
 
     if result["error"] or status != 200:
-        print("Ошибка запроса:", status, result["error"])
+        error = result["error"] or f"HTTP {status}"
+        log_error(cid, url, error, status, source)
+        print("Ошибка запроса:", status, error)
         return "failed"
 
     # Проверяем наличие подходящих карточек
@@ -244,3 +253,5 @@ if __name__ == "__main__":
     print("WEB raw сохранены/уже есть:", web_ok, "| Ошибок WEB:", web_fail)
     print("2GIS raw сохранены/уже есть:", gis_ok, "| Ошибок 2GIS:", gis_fail)
     print("Исходные ответы:", Path("data/raw"))
+    if web_fail or gis_fail:
+        raise SystemExit(1)

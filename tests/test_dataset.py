@@ -35,6 +35,15 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(info["shortfall"], 8)
         self.assertEqual(read_json(self.root / "0/cards.json"), read_json(self.root / "1/cards.json"))
 
+    def test_unknown_initial_ids_prevent_publication(self):
+        source = self.root / "cards.json"
+        write_json(source, [card("a"), card("b")])
+        target = self.root / "split"
+        with self.assertRaisesRegex(ValueError, "неизвестные ID"):
+            prepare_dataset(source, target, seed=42, sizes=[1], old_size=1,
+                            minimum=2, initial_ids={"missing"})
+        self.assertFalse(target.exists())
+
     def test_snapshot_rejects_different_requests(self):
         a, b = card("https://x.test/a"), card("https://x.test/b")
         summary = {"status": "complete", "cards": 2, "sources": {"official_website": 2},
@@ -58,6 +67,9 @@ class DatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "отличается от входа"):
             archive_run(self.root, self.root / "invalid", **kwargs)
         self.assertFalse((self.root / "invalid").exists())
+        with self.assertRaisesRegex(ValueError, "отличается от входа"):
+            archive_run(self.root, self.root / "no_answers", cards=source, candidates=pairs)
+        self.assertFalse((self.root / "no_answers").exists())
 
     def test_only_confirmed_observations_in_the_window_are_counted(self):
         baseline = []
