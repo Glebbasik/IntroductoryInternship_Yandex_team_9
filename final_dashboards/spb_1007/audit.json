@@ -1,0 +1,32 @@
+{
+  "original_labels": {
+    "same_branch": 4536,
+    "different_company": 501,
+    "different_branch": 2013
+  },
+  "review_causes": {
+    "street_house": 3808,
+    "missing_address": 237,
+    "multiple_addresses": 209,
+    "address_conflict": 92,
+    "forbidden_pair": 50
+  },
+  "cause_titles": {
+    "street_house": "Различаются улица и номер дома",
+    "missing_address": "Нет адреса",
+    "multiple_addresses": "Указано несколько адресов",
+    "address_conflict": "Конфликт адресов при объединении",
+    "forbidden_pair": "Запрет между участниками групп",
+    "uncertain": "Неопределённый ответ модели"
+  },
+  "group_sizes": {
+    "2": 205,
+    "3": 25,
+    "1": 522
+  },
+  "links": {
+    "same_branch": 279,
+    "different_branch": 1874,
+    "different_company": 501
+  }
+}
