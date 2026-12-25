@@ -1,0 +1,3582 @@
+{
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:50];area[\"boundary\"=\"administrative\"][\"ISO3166-2\"=\"RU-SPE\"]->.spb;nwr(area.spb)[\"leisure\"=\"fitness_centre\"][\"name\"];out tags;",
+  "collected_at": "2026-12-24T20:44:54.578653+00:00",
+  "osm_base": "2026-12-24T20:43:49Z",
+  "raw_sha256": "739a4ac5fbea73b516eafaa4e9c2f05828815fb3f4fd90155ca0677612ce6ca4",
+  "returned": 363,
+  "excluded_city": 2,
+  "elements": [
+    {
+      "type": "node",
+      "id": 574261703,
+      "tags": {
+        "name": "Sportlife",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "набережная Обводного канала",
+        "addr:housenumber": "118",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su 09:00-23:00",
+        "sport": "swimming",
+        "website": "https://sportlifeclub.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 897129634,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Гражданский проспект",
+        "addr:housenumber": "41 литА",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-akademicheskaya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 913748052,
+      "tags": {
+        "name": "World Class",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 7:00-24:00; Sa-Su 9:00-24:00",
+        "contact:website": "https://www.worldclass.ru/clubs/sennaya/detail/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 977671868,
+      "tags": {
+        "name": "More Pilates",
+        "leisure": "fitness_centre",
+        "addr:street": "набережная реки Карповки",
+        "addr:housenumber": "6",
+        "opening_hours": "Mo-Fr 10:00-19:00",
+        "website": "https://morepilates.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1005349402,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-chkalovskoy.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1185736232,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-lahte.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1278214611,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-komendantskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1329575460,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-leninskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1414117396,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-23:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-prestige-na-pulkovskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1442071390,
+      "tags": {
+        "name": "SportMix",
+        "leisure": "fitness_centre",
+        "website": "https://sportmixspb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1502257481,
+      "tags": {
+        "name": "Подростково-молодежный клуб Метеор-1",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1666240589,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "проспект Энгельса",
+        "addr:housenumber": "33 к1",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "sport": "fitness;gymnastics",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-svetlanovskom.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1722242197,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-nastavnikov.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2058601783,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "sport": "fitness;gymnastics",
+        "website": "https://www.fitnesshouse.ru/club/65.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2178329897,
+      "tags": {
+        "name": "SPORTLIFE",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-23:00",
+        "sport": "athletics;swimming"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2313588286,
+      "tags": {
+        "name": "Sculptors",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-23:00",
+        "sport": "athletics",
+        "website": "https://fitnes1.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2434336869,
+      "tags": {
+        "name": "Алмаз",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "1-я Утиная улица",
+        "addr:housenumber": "28",
+        "opening_hours": "Mo-Su 8:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2434336870,
+      "tags": {
+        "name": "Пульс",
+        "leisure": "fitness_centre",
+        "website": "https://www.sport-puls.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2475199317,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-zhemchuzhnaya-plaza/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2901778422,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-ladozhskoy.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2906201921,
+      "tags": {
+        "name": "Alex Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 06:30-24:00; Sa,Su 09:00-22:00",
+        "sport": "fitness",
+        "contact:website": "https://spb.alexfitness.ru/ushinskogo/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2958665217,
+      "tags": {
+        "name": "Парус",
+        "leisure": "fitness_centre",
+        "website": "https://parusclub.ru/fitness/robespera/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3057821541,
+      "tags": {
+        "name": "Nova Fitness",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3175490431,
+      "tags": {
+        "name": "Spirit Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-24:00",
+        "sport": "fitness",
+        "contact:website": "https://spiritfit.ru/spb/clubs/nevskiy-pospekt/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3300790765,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-savushkina.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3444560448,
+      "tags": {
+        "name": "Лидер",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3479167658,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "sport": "fitness;gymnastics;swimming",
+        "website": "https://www.fitnesshouse.ru/fh-na-kultury.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3499374986,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "website": "https://spb.ladystretch.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3746234947,
+      "tags": {
+        "name": "Грифон",
+        "leisure": "fitness_centre",
+        "sport": "taekwondo",
+        "website": "https://greefon.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4002422465,
+      "tags": {
+        "name": "Sportlife",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4007333550,
+      "tags": {
+        "name": "SPORTLIFE",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Владимирский проспект",
+        "addr:housenumber": "19",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4007356656,
+      "tags": {
+        "name": "SPORTLIFE",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Белы Куна",
+        "addr:housenumber": "3",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-23:00",
+        "sport": "swimming;athletics;fitness"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4007376420,
+      "tags": {
+        "name": "SPORTLIFE",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Хошимина",
+        "addr:housenumber": "16",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4073530890,
+      "tags": {
+        "name": "Gio wellness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-23:00",
+        "website": "https://fitnes1.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4153239086,
+      "tags": {
+        "name": "TopStretching",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo,Fr 09:00-22:00; Sa 10:00-16:00; Su 10:00-17:30; Tu,Th 10:00-22:00; We 09:00-21:00",
+        "sport": "gymnastics;stretching",
+        "contact:website": "https://topstretching.com/filialy/spb/lygovsky"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4319129990,
+      "tags": {
+        "name": "Евроспорт",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "website": "http://www.fitnesscentre.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4335990790,
+      "tags": {
+        "name": "Gala",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4349656495,
+      "tags": {
+        "name": "Приморский спортивно-оздоровительный центр",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4361741909,
+      "tags": {
+        "name": "Fitness 24",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "sport": "fitness;swimming;boxing",
+        "website": "https://fitnessclub24.ru/clubs/1-kvartal/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4384759189,
+      "tags": {
+        "name": "Combat-fitness",
+        "leisure": "fitness_centre",
+        "website": "http://www.combat-fight.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4384795060,
+      "tags": {
+        "name": "Тайна",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4526555426,
+      "tags": {
+        "name": "Диана",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4545336928,
+      "tags": {
+        "name": "Олимп",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-22:00; Sa, Su 07:00-24:00",
+        "website": "http://spb.olympclubs.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4569655331,
+      "tags": {
+        "name": "JustFit",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Sa 08:00-22:00",
+        "contact:website": "https://justfit.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4578392591,
+      "tags": {
+        "name": "Радуга",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4587422631,
+      "tags": {
+        "name": "Тренировка",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4618658366,
+      "tags": {
+        "name": "Capoeira Cordao de Ouro",
+        "leisure": "fitness_centre",
+        "opening_hours": "11:00-23:00",
+        "sport": "capoeira;acrobatics",
+        "website": "https://spbcapoeira.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4664111091,
+      "tags": {
+        "name": "Fitness 24",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "website": "https://fitnessclub24.ru/clubs/3-veteranov/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4693076090,
+      "tags": {
+        "name": "Эко Фитнесс",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 09:00-22:00",
+        "website": "https://ecofitness.su/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4768593522,
+      "tags": {
+        "name": "Олимпия",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-23:00; Sa 10:00-23:00; Su 11:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4792056542,
+      "tags": {
+        "name": "Атма Йога",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://atmayoga.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4795396023,
+      "tags": {
+        "name": "Vitnes",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "sport": "fitness;yoga",
+        "website": "https://www.vitnes.pro"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4818213123,
+      "tags": {
+        "name": "Фреш фитнес",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4825102782,
+      "tags": {
+        "name": "Jamm Fit",
+        "leisure": "fitness_centre",
+        "website": "http://www.jamm.fit/spb/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4825195133,
+      "tags": {
+        "name": "FTStudio",
+        "leisure": "fitness_centre",
+        "website": "http://www.ftstudio.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4839228590,
+      "tags": {
+        "name": "Серебряный Лотос",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:30-21:00",
+        "sport": "yoga",
+        "website": "http://www.slotus.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4888709644,
+      "tags": {
+        "name": "FitFashion",
+        "leisure": "fitness_centre",
+        "website": "https://fitfashion-spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4907652023,
+      "tags": {
+        "name": "Йога центр Yoga Shala",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-21:00",
+        "website": "https://yoga-shala.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4952690306,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-fuchika.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4952690307,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-00:00",
+        "website": "https://fitnesshouse.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4976685243,
+      "tags": {
+        "name": "KidnessClub",
+        "leisure": "fitness_centre",
+        "opening_hours": "10:00-20:00",
+        "website": "https://www.kidnessclub.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4986294924,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/na-dalnevostochnom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5035070121,
+      "tags": {
+        "name": "Top Gym",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5093590589,
+      "tags": {
+        "name": "#Sekta",
+        "leisure": "fitness_centre",
+        "website": "https://sektaschool.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5116980924,
+      "tags": {
+        "name": "Гепард",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 16:00-19:00",
+        "sport": "karate",
+        "contact:website": "https://gepard.org.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5138766237,
+      "tags": {
+        "name": "Улунмень",
+        "leisure": "fitness_centre",
+        "website": "https://www.taichi-spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5138766252,
+      "tags": {
+        "name": "Спринг-Эластика",
+        "leisure": "fitness_centre",
+        "website": "https://elastica.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5150620471,
+      "tags": {
+        "name": "Sky Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-24:00",
+        "contact:website": "http://skyfitness-club.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5159816537,
+      "tags": {
+        "name": "Цигун",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5264589604,
+      "tags": {
+        "name": "Алгоритм Движения",
+        "leisure": "fitness_centre",
+        "website": "http://algoritmdvigeniya.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5265188407,
+      "tags": {
+        "name": "Vida",
+        "leisure": "fitness_centre",
+        "website": "http://vidareformer.ru/klub-na-rubinshtejna"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5324043206,
+      "tags": {
+        "name": "Взлет",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5328219622,
+      "tags": {
+        "name": "Школа единоборств",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5328219624,
+      "tags": {
+        "name": "Антифитнес",
+        "leisure": "fitness_centre",
+        "website": "https://antifitnes.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5369203694,
+      "tags": {
+        "name": "Alex Fitness",
+        "leisure": "fitness_centre",
+        "website": "https://alexfitness.ru/ligovskiy/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5379681113,
+      "tags": {
+        "name": "Йото",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://yoto108.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5447123330,
+      "tags": {
+        "name": "Hot Yoga 36",
+        "leisure": "fitness_centre",
+        "website": "https://www.hotyoga36.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5497696323,
+      "tags": {
+        "name": "Нинтендо",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo,We,Fr 07:00-23:00; Tu,Th 07:00-23:30; Sa 08:00-14:30",
+        "website": "http://nintendogym.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5515392132,
+      "tags": {
+        "name": "Backyard",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 11:00-18:00",
+        "sport": "boxing;workout;yoga",
+        "website": "https://backyardboxing.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5547727421,
+      "tags": {
+        "name": "Алмаз",
+        "leisure": "fitness_centre",
+        "website": "https://almaz-club.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5597523708,
+      "tags": {
+        "name": "Сказка",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00",
+        "contact:website": "https://skazka-fit.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5625919415,
+      "tags": {
+        "name": "Патанджали",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-21:00",
+        "sport": "yoga",
+        "website": "https://patanjali-yoga-school.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5632815959,
+      "tags": {
+        "name": "TriFit",
+        "leisure": "fitness_centre",
+        "sport": "fitness",
+        "website": "https://trifit.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5638296023,
+      "tags": {
+        "name": "Де-Визион",
+        "leisure": "fitness_centre",
+        "addr:street": "проспект Культуры",
+        "addr:housenumber": "1",
+        "opening_hours": "10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5640506321,
+      "tags": {
+        "name": "Fitness 24",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "website": "https://fitnessclub24.ru/clubs/2-narodnaya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5649720583,
+      "tags": {
+        "name": "GoldenFishKa",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5673614721,
+      "tags": {
+        "name": "Алекс фитнес",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su 09:00-22:00",
+        "website": "https://alexfitness.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5698572822,
+      "tags": {
+        "name": "Авангард",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "website": "http://www.avangardsport.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5761549453,
+      "tags": {
+        "name": "Red Tower Crossfit",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa 11:00-17:00; Su 10:00-13:00",
+        "website": "https://redtower.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5854557984,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;PH Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-rybatskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5931562263,
+      "tags": {
+        "name": "Айенгара",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5932884395,
+      "tags": {
+        "name": "G12",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 11:00-18:00",
+        "sport": "yoga",
+        "website": "https://g-12.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5947985488,
+      "tags": {
+        "name": "Командор",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6055023295,
+      "tags": {
+        "name": "Bikram Yoga SPb",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "http://bikramyogaspb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6215931090,
+      "tags": {
+        "name": "Livebody.club",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-23:00",
+        "website": "https://livebody.club/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6251380743,
+      "tags": {
+        "name": "Daode",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6267701492,
+      "tags": {
+        "name": "Yogi Room",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://www.yogiroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6269168517,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Маршала Говорова",
+        "addr:housenumber": "35",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "sport": "fitness;gymnastics;swimming",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-marshala-govorova.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6269168518,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "проспект Стачек",
+        "addr:housenumber": "47",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "sport": "fitness;gymnastics;swimming",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-stachek.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6308382985,
+      "tags": {
+        "name": "Alex Fitness",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6547570187,
+      "tags": {
+        "name": "Клуб Здорового образа жизни Гербалайф",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "website": "https://vforme-spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6612094941,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fitnes-haus-na-marshala-blyuhera.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6687492086,
+      "tags": {
+        "name": "спортзал",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6691706985,
+      "tags": {
+        "name": "«Алмаз»",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Sa 12:00-22:00; Su 13:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6736357473,
+      "tags": {
+        "name": "mytimefitness.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su 09:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6895249093,
+      "tags": {
+        "name": "Энергия",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 10:00-23:00; Sa,Su 10:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6958876740,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/na-nalichnoj.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7165875160,
+      "tags": {
+        "name": "World Class",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 7:00-24:00;Sa-Su 9:00-24:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7167549886,
+      "tags": {
+        "name": "Конный",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7273792385,
+      "tags": {
+        "name": "Адмирал",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 10:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7343282585,
+      "tags": {
+        "name": "Большой Куш",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 08:30-22:30; Sa-Su 09:00-21:00",
+        "website": "https://snatchsportclub.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7683926616,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/na-bolshevikov.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7734309837,
+      "tags": {
+        "name": "Студия пилатеса Марии Варакиной",
+        "leisure": "fitness_centre",
+        "website": "https://www.mvpilates.ru/our-studios/studiya-na-kremenchugskoy-ulice/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7839265186,
+      "tags": {
+        "name": "Норд",
+        "leisure": "fitness_centre",
+        "sport": "badminton"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7839265289,
+      "tags": {
+        "name": "Бадминтонный клуб Норд",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7839265587,
+      "tags": {
+        "name": "Секция настольного тенниса и бадминтона",
+        "leisure": "fitness_centre",
+        "addr:street": "Можайская улица",
+        "addr:housenumber": "44-48"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7904432850,
+      "tags": {
+        "name": "FitFashion",
+        "leisure": "fitness_centre",
+        "website": "https://fitfashion.ru/fm/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7942430054,
+      "tags": {
+        "name": "Чёрная Белка",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:00;Sa-Su 09:00-13:00",
+        "contact:website": "https://cfbelka.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7942483205,
+      "tags": {
+        "name": "GYM",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 09:00-22:00",
+        "contact:website": "https://www.gymspb.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7942486869,
+      "tags": {
+        "name": "Восток и запад",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 11:00-22:00;Sa 10:00-20:00",
+        "contact:website": "https://eastwest.spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7942486870,
+      "tags": {
+        "name": "Восток и запад",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:30-22:00; Sa 09:30-21:00; Su 10:00-18:00",
+        "contact:website": "https://eastwest.spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7942487133,
+      "tags": {
+        "name": "Авм",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-21:00",
+        "contact:website": "https://abm-centre.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7951191180,
+      "tags": {
+        "name": "X-Fit Морской Фасад",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Кораблестроителей",
+        "addr:housenumber": "32 к2",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 08:00-23:00",
+        "sport": "cycling;fitness;swimming;yoga",
+        "contact:website": "https://morskoj-fasad.xfit.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7962476334,
+      "tags": {
+        "name": "Архитектура Атлетика",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa 09:00-21:00",
+        "website": "https://archatletika.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7981233045,
+      "tags": {
+        "name": "MVpilates",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-23:00",
+        "website": "https://www.mvpilates.ru/our-studios/studiya-na-smolnom-prospekte/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8006848274,
+      "tags": {
+        "name": "ILS Challenge",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 08:00-23:00;Sa-Su 09:00-22:00",
+        "contact:website": "https://fitness.m-challenge.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8104209343,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-slavyanke.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8209857616,
+      "tags": {
+        "name": "Shpagat.team",
+        "leisure": "fitness_centre",
+        "website": "http://www.shpagat.team/page12049458.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8323373786,
+      "tags": {
+        "name": "Be positive",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:00-21:00",
+        "sport": "pilates"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8476020588,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;PH,Sa,Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-marshaka.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8521189954,
+      "tags": {
+        "name": "HellsKitchen Crossfit",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:00;Sa-Su 10:00-19:00",
+        "contact:website": "https://hkcf.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377389,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-krasnoputilovskoy.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377394,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-piskarevskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377402,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-shavrova.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377404,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "website": "https://www.fitnesshouse.ru/fh-v-petergofe.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377405,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-hasanskoj.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377409,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00;Sa-Su 08:00-23:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-prestige-na-levashovskom.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377410,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-prestige-na-hoshimina.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377411,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su,PH 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-salova.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8635377412,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-ohta-molle.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8752544704,
+      "tags": {
+        "name": "Озерки Арена",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8752578718,
+      "tags": {
+        "name": "Акватория счастья",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8855156426,
+      "tags": {
+        "name": "Wow Fit",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8866645303,
+      "tags": {
+        "name": "Cyclestar",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:30-22:00",
+        "sport": "cycling",
+        "contact:website": "https://cyclestar.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8875712409,
+      "tags": {
+        "name": "Bump!",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9124789607,
+      "tags": {
+        "name": "Bungee Workout",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:30-21:00; Sa-Su 10:30-17:30",
+        "sport": "fitness",
+        "website": "https://bungeeworkoutspb.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9645290007,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/na-kamyshovoj.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9645290008,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-v-shusharah.html/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9654380808,
+      "tags": {
+        "name": "YupaDance",
+        "leisure": "fitness_centre",
+        "contact:website": "http://yupadance.tilda.ws"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9711956398,
+      "tags": {
+        "name": "Атлет",
+        "leisure": "fitness_centre",
+        "opening_hours": "10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9739165112,
+      "tags": {
+        "name": "Точка силы",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9751677191,
+      "tags": {
+        "name": "Yogi Room",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:00-22:00",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9812144196,
+      "tags": {
+        "name": "Fitnoteca",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Th 10:00-22:00; Sa 09:00-21:00; Su 10:00-21:00; Fr 09:00-22:00",
+        "sport": "fitness",
+        "website": "https://fitnoteca.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9918427549,
+      "tags": {
+        "name": "Crocus Fitness Рубинштейна",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Владимирский проспект",
+        "addr:housenumber": "19"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9986307420,
+      "tags": {
+        "name": "Nonstop Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10011502946,
+      "tags": {
+        "name": "Mytimefitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-00:00; Sa, Su 09:00-23:00",
+        "website": "https://mytimefitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10082191776,
+      "tags": {
+        "name": "Fit club",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 10:00-21:00; Sa-Su 11:00-15:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10167141560,
+      "tags": {
+        "name": "Stretch me",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10167141564,
+      "tags": {
+        "name": "mvpilates",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10215215221,
+      "tags": {
+        "name": "Softly.fit",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10239303169,
+      "tags": {
+        "name": "Физкультура Е1",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Есенина",
+        "addr:housenumber": "1/1",
+        "sport": "fitness;yoga",
+        "website": "http://e1.spb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10251069685,
+      "tags": {
+        "name": "Neoджоуль",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 10:00-18:00",
+        "website": "https://artkvartal.neojoule.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10568386641,
+      "tags": {
+        "name": "Newfit",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10601320128,
+      "tags": {
+        "name": "Цехъ",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 10:00-17:00",
+        "contact:website": "https://tsehsport.taplink.ws"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10669580469,
+      "tags": {
+        "name": "Xfit",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 08:00-23:00",
+        "contact:website": "https://gagarinskiy.xfit.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10669977498,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-zarechnoj.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10669977499,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-politehnicheskoy.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10709758252,
+      "tags": {
+        "name": "Pilates Place",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10719398605,
+      "tags": {
+        "name": "polemeup.ru",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10844067659,
+      "tags": {
+        "name": "Fitness-point",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitness-point.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10844067742,
+      "tags": {
+        "name": "Go/fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "contact:website": "https://gofitness.studio/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10844067780,
+      "tags": {
+        "name": "EcoCare",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "contact:website": "https://ecocarebeauty.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10928195123,
+      "tags": {
+        "name": "Fitness-point",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitness-point.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10992384606,
+      "tags": {
+        "name": "Function fitness",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11104673395,
+      "tags": {
+        "name": "Spirit gym",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo,We,Fr 07:00-22:00; Sa 09:00-16:00; Su 09:00-14:00; Tu,Th 08:00-22:00",
+        "contact:website": "https://spiritgym.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11119811493,
+      "tags": {
+        "name": "Palacio Fitness",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11119860016,
+      "tags": {
+        "name": "XFit Point",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11123576302,
+      "tags": {
+        "name": "Encore Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-24:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11126320206,
+      "tags": {
+        "name": "Нью-Дэй",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11134603791,
+      "tags": {
+        "name": "mvpilates kids",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-21:00",
+        "contact:website": "https://mvpilates.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11134934333,
+      "tags": {
+        "name": "Самадхи",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://vk.com/spb_samadhi"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11167479122,
+      "tags": {
+        "name": "The Muse",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11225311190,
+      "tags": {
+        "name": "FlexBalance",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11225311192,
+      "tags": {
+        "name": "Спорт бюро",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 10:00-17:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11279290976,
+      "tags": {
+        "name": "Move",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11279291046,
+      "tags": {
+        "name": "Наш зал",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11307982007,
+      "tags": {
+        "name": "Монгольфьери",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11307982008,
+      "tags": {
+        "name": "One Lab",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11350326219,
+      "tags": {
+        "name": "Ришикеш",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11361954497,
+      "tags": {
+        "name": "Total Body",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-22:00; Sa-Su 10:00-20:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11412794523,
+      "tags": {
+        "name": "XFit Point Галактика",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11415209769,
+      "tags": {
+        "name": "Собака мордой вверх",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11420668096,
+      "tags": {
+        "name": "Woman's Way",
+        "leisure": "fitness_centre",
+        "opening_hours": "11:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11420668104,
+      "tags": {
+        "name": "In Motion",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459440867,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb5"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459440868,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb5"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459770,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459771,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb1"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459772,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459773,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb3"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459774,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb3"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459775,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/pushkin"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11459459776,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/kolpino"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11503547320,
+      "tags": {
+        "name": "Дом йоги",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11573664082,
+      "tags": {
+        "name": "Kinezio",
+        "leisure": "fitness_centre",
+        "opening_hours": "\"Алексей 89319872624 Юрий 89062688040\""
+      }
+    },
+    {
+      "type": "node",
+      "id": 11598903663,
+      "tags": {
+        "name": "MK studios",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11611568771,
+      "tags": {
+        "name": "FightRoom",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-23:00",
+        "website": "https://fightroomspb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11611576269,
+      "tags": {
+        "name": "ForMe",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 10:00-15:00, 16:00-22:00",
+        "website": "https://forme-st.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11614971369,
+      "tags": {
+        "name": "Арт Пилатес",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "website": "https://art-pilates.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11646417988,
+      "tags": {
+        "name": "Baby Gym",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11665593930,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "website": "https://www.fitroom.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11690045569,
+      "tags": {
+        "name": "Gt Boxing",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "website": "https://gt-boxing.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11693080269,
+      "tags": {
+        "name": "Bungee Workout",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 10:00-21:00; Sa-Su 10:30-14:30",
+        "website": "https://bungeeworkout-team.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11766356183,
+      "tags": {
+        "name": "StretchingBaza",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11766356227,
+      "tags": {
+        "name": "Irnby Training Club",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://irnbyclub.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11773529286,
+      "tags": {
+        "name": "Daily Fitness",
+        "leisure": "fitness_centre",
+        "website": "https://daily-fitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11773635101,
+      "tags": {
+        "name": "Fit Well Station",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:30-22:30",
+        "contact:website": "https://fitwellstation.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11828948840,
+      "tags": {
+        "name": "Yoga Place",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11887635513,
+      "tags": {
+        "name": "Ресурс",
+        "leisure": "fitness_centre",
+        "website": "https://fitnessresurs.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11958553357,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/lomonosov"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11958553358,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:00,16:00-21:00",
+        "contact:website": "https://ladystretch.com/spb5"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11961098590,
+      "tags": {
+        "name": "Эстетика тела",
+        "leisure": "fitness_centre",
+        "opening_hours": "10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11966405492,
+      "tags": {
+        "name": "Power Peach",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:30-21:30; Sa-Su 09:30-18:30",
+        "website": "https://powerpeach.club"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11986143728,
+      "tags": {
+        "name": "Happy jump",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12003242182,
+      "tags": {
+        "name": "Gocycle",
+        "leisure": "fitness_centre",
+        "website": "https://go-cycle.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12003242185,
+      "tags": {
+        "name": "2D Fit",
+        "leisure": "fitness_centre",
+        "website": "https://2dfit.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12014379615,
+      "tags": {
+        "name": "Stretch Me",
+        "leisure": "fitness_centre",
+        "contact:website": "https://stretchme.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12022746834,
+      "tags": {
+        "name": "FlexBalance",
+        "leisure": "fitness_centre",
+        "website": "https://flexbalance.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12035774928,
+      "tags": {
+        "name": "Yogi Room",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://yogiroom.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12075694116,
+      "tags": {
+        "name": "#янаспорте",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-24:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12147394547,
+      "tags": {
+        "name": "Gymweb",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "website": "https://gymweb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168684546,
+      "tags": {
+        "name": "Face to face",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12297237396,
+      "tags": {
+        "name": "Rock the Cycle",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo 10:30-22:30; Tu,Th 07:30-22:30; We,Fr 08:00-22:30; Sa,Su 10:00-20:30",
+        "sport": "cycling;rowing;boxing",
+        "contact:website": "https://rockthecycle.ru/spb/studios/novaya-gollandiya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12355471810,
+      "tags": {
+        "name": "Yogi Room",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12355471813,
+      "tags": {
+        "name": "Baby Gym",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12356155627,
+      "tags": {
+        "name": "ТяниКачай",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12378262412,
+      "tags": {
+        "name": "Lady Stretch",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-14:30,15:30-21:00",
+        "contact:website": "https://lady-stretch.online/pushkin"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12609103731,
+      "tags": {
+        "name": "Фитнес-клуб",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-23:00; Sa 10:00-21:00; Su 11:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12609275705,
+      "tags": {
+        "name": "Urbanfit",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12610221876,
+      "tags": {
+        "name": "Fast step gym",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "sport": "fitness",
+        "website": "https://faststepgym.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12633576736,
+      "tags": {
+        "name": "StoneGuard",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "sport": "jiu-jitsu",
+        "contact:website": "https://www.stoneguardteam.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12655404215,
+      "tags": {
+        "name": "Tower Gim",
+        "leisure": "fitness_centre",
+        "sport": "fitness",
+        "website": "https://towergym.club/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12691136318,
+      "tags": {
+        "name": "Urbanfit",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12779001556,
+      "tags": {
+        "name": "Joker Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su 10:00-22:00",
+        "sport": "fitness",
+        "website": "https://jokerfitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12779005972,
+      "tags": {
+        "name": "mvpilates",
+        "leisure": "fitness_centre",
+        "opening_hours": "08:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12784027384,
+      "tags": {
+        "name": "Soft",
+        "leisure": "fitness_centre",
+        "opening_hours": "10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12800747028,
+      "tags": {
+        "name": "Stretch House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-22:00; Sa-Su 10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12806536342,
+      "tags": {
+        "name": "Европейский Гимнастический Центр",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 10:00-21:00",
+        "sport": "gymnastics",
+        "contact:website": "https://spb.europegym.ru/centers/morskoi.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12806832608,
+      "tags": {
+        "name": "Levita",
+        "leisure": "fitness_centre",
+        "sport": "barre",
+        "contact:website": "https://levitafamily.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12840427063,
+      "tags": {
+        "name": "Yogi Room",
+        "leisure": "fitness_centre",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12882865027,
+      "tags": {
+        "name": "FightRoom",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12888709012,
+      "tags": {
+        "name": "Н.К.О РООИСФ пауэрлифтинга Санкт-Петербурга лиц ПОДА",
+        "leisure": "fitness_centre",
+        "sport": "powerlifting;fitness;boxing",
+        "website": "https://atletzal.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12917514029,
+      "tags": {
+        "name": "Атлетик",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 10:00-21:00; PH 10:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13036393318,
+      "tags": {
+        "name": "A-Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 06:30-00:00; Sa-Su 09:00-22:00",
+        "contact:website": "https://spb.afitness.ru/marata/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13069470617,
+      "tags": {
+        "name": "Joker Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Sa 09:00-23:00; Su 10:00-22:00",
+        "website": "https://jokerfitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13163179101,
+      "tags": {
+        "name": "Muse Me Well",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Жукова",
+        "addr:housenumber": "3",
+        "opening_hours": "Mo-Su 08:00-21:30",
+        "website": "https://musemewell.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13165633235,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13184640030,
+      "tags": {
+        "name": "mytimefitness.ru",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13234027701,
+      "tags": {
+        "name": "Маяк",
+        "leisure": "fitness_centre",
+        "addr:street": "Петровская улица",
+        "addr:housenumber": "3"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13243306232,
+      "tags": {
+        "name": "Тенсегрити",
+        "leisure": "fitness_centre",
+        "addr:street": "Большой Сампсониевский проспект",
+        "addr:housenumber": "69 к3",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "sport": "pilates"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13267749411,
+      "tags": {
+        "name": "МетроFitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spb.metrofitness.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13267749412,
+      "tags": {
+        "name": "МетроFitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spb.metrofitness.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13267749413,
+      "tags": {
+        "name": "МетроFitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spb.metrofitness.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13307663201,
+      "tags": {
+        "name": "AI Fitness",
+        "leisure": "fitness_centre",
+        "addr:street": "бульвар Трудящихся",
+        "addr:housenumber": "16 лит. А",
+        "opening_hours": "Mo-Fr 07:00-00:00; Sa-Su 09:00-22:00",
+        "website": "https://aifitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13318859621,
+      "tags": {
+        "name": "Yogispace",
+        "leisure": "fitness_centre",
+        "website": "http://yogispace.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13324084501,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Бабушкина",
+        "addr:housenumber": "40",
+        "opening_hours": "Mo-Su 06:00-00:00",
+        "website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-lomonosovskij/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13351453177,
+      "tags": {
+        "name": "Будь готов",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 09:00-22:00; Sa,Su 10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13586280920,
+      "tags": {
+        "name": "Гимназия фитнес",
+        "leisure": "fitness_centre",
+        "addr:street": "Ташкентская улица",
+        "addr:housenumber": "3 к3",
+        "website": "https://gfit.spb.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13703068488,
+      "tags": {
+        "name": "Miraxy",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Кантемировская улица",
+        "addr:housenumber": "39",
+        "sport": "gymnastics",
+        "website": "https://miraxy.studio"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13706597264,
+      "tags": {
+        "name": "ForMe",
+        "leisure": "fitness_centre",
+        "sport": "yoga",
+        "website": "https://t.me/forme_studio?"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13713958396,
+      "tags": {
+        "name": "YesYoga",
+        "leisure": "fitness_centre",
+        "website": "https://yesyoga.pro/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13722832169,
+      "tags": {
+        "name": "Fitness Land",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13787428133,
+      "tags": {
+        "name": "Wodovorot",
+        "leisure": "fitness_centre",
+        "contact:website": "http://wodovorot.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13789365902,
+      "tags": {
+        "name": "Somary",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Стахановцев",
+        "addr:housenumber": "1 с1",
+        "opening_hours": "Mo-Su 10:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13919906199,
+      "tags": {
+        "name": "Фитнес Плаза",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Русановская улица",
+        "addr:housenumber": "13к1с1",
+        "opening_hours": "Mo-Fr 07:00-00:00,Sat-Sun 08:00-23:00",
+        "sport": "fitness;yoga;swimming;бокс",
+        "website": "https://fitnessplazaspb.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13974912416,
+      "tags": {
+        "name": "Аивал",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13988059040,
+      "tags": {
+        "name": "Студия растяжки You stretch",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Вавиловых",
+        "addr:housenumber": "19",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13996042512,
+      "tags": {
+        "name": "Спутник",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 09:00-21:00",
+        "website": "https://sputnikfitness.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14025016428,
+      "tags": {
+        "name": "Fitroom",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14038952742,
+      "tags": {
+        "name": "Академия Саморазвития",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14085822106,
+      "tags": {
+        "name": "Maison Aura",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14090034756,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14090605771,
+      "tags": {
+        "name": "Альтера спорт",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-22:00",
+        "website": "https://www.alterasport.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14098457801,
+      "tags": {
+        "name": "DDX",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-00:00",
+        "contact:website": "https://www.ddxfitness.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14098463001,
+      "tags": {
+        "name": "Gorki Golf Indoor Academy",
+        "leisure": "fitness_centre",
+        "addr:street": "18-19-я линии В.О.",
+        "addr:housenumber": "29 литЖ",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "website": "http://gorkigolf.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14098480802,
+      "tags": {
+        "name": "ProFitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spb.profitness-club.ru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14144925198,
+      "tags": {
+        "name": "Red Tower",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14151668798,
+      "tags": {
+        "name": "Омни",
+        "leisure": "fitness_centre",
+        "addr:street": "Большой Сампсониевский проспект",
+        "addr:housenumber": "69 к3",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "sport": "yoga",
+        "website": "https://omnistudio.tilda.ws/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14157543101,
+      "tags": {
+        "name": "Горные вершины",
+        "leisure": "fitness_centre",
+        "addr:street": "Ипподромный переулок",
+        "addr:housenumber": "1 к3"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14160187057,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "06:00-24:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14163279018,
+      "tags": {
+        "name": "Вточку",
+        "leisure": "fitness_centre",
+        "opening_hours": "07:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14180205401,
+      "tags": {
+        "name": "Аштана Йога Центр",
+        "leisure": "fitness_centre",
+        "addr:street": "Большой Сампсониевский проспект",
+        "addr:housenumber": "77 с1",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14272370701,
+      "tags": {
+        "name": "MyTimeFitness",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Оптиков",
+        "addr:housenumber": "30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14324854002,
+      "tags": {
+        "name": "D'Атлетикс",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Руставели",
+        "addr:housenumber": "12",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 09:00-22:00",
+        "website": "https://dathletics.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14336348068,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-galereya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14367092701,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-siti-moll/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14367092702,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-malina-moll/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14367100201,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-nord/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14371692901,
+      "tags": {
+        "name": "Xfit Point",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://www.xfit.ru/club/sankt-peterburg/xfit-point-novoe-kupchino/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14374339801,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-sennaya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14381984018,
+      "tags": {
+        "name": "Моменты",
+        "leisure": "fitness_centre",
+        "opening_hours": "09:00-21:00",
+        "sport": "yoga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14388669601,
+      "tags": {
+        "name": "Xfit Point",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://www.xfit.ru/club/sankt-peterburg/xfit-point-novoorlovskiy/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14388688903,
+      "tags": {
+        "name": "Xfit Point",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.xfit.ru/club/sankt-peterburg/xfit-point-polis-na-neve/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14388708501,
+      "tags": {
+        "name": "Xfit Point",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-23:00",
+        "contact:website": "https://www.xfit.ru/club/sankt-peterburg/xfit-point-salyut/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389320203,
+      "tags": {
+        "name": "Spirit Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spiritfit.ru/spb/clubs/skoro-plesetskaya/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389321502,
+      "tags": {
+        "name": "Spirit Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spiritfit.ru/spb/clubs/forum/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389349801,
+      "tags": {
+        "name": "Spirit Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://spiritfit.ru/spb/clubs/vasileostrovskiy-ostrov/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389394101,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-gollivud/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389450001,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-dom-mod/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389452001,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-london-moll/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14389452002,
+      "tags": {
+        "name": "DDX Fitness",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 06:00-24:00",
+        "contact:website": "https://www.ddxfitness.ru/clubs/ddx-sankt-peterburg-prospekt-slavy/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419024801,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419025201,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419026301,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 09:00-22:00",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419028301,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419028302,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419030701,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419032401,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419034601,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14419051301,
+      "tags": {
+        "name": "Start-Gym",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su off",
+        "contact:website": "https://start-gym.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424218735,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-bogoslovskoy.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424254001,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424275401,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424286301,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424321801,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424323702,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424325902,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424326001,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424326002,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424566801,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424568001,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424568302,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424568303,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424568901,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424571601,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424586501,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424625401,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Su 07:00-23:00",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14424631701,
+      "tags": {
+        "name": "Fitroom.ru",
+        "leisure": "fitness_centre",
+        "opening_hours": "24/7",
+        "contact:website": "https://fitroom.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23031253,
+      "tags": {
+        "name": "D`Athletics",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "проспект Науки",
+        "addr:housenumber": "71 к1",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 09:00-22:00",
+        "sport": "fitness",
+        "contact:website": "https://dathletics.com/clubs/da-nauka/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23308441,
+      "tags": {
+        "name": "A-Fitness",
+        "leisure": "fitness_centre",
+        "addr:street": "Кондратьевский проспект",
+        "addr:housenumber": "64 к6",
+        "opening_hours": "Mo-Fr 06:30-00:00; Sa-Su 08:00-22:00",
+        "website": "https://spb.afitness.ru/kondratevskiy"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23918848,
+      "tags": {
+        "name": "ГУАП фитнес",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Передовиков",
+        "addr:housenumber": "13 к2"
+      }
+    },
+    {
+      "type": "way",
+      "id": 28691968,
+      "tags": {
+        "name": "SPORTLIFE",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Аптекарский проспект",
+        "addr:housenumber": "16 литД",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 09:00-23:00",
+        "sport": "athletics",
+        "website": "https://www.sportlifeclub.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 29985001,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "Пражская улица",
+        "addr:housenumber": "30",
+        "opening_hours": "Mo-Fr 07:00-23:00, Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-prazhskoy.html/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 30677936,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "бульвар Новаторов",
+        "addr:housenumber": "32",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-novatorov.html/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 31680254,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Мебельная улица",
+        "addr:housenumber": "1 к2",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-mebelnoy.html/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 33236371,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "проспект Ветеранов",
+        "addr:housenumber": "121",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-veteranov.html/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 45743917,
+      "tags": {
+        "name": "I Love Sport",
+        "leisure": "fitness_centre",
+        "addr:street": "Новочеркасский проспект",
+        "addr:housenumber": "5А",
+        "opening_hours": "Mo-Fr 08:00-23:00;Sa-Su 09:00-22:00",
+        "contact:website": "https://ilove-sport.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 66114907,
+      "tags": {
+        "name": "Pushkin",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Малая улица",
+        "addr:housenumber": "47",
+        "sport": "fitness",
+        "website": "https://fcpushkin.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82295827,
+      "tags": {
+        "name": "World Class",
+        "leisure": "fitness_centre",
+        "addr:street": "набережная Мартынова",
+        "addr:housenumber": "38А",
+        "opening_hours": "Mo-Fr 7:00-24:00;Sa-Su 9:00-24:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 85039127,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "Крестовский проспект",
+        "addr:housenumber": "24",
+        "opening_hours": "Mo-Fr 07:00-23:00;Sa-Su 08:00-22:00",
+        "contact:website": "https://www.fitnesshouse.ru/fh-na-krestovskom.html/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 104372637,
+      "tags": {
+        "name": "Fitness House",
+        "leisure": "fitness_centre",
+        "addr:street": "Северный проспект",
+        "addr:housenumber": "40",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-22:00",
+        "website": "https://www.fitnesshouse.ru/fh-na-severnom.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 154151256,
+      "tags": {
+        "name": "Таурас-Фитнес",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa, Su, 09:00-22:00",
+        "sport": "multi",
+        "contact:website": "https://taurasfitness.ru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 174638711,
+      "tags": {
+        "name": "#всемфитнес",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Кустодиева",
+        "addr:housenumber": "11",
+        "opening_hours": "Mo-Fr 06:00-24:00; Sa-Su 08:00-23:00",
+        "sport": "fitness",
+        "website": "https://vsemfitness.ru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 174796051,
+      "tags": {
+        "name": "Oceanic Fitness",
+        "leisure": "fitness_centre"
+      }
+    },
+    {
+      "type": "way",
+      "id": 326780447,
+      "tags": {
+        "name": "Sculptors Fitness",
+        "leisure": "fitness_centre",
+        "addr:street": "Туристская улица",
+        "addr:housenumber": "25",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-23:00",
+        "website": "https://fitnes1.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 374423972,
+      "tags": {
+        "name": "Дом молодежи",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Передовиков",
+        "addr:housenumber": "16 к2"
+      }
+    },
+    {
+      "type": "way",
+      "id": 459573298,
+      "tags": {
+        "name": "Гравитация",
+        "leisure": "fitness_centre",
+        "addr:street": "Лиственная улица",
+        "addr:housenumber": "16",
+        "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su,PH 08:00-22:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 531031290,
+      "tags": {
+        "name": "SportLife",
+        "leisure": "fitness_centre",
+        "addr:street": "улица Маршала Захарова",
+        "addr:housenumber": "14 к1",
+        "opening_hours": "Mo-Fr 07:00-24:00; Sa-Su 09:00-23:00",
+        "sport": "multi",
+        "website": "https://www.sportlifeclub.ru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 588631139,
+      "tags": {
+        "name": "Fitness 24",
+        "leisure": "fitness_centre",
+        "addr:city": "Санкт-Петербург",
+        "addr:street": "улица Кустодиева",
+        "addr:housenumber": "7 к2 с1",
+        "opening_hours": "24/7",
+        "website": "https://fitnessclub24.ru/clubs/prosvet/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148624484,
+      "tags": {
+        "name": "Сфера",
+        "leisure": "fitness_centre",
+        "opening_hours": "Mo-Fr 07:00-22:30; Sa-Su 08:00-21:00",
+        "sport": "yoga",
+        "contact:website": "https://yogasfera.ru/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1154327198,
+      "tags": {
+        "name": "Chivil",
+        "leisure": "fitness_centre"
+      }
+    }
+  ]
+}

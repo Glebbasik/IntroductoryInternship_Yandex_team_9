@@ -1,0 +1,18 @@
+{
+  "selected": 25,
+  "confirmed_in_window": 0,
+  "available_in_window": 0,
+  "unavailable_in_window": 0,
+  "statuses": {
+    "not_checked": 25
+  },
+  "windows": {
+    "expired": 25
+  },
+  "field_counts_in_window": {},
+  "input": "data/extracted_websites.csv",
+  "as_of": "2026-12-24",
+  "requested": 25,
+  "eligible": 146,
+  "seed": 42
+}

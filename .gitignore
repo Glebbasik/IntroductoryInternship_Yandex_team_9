@@ -26,6 +26,9 @@ ENV/
 env/
 .venv
 
+# Environment variables
+.env
+
 # IDE
 .idea/
 .vscode/
@@ -37,8 +40,12 @@ env/
 data/raw/*.csv
 data/raw/*.json
 data/raw/*.html
+!data/raw/sample_*.json
+data/processed/*.jsonl
+!data/processed/decisions.jsonl
 data/processed/*.csv
 data/processed/*.json
+data/processed/report.html
 
 # Test
 .pytest_cache/
@@ -48,7 +55,7 @@ htmlcov/
 
 # Logs
 *.log
-logs/
+logs/*.log
 
 # OS
 .DS_Store
@@ -70,3 +77,6 @@ results/
 *.orig
 *.rej
 *.bak
+
+# DB
+pgdata/

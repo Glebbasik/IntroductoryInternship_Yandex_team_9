@@ -1,0 +1,74 @@
+Санкт-Петербург. Сопоставление карточек
+{
+  "status": "complete",
+  "model": "qwen3:4b-cpu10",
+  "cards": 1007,
+  "sources": {
+    "yandex_maps": 260,
+    "official_website": 94,
+    "2gis": 653
+  },
+  "candidate_pairs": 7050,
+  "model_errors": 0,
+  "decisions_after_address_checks": {
+    "uncertain": 4254,
+    "different_company": 501,
+    "same_branch": 421,
+    "different_branch": 1874
+  },
+  "components": 752,
+  "singletons": 522,
+  "graph_review_pairs": 4396,
+  "gold_total": 15,
+  "gold_available": 11,
+  "gold_by_label": {
+    "different_branch": 4,
+    "different_company": 0,
+    "duplicate": 5,
+    "uncertain": 2
+  },
+  "seconds_through_graph_this_run": 31959.45
+}
+Метрики рассчитаны по доступным эталонным парам. Классы с нулевым числом эталонов не проверены.
+
+Все эталонные пары:
+Дубли, прошедшие отбор: 5/5 (100.0%)
+Точность классификации (однозначные пары): 3/9 (33.3%)
+Неопределённые ответы модели: 5/11 (45.5%)
+Ложные объединения: 0/4 (0.0%)
+Пропущенные дубли в компонентах: 2/5 (40.0%)
+gold_pairs: 11
+candidate_pairs: 7050
+gold_candidates: 11
+classified_gold_pairs: 11
+unanswered_gold_candidates: 0
+ambiguous_gold_pairs: 2
+uncheckable_component_pairs: 0
+
+Без 2 пар, на которых настраивался промпт:
+Дубли, прошедшие отбор: 4/4 (100.0%)
+Точность классификации (однозначные пары): 3/7 (42.9%)
+Неопределённые ответы модели: 4/9 (44.4%)
+Ложные объединения: 0/3 (0.0%)
+Пропущенные дубли в компонентах: 1/4 (25.0%)
+
+errors:
+{"left_id": "https://starfitclub.ru/", "right_id": "https://2gis.ru/firm/70000001059508759", "expected": "duplicate", "actual": "different_branch", "stage": "classification", "reason": "Совпадают название, домен и адрес: проспект Ветеранов, 167 к1.", "model_label": "different_branch", "model_error": null, "model_reason": "Общая сеть StarFitness, но разные адреса и услуги: левый — фитнес-клубы, правый — детские спортивные программы"}
+{"left_id": "https://starfitclub.ru/", "right_id": "https://2gis.ru/firm/70000001059508759", "expected": "duplicate", "actual": "different_components", "stage": "components", "reason": "Совпадают название, домен и адрес: проспект Ветеранов, 167 к1.", "model_label": "different_branch", "model_error": null, "model_reason": "Общая сеть StarFitness, но разные адреса и услуги: левый — фитнес-клубы, правый — детские спортивные программы"}
+{"left_id": "https://www.sever-crossbox.ru/", "right_id": "https://2gis.ru/firm/70000001019198709", "expected": "duplicate", "actual": "different_branch", "stage": "classification", "reason": "Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен.", "model_label": "different_branch", "model_error": null, "model_reason": "Общее название 'Север' и совпадение адреса 'улица цветочная, 6н', но разные услуги и домен 'sever-crossbox.ru' указывают на разные точки в одной сети"}
+{"left_id": "https://www.sever-crossbox.ru/", "right_id": "https://2gis.ru/firm/70000001019198709", "expected": "duplicate", "actual": "different_components", "stage": "components", "reason": "Официальный сайт и спортклуб на Цветочной, 6 лит Н; совпадают название и домен.", "model_label": "different_branch", "model_error": null, "model_reason": "Общее название 'Север' и совпадение адреса 'улица цветочная, 6н', но разные услуги и домен 'sever-crossbox.ru' указывают на разные точки в одной сети"}
+{"left_id": "https://2gis.ru/firm/5348553839042184", "right_id": "https://2gis.ru/firm/70000001075705456", "expected": "different_branch", "actual": "uncertain", "stage": "classification", "reason": "Одна сеть A-Fitness, но Кондратьевский, 64 к6 и Авиаконструкторов, 54 ст1.", "model_label": "same_branch", "model_error": null, "model_reason": "Оба объекта относятся к одной сети с одинаковым названием и услугами, но разные физические адреса в Санкт-Петербурге."}
+{"left_id": "https://2gis.ru/firm/70000001102930034", "right_id": "https://2gis.ru/firm/70000001036713293", "expected": "different_branch", "actual": "uncertain", "stage": "classification", "reason": "Одна сеть Crocus Fitness; Юрия Гагарина, 8 и Владимирский, 19.", "model_label": "same_branch", "model_error": null, "model_reason": "Обе организации имеют одинаковое название и одинаковые услуги, но разные адреса в Санкт-Петербурге — фитнес-клубы одной сети."}
+{"left_id": "https://2gis.ru/firm/70000001088950488", "right_id": "https://2gis.ru/firm/70000001103163109", "expected": "different_branch", "actual": "uncertain", "stage": "classification", "reason": "Одна сеть DDX Fitness; Невский, 48 и Ефимова, 3.", "model_label": "same_branch", "model_error": null, "model_reason": "Оба объекта имеют одинаковое название, одинаковые услуги и разные адреса в одном городе, что указывает на одну сеть с несколькими точками."}
+{"left_id": "https://2gis.ru/firm/70000001007314278", "right_id": "https://2gis.ru/firm/5348552841828993", "expected": "different_branch", "actual": "uncertain", "stage": "classification", "reason": "Одна сеть GW Fitness; Туристская, 25 лит А и Долгоозёрная, 14/2.", "model_label": "same_branch", "model_error": null, "model_reason": "Обе организации имеют одинаковое название 'GW Fitness, фитнес-клуб', совместимые услуги (фитнес-клубы, тренажёрные залы, центры йоги, аквааэробика), и оба адреса находятся в Санкт-Петербурге, но в разных улицах (Долгоозёрная улица, 14/2 и Туристская улица,  25 лит А)."}
+
+ambiguous:
+{"left_id": "https://fitstationclub.ru/", "right_id": "https://2gis.ru/firm/70000001033534517", "expected": "uncertain", "actual": "different_company", "stage": "ambiguous", "reason": "У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1.", "selected": true, "same_component": false, "model_label": "different_company", "model_error": null, "model_reason": "Несовместимые сферы деятельности: фитнес-клубы и тренажёрные залы противопоставлены тренажерным залам и групповым занятиям, но основное различие — отсутствие адреса у правой организации и разные названия (Fit station vs Главная | Fit.Station | Fit Station)."}
+{"left_id": "https://urbanfitclub.ru/", "right_id": "https://2gis.ru/firm/70000001114227304", "expected": "uncertain", "actual": "uncertain", "stage": "ambiguous", "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.", "selected": true, "same_component": false, "model_label": "same_branch", "model_error": null, "model_reason": "Обе организации — фитнес-клубы с одинаковым названием и городом, но правильный адрес отсутствует в правой карточке, поэтому это одна сеть с одной точкой."}
+
+unanswered:
+нет записей
+
+uncheckable_components:
+нет записей
+Отчёт: output/spb_reports/20261224_034133/matcher_report.json

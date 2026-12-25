@@ -1,0 +1,9 @@
+{
+  "company_id": "c01",
+  "source": "2gis",
+  "url": "2gis://search?q=Example Fitness Санкт-Петербург",
+  "final_url": "https://catalog.api.2gis.ru/3.0/items",
+  "fetched_at": "2026-12-15T12:05:00+00:00",
+  "http_status": 200,
+  "raw_content": "{\"result\":{\"items\":[{\"id\":\"70000000000000001\",\"name\":\"Example Fitness, фитнес-клуб\",\"address_name\":\"улица Марата, 5-7/21\",\"adm_div\":[{\"name\":\"Санкт-Петербург\",\"type\":\"city\"}],\"schedule\":{\"Mon\":{\"working_hours\":[{\"from\":\"07:00\",\"to\":\"23:00\"}]}},\"rubrics\":[{\"name\":\"Фитнес-клубы\"}],\"contact_groups\":[{\"contacts\":[{\"type\":\"website\",\"url\":\"https://example-fitness.test/\"}]}],\"unrecognized_field\":\"preserved in source\"},{\"id\":\"70000000000000002\",\"name\":\"Example Fitness, фитнес-клуб\",\"address_name\":\"улица Некрасова, 8А\",\"adm_div\":[{\"name\":\"Санкт-Петербург\",\"type\":\"city\"}],\"contact_groups\":[{\"contacts\":[{\"type\":\"website\",\"url\":\"https://2gis.ru/firm/70000000000000002\"}]}]}]}}"
+}

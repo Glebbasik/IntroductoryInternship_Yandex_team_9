@@ -1,0 +1,18 @@
+{
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "python": "CPython 3.15.2",
+  "snapshot_sha256": "c12dfe1223b4507f2036f5190944033a7984f18e7c7490c75c388d2515be5c9b",
+  "real_cards": 1368,
+  "seed": 9,
+  "copies": 1,
+  "time": "median perf_counter_ns, ms",
+  "repeats": 5,
+  "peak": "tracemalloc bytes, separate run",
+  "llm_calls": 0,
+  "incremental": {
+    "seed": 9,
+    "old_size": 116,
+    "identical": true
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "metrics": {
+    "duplicate_candidate_recall": {
+      "numerator": 10,
+      "denominator": 10,
+      "ratio": 1.0,
+      "display": "10/10 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 22,
+      "denominator": 35,
+      "ratio": 0.6285714285714286,
+      "display": "22/35 (62.9%)"
+    },
+    "uncertain_answers": {
+      "numerator": 29,
+      "denominator": 61,
+      "ratio": 0.47540983606557374,
+      "display": "29/61 (47.5%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 64,
+      "ratio": 0.0,
+      "display": "0/64 (0.0%)"
+    },
+    "missed_duplicates": {
+      "numerator": 1,
+      "denominator": 10,
+      "ratio": 0.1,
+      "display": "1/10 (10.0%)"
+    }
+  },
+  "counts": {
+    "gold_pairs": 100,
+    "candidate_pairs": 296,
+    "gold_candidates": 61,
+    "classified_gold_pairs": 61,
+    "unanswered_gold_candidates": 0,
+    "ambiguous_gold_pairs": 26,
+    "uncheckable_component_pairs": 0
+  },
+  "stages": {
+    "classification_available": true,
+    "components_available": true
+  },
+  "errors": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001113605018",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Urbanfit на Академика Павлова и на Красного Текстильщика — два клуба одной сети на разных улицах.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001098079306",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Клубы DDX Fitness на Гражданском, 41 и Чкаловском, 7 находятся в разных местах.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018359149",
+      "right_id": "https://2gis.ru/firm/70000001023818256",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "В перечне Fitness 24 указаны разные клубы на Солдата Корзуна и Народной.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839042184",
+      "right_id": "https://2gis.ru/firm/70000001007231799",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "A-Fitness на Марата и на Кондратьевском — два отдельных клуба в перечне сети.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023818256",
+      "right_id": "https://2gis.ru/firm/70000001050237878",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "У Fitness 24 разные залы на Солдата Корзуна и Кустодиева.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001033534517",
+      "right_id": "https://fitstationclub.ru/",
+      "expected": "duplicate",
+      "actual": "different_company",
+      "stage": "classification",
+      "reason": "В выгрузке сайта адрес пуст. В контактах Fit Station указан проспект Энергетиков, в реквизитах указан дом 8, корпус 1. Адрес совпадает с 2ГИС и Яндексом.",
+      "model_label": "different_company",
+      "model_error": null,
+      "model_reason": "Несовместимые сферы деятельности: фитнес-клубы и тренажерные залы противопоставлены, но в реальности это одна сеть, поэтому проверка адреса показывает разные адреса (проспект Энергетиков, 8 к1 vs пустой адрес)."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001033534517",
+      "right_id": "https://fitstationclub.ru/",
+      "expected": "duplicate",
+      "actual": "different_components",
+      "stage": "components",
+      "reason": "В выгрузке сайта адрес пуст. В контактах Fit Station указан проспект Энергетиков, в реквизитах указан дом 8, корпус 1. Адрес совпадает с 2ГИС и Яндексом.",
+      "model_label": "different_company",
+      "model_error": null,
+      "model_reason": "Несовместимые сферы деятельности: фитнес-клубы и тренажерные залы противопоставлены, но в реальности это одна сеть, поэтому проверка адреса показывает разные адреса (проспект Энергетиков, 8 к1 vs пустой адрес)."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "У DDX разные клубы на Невском, 48 и Ефимова, 3.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841421773",
+      "right_id": "https://2gis.ru/firm/5348553839133362",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Оба объекта — отделения МФЦ Мои документы по разным адресам на Новоизмайловском и Наставников. Домен спортивного сайта не учитывался.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023818256",
+      "right_id": "https://2gis.ru/firm/70000001093356072",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Клубы Fitness 24 на Солдата Корзуна и Савушкина находятся по разным адресам.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841828993",
+      "right_id": "https://2gis.ru/firm/70000001007314278",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "В списке GW Fitness указаны две разные точки на Долгоозёрной и Туристской.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838702879",
+      "right_id": "https://2gis.ru/firm/70000001006324926",
+      "expected": "different_company",
+      "actual": "different_branch",
+      "stage": "classification",
+      "reason": "Молодёжный клуб на Ушинского и фитнес-клуб на Парадной совпадают только по имени Парус.",
+      "model_label": "different_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с разными физическими точками: один клуб подростково-молодежный, другой фитнес-клуб, адреса разные (улица Ушинского, 35 к1 vs улица Парадная, 3 к2)"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "Невский и Чкаловский — два адреса сети DDX.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001098079306",
+      "expected": "different_branch",
+      "actual": "uncertain",
+      "stage": "classification",
+      "reason": "У DDX разные залы на Невском, 48 и Гражданском, 41.",
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "Модель указала одну точку, но в карточках различаются и улицы, и номера домов."
+    }
+  ],
+  "ambiguous": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001079974031",
+      "right_id": "https://profitness-club.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У ProFitness перечислены Коллонтай и Красноармейская. Для второй улицы расходится запись дома 15 и 15а.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007231799",
+      "right_id": "https://afitness.ru/",
+      "expected": "uncertain",
+      "actual": "different_company",
+      "stage": "ambiguous",
+      "reason": "Марата входит в перечень A-Fitness. Общий сайт представляет сразу несколько клубов.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_company",
+      "model_error": null,
+      "model_reason": "Организации имеют разные сферы деятельности: локальный фитнес-клуб против сети фитнес-клубов премиум-класса, несовместимые названия и разные адреса."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001031084630",
+      "right_id": "https://sportlifeclub.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Захарова, 14 есть в списке Спортлайф наряду с другими точками. Назначить всей странице корпус 1 нельзя.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001075705456",
+      "right_id": "https://afitness.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "A-Fitness перечисляет Модум на Авиаконструкторов и другие клубы. Нужна отдельная страница Модума.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001050237878",
+      "right_id": "https://fitnessclub24.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У Fitness 24 есть Кустодиева и другие адреса. Общая страница не выделяет дом 7, корпус 2, строение 1.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001094218804",
+      "right_id": "https://fitroom.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "В другом снимке название сайта читается как Fitroom. Привязка к Нестерова, 9 отсутствует, у сети много студий.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У одной из карточек нет адреса для сравнения филиалов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001051898736",
+      "right_id": "https://2gis.ru/firm/70000001076498392",
+      "expected": "uncertain",
+      "actual": "different_company",
+      "stage": "ambiguous",
+      "reason": "У кабинета эпиляции и клуба Fitness Family общий адрес, разные услуги и часы. Статус кабинета внутри клуба не установлен.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_company",
+      "model_error": null,
+      "model_reason": "Несовместимые сферы деятельности: эпиляция и косметологические услуги противопоставлены фитнес-клубам и спортивным секциям."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838505697",
+      "right_id": "https://2gis.ru/firm/70000001067867435",
+      "expected": "uncertain",
+      "actual": "duplicate",
+      "stage": "ambiguous",
+      "reason": "У стоматологии и косметологии Эверест совпадают дом и режим работы. По профилю услуг нельзя определить самостоятельность отделений.",
+      "selected": true,
+      "same_component": true,
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Оба объекта имеют одинаковый домен clubeverest.ru и совпадающий адрес в Санкт-Петербурге, но разные услуги: стоматология и эстетическая медицина, что указывает на одну сеть с разными точками."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838678286",
+      "right_id": "https://2gis.ru/firm/70000001065350912",
+      "expected": "uncertain",
+      "actual": "different_company",
+      "stage": "ambiguous",
+      "reason": "На Выборгском шоссе, 6 клуб и кафе Fresh Fitness имеют разные часы работы. Степень самостоятельности кафе не установлена.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_company",
+      "model_error": null,
+      "model_reason": "Организации имеют разные сферы деятельности: фитнес-клуб и кафе, несмотря на совпадение названия и сайта."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007314278",
+      "right_id": "https://gwfitness.ru/",
+      "expected": "uncertain",
+      "actual": "duplicate",
+      "stage": "ambiguous",
+      "reason": "На сайте GW Fitness есть и Туристская, 25, и Долгоозёрная, 14 к2. В выгрузку сайта попал лишь первый адрес.",
+      "selected": true,
+      "same_component": true,
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Оба объекта имеют одинаковое название, домен и город, адрес совпадает с учетом вариантов написания (улица туристская, 25 литера а vs улица туристская, 25), услуги совместимы (фитнес-клубы и спортивные секции)."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001114227304",
+      "right_id": "https://urbanfitclub.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Страница Urbanfit охватывает несколько клубов, включая адрес на Красного Текстильщика.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У одной из карточек нет адреса для сравнения филиалов."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001090577139",
+      "right_id": "https://dathletics.com/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Руставели, 12 — только один из клубов на общей странице D’Athletics.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001021067437",
+      "right_id": "https://dathletics.com/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Политехническая, 17 к2 присутствует на сайте D’Athletics вместе с другими клубами.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001036713293",
+      "right_id": "https://2gis.ru/firm/70000001080950400",
+      "expected": "uncertain",
+      "actual": "different_branch",
+      "stage": "ambiguous",
+      "reason": "У фитобара и Crocus Fitness один адрес на Владимирском. Разные графики и услуги не доказывают самостоятельность бара.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с разными услугами и одинаковым адресом, но разные типы организаций (фитнес-клуб и фитобар)"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018359149",
+      "right_id": "https://fitnessclub24.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Народная, 4 входит в список Fitness 24. Сайт охватывает и другие адреса.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001093356072",
+      "right_id": "https://fitnessclub24.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "На странице Fitness 24 помимо Савушкина, 126 указаны другие клубы.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528780",
+      "right_id": "https://sportlifeclub.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Обводный канал, 118 — один из нескольких адресов Спортлайф. Нет отдельной привязки страницы к литере С.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840008221",
+      "right_id": "https://sportlifeclub.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Сайт Спортлайф охватывает сеть. Выгрузка не привязывает его к Балканской площади, 5 лит И.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023818256",
+      "right_id": "https://fitnessclub24.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Сайт Fitness 24 включает Солдата Корзуна, 1 к2, но описывает несколько клубов.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838682277",
+      "right_id": "https://2gis.ru/firm/70000001047283509",
+      "expected": "uncertain",
+      "actual": "duplicate",
+      "stage": "ambiguous",
+      "reason": "На Мартынова, 38 у World Class есть карточки клуба и SPA с разными расписаниями. Границы объектов неясны.",
+      "selected": true,
+      "same_component": true,
+      "model_label": "same_branch",
+      "model_error": null,
+      "model_reason": "Общее название и домен, один адрес в Санкт-Петербурге, разные услуги (фитнес и спа)"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044321338",
+      "right_id": "https://fitfashion.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Fitfashion показывает клубы на Казанской и Макарова. Главную страницу нельзя приписать только второму.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841382344",
+      "right_id": "https://fitness-family-spb.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "На сайте Fitness Family есть клубы на Типанова и Кондратьевском. Совпадение одной улицы недостаточно.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838621288",
+      "right_id": "https://sportlifeclub.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Новорощинская, 4 входит в перечень Спортлайф, который охватывает и другие точки.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841102574",
+      "right_id": "https://2gis.ru/firm/70000001033872507",
+      "expected": "uncertain",
+      "actual": "different_branch",
+      "stage": "ambiguous",
+      "reason": "На странице Newtone представлены фитнес и SPA. У карточек разные графики, границы самостоятельных объектов не подтверждены.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "different_branch",
+      "model_error": null,
+      "model_reason": "Общая сеть с одинаковым доменом и адресом, но разные услуги: фитнес-центр и центр красоты и здоровья."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001053014143",
+      "right_id": "https://profitness-club.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "Коллонтай, 31/1 упоминается вместе с Красноармейской. Общий сайт ProFitness не является карточкой одного клуба.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839536519",
+      "right_id": "https://fitnessclub24.ru/",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "На сайте Fitness 24 указаны Ново-Рыбинская, 19–21 и другие клубы.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У карточки несколько адресов без однозначной привязки к одному филиалу."
+    }
+  ],
+  "unanswered": [],
+  "uncheckable_components": [],
+  "without_prompt_controls": {
+    "excluded_gold_pairs": 2,
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 9,
+        "denominator": 9,
+        "ratio": 1.0,
+        "display": "9/9 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 20,
+        "denominator": 33,
+        "ratio": 0.6060606060606061,
+        "display": "20/33 (60.6%)"
+      },
+      "uncertain_answers": {
+        "numerator": 29,
+        "denominator": 59,
+        "ratio": 0.4915254237288136,
+        "display": "29/59 (49.2%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 63,
+        "ratio": 0.0,
+        "display": "0/63 (0.0%)"
+      },
+      "missed_duplicates": {
+        "numerator": 1,
+        "denominator": 9,
+        "ratio": 0.1111111111111111,
+        "display": "1/9 (11.1%)"
+      }
+    },
+    "counts": {
+      "gold_pairs": 98,
+      "candidate_pairs": 296,
+      "gold_candidates": 59,
+      "classified_gold_pairs": 59,
+      "unanswered_gold_candidates": 0,
+      "ambiguous_gold_pairs": 26,
+      "uncheckable_component_pairs": 0
+    }
+  },
+  "annotation_note": "Предварительная разметка. Ожидают ручной проверки 100 из 100 пар. Для независимой проверки назначено пар — 25. Подтверждённых проверок пока нет."
+}

@@ -1,0 +1,98 @@
+{
+  "rows": 100,
+  "classes": {
+    "uncertain": 30,
+    "different_company": 46,
+    "different_branch": 14,
+    "duplicate": 10
+  },
+  "outside": 39,
+  "outside_classes": {
+    "different_company": 39
+  },
+  "selected": 61,
+  "duplicate_selected": 10,
+  "duplicate_total": 10,
+  "without_prompt_duplicate_selected": 9,
+  "without_prompt_duplicate_total": 9,
+  "reference_preserved": 14,
+  "external_checks": {
+    "corroborated": 20,
+    "snapshot_only": 52,
+    "partial": 28
+  },
+  "human_peer_reviews_completed": 0,
+  "human_peer_reviews_required": 25,
+  "metrics_all": {
+    "duplicate_candidate_recall": {
+      "numerator": 10,
+      "denominator": 10,
+      "ratio": 1.0,
+      "display": "10/10 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 21,
+      "denominator": 31,
+      "ratio": 0.6774193548387096,
+      "display": "21/31 (67.7%)"
+    },
+    "uncertain_answers": {
+      "numerator": 29,
+      "denominator": 61,
+      "ratio": 0.47540983606557374,
+      "display": "29/61 (47.5%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    },
+    "missed_duplicates": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    }
+  },
+  "metrics_without_prompt": {
+    "duplicate_candidate_recall": {
+      "numerator": 9,
+      "denominator": 9,
+      "ratio": 1.0,
+      "display": "9/9 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 18,
+      "denominator": 28,
+      "ratio": 0.6428571428571429,
+      "display": "18/28 (64.3%)"
+    },
+    "uncertain_answers": {
+      "numerator": 29,
+      "denominator": 58,
+      "ratio": 0.5,
+      "display": "29/58 (50.0%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    },
+    "missed_duplicates": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null,
+      "display": "нет данных"
+    }
+  },
+  "model_log_sha256": "7b24c88fc2b412b63373e38d2bfb0965638847764017566e71a460835fec809d",
+  "status": "AI-assisted preliminary, not final manual gold",
+  "source_sha256": {
+    "source.csv": "1174eb0bdfeb7c8072786f06f907f1a4e87bbf0069b10483e4b22767933e6d97",
+    "cards.jsonl": "6c0f1d42fca65018dc240897d4304811bc6658ee4d6e0a7cddbad7b7b1b23cc0",
+    "pairs.jsonl": "ae9d0710d27b5c2f9761044983cf97f5dae86ed330a3ce98a5b5d340b51bbcd9",
+    "original_gold.csv": "bbd0cb0bc4b8c062fd49d7c6398ca6da1242a23335df61575f35341cbd5c9a39"
+  }
+}

@@ -1,0 +1,4 @@
+mode,cards,added_cards,pairs,new_old,new_new,new_decisions,reused_decisions,components,selection_ms,decisions_ms,graph_ms,total_ms
+initial,116,116,186,0,186,186,0,107,3.941,0.504,0.922,5.615
+incremental,146,30,296,100,10,110,186,134,3.881,0.384,0.936,5.761
+full,146,146,296,0,296,296,0,134,4.5,1.295,1.948,8.527

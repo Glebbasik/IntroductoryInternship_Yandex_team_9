@@ -1,0 +1,39 @@
+{
+  "input": "../combined.json",
+  "input_sha256": "c97aed78aa1d9a8e19773f281039acec6ff0ed35585dee85cfd36e81d4ec5106",
+  "prepared_cards": 1368,
+  "sources": {
+    "2gis": 653,
+    "official_website": 94,
+    "openstreetmap": 361,
+    "yandex_maps": 260
+  },
+  "required_for_big_data": 3000,
+  "target_met": false,
+  "shortfall": 1632,
+  "selection": "SHA-256 of seed + newline + card_id, then card_id",
+  "seed": 42,
+  "subset_sizes": [
+    50,
+    100,
+    146,
+    500,
+    1000,
+    1007
+  ],
+  "unavailable_sizes": [
+    2000,
+    3000
+  ],
+  "old_size": 1007,
+  "new_size": 361,
+  "split": "original snapshot followed by additional sources, stable order within each",
+  "preparation_issues": 0,
+  "selection_counts": {
+    "initial": 7050,
+    "new_new": 1726,
+    "old_new": 6440,
+    "total": 15216,
+    "same_as_full": true
+  }
+}
