@@ -8,6 +8,8 @@ from pathlib import Path
 def _raw_file_path(company_id, url, source="official_website"):
     if not company_id or "/" in company_id or "\\" in company_id or ":" in company_id:
         raise ValueError("Недопустимый company_id для имени файла")
+
+    # Формат ключа определяет имена файлов уже собранного кэша.
     key = f"{source}:{url}".encode("utf-8")
     url_hash = hashlib.sha256(key).hexdigest()
     filename = f"{company_id}_{url_hash}.json"
@@ -33,8 +35,8 @@ def save_raw_response(company_id, source, result):
     if "json_data" in result:
         raw_data["json_data"] = result["json_data"]
 
+    # При сбое записи прежний JSON остаётся целым до замены файла.
     temp_path = file_path.with_suffix(".tmp")
-
     with open(temp_path, "w", encoding="utf-8") as file:
         json.dump(raw_data, file, ensure_ascii=False, indent=4)
 
@@ -54,6 +56,7 @@ def is_url_saved(company_id, url, source="official_website"):
 
         if not isinstance(data, dict) or data.get("error") or data.get("source") != source:
             return False
+
         required_fields = [
             "company_id",
             "source",
@@ -76,10 +79,13 @@ def is_url_saved(company_id, url, source="official_website"):
             return False
         if not isinstance(content, str) or not content.strip():
             return False
+
+        # HTTP 200 возможен и при ошибке API. Проверяем структуру выдачи.
         if source == "2gis":
             payload = json.loads(content)
             result = payload.get("result") if isinstance(payload, dict) else None
             return isinstance(result, dict) and isinstance(result.get("items"), list)
+
         return True
 
     except (ValueError, OSError, TypeError):
@@ -108,11 +114,13 @@ def log_error(company_id, url, error, http_status=None, source="official_website
         if not file_exists or log_path.stat().st_size == 0:
             writer.writeheader()
 
-        writer.writerow({
-            "company_id": company_id,
-            "source": source,
-            "url": url,
-            "attempted_at": datetime.now(timezone.utc).isoformat(),
-            "error": error,
-            "http_status": http_status,
-        })
+        writer.writerow(
+            {
+                "company_id": company_id,
+                "source": source,
+                "url": url,
+                "attempted_at": datetime.now(timezone.utc).isoformat(),
+                "error": error,
+                "http_status": http_status,
+            }
+        )

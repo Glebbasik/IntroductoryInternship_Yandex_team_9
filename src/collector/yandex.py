@@ -6,8 +6,8 @@ from src.normalizer.domain import normalize_own_domain
 
 
 def build_yandex_cards(html: str) -> list[dict]:
+    # Карточки хранятся в JSON внутри страницы поисковой выдачи.
     tag = BeautifulSoup(html, "lxml").select_one("script.state-view")
-
     if not tag:
         return []
 
@@ -16,25 +16,20 @@ def build_yandex_cards(html: str) -> list[dict]:
     except ValueError:
         return []
 
+    # Один филиал может встретиться в нескольких блоках выдачи.
+    # ID различает филиалы даже при одинаковом названии.
     cards = {}
 
     for block in state.get("stack", []):
         for item in (block.get("results") or {}).get("items", []):
-
-            # Оставляем только организации
             if item.get("type") != "business":
                 continue
 
-            # Проверяем категорию организации
             categories = item.get("categories") or []
-
             if not any(c.get("class") == "fitness" for c in categories):
                 continue
 
-            # Извлекаем адрес
             addr = item.get("compositeAddress") or {}
-
-            # Пока работаем только с Санкт-Петербургом
             if addr.get("locality") not in {
                 "Санкт-Петербург",
                 "Saint Petersburg",
@@ -46,7 +41,6 @@ def build_yandex_cards(html: str) -> list[dict]:
             street = addr.get("street")
             house = addr.get("house")
 
-            # Пропускаем неполные карточки
             if not (oid.isdigit() and name and street and house):
                 continue
 
@@ -57,8 +51,7 @@ def build_yandex_cards(html: str) -> list[dict]:
                 "город": "Санкт-Петербург",
                 "адрес точки": f"{street}, {house}",
                 "собственный домен": (
-                    normalize_own_domain(sites[0])
-                    if sites else None
+                    normalize_own_domain(sites[0]) if sites else None
                 ),
                 "график": item.get("workingTimeText") or "",
                 "услуги": " | ".join(

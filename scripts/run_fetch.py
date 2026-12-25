@@ -1,18 +1,22 @@
+"""Сбор исходных ответов из списка компаний.
+
+run_fetch выбирает источник и проверяет кэш. Весь HTTP находится в fetcher.
+Сайты и Яндекс Карты отдают HTML, а API 2ГИС отдаёт JSON. Парсеры каталогов
+возвращают карточки. В data/raw сохраняем исходный ответ через storage.
+"""
+
+import argparse
 import csv
 import os
 import time
 from pathlib import Path
-
-import argparse
 from urllib.parse import quote
-
-from src.collector.yandex import build_yandex_cards
 
 from dotenv import load_dotenv
 
-from src.collector.fetcher import fetch_page
+from src.collector.fetcher import fetch_page, fetch_twogis_cards, twogis_query
 from src.collector.storage import _raw_file_path, is_url_saved, log_error, save_raw_response
-from src.collector.twogis import fetch_twogis_cards
+from src.collector.yandex import build_yandex_cards
 
 
 def load_companies(file_path: str) -> list[dict]:
@@ -27,9 +31,13 @@ def load_companies(file_path: str) -> list[dict]:
             row["name"] = (row.get("name") or "").strip()
             row["city"] = (row.get("city") or "").strip()
             row["website"] = (row.get("website") or "").strip()
+
             uid = row["company_id"]
             if not uid or uid in seen:
-                raise ValueError(f"Пустой или повторный company_id в строке {reader.line_num}: {uid!r}")
+                raise ValueError(
+                    f"Пустой или повторный company_id в строке {reader.line_num}: {uid!r}"
+                )
+
             seen.add(uid)
             companies.append(row)
 
@@ -76,6 +84,9 @@ def process_website(company: dict) -> str:
 
     if not error and not (result.get("raw_content") or "").strip():
         error = result["error"] = "Пустой ответ сайта"
+
+    # Ответы с ошибками нужны для диагностики. При повторном запуске
+    # is_url_saved пропустит только успешные ответы с содержимым.
     if status is not None and result["raw_content"] is not None:
         file_path = save_raw_response(company_id, source, result)
         print("  [WEB] Сохранён ответ:", file_path)
@@ -83,7 +94,9 @@ def process_website(company: dict) -> str:
         error = "Fetch returned no HTTP status or response content"
 
     if error is None and status is not None and 200 <= status < 300:
-        print("  [WEB] Успешно! Статус:", status, "| Размер HTML:", len(result["raw_content"]))
+        print(
+            "  [WEB] Успешно! Статус:", status, "| Размер HTML:", len(result["raw_content"])
+        )
         return "raw_saved"
 
     print("  [WEB] Ошибка загрузки:", error if error is not None else f"HTTP {status}")
@@ -101,10 +114,8 @@ def process_twogis(company: dict, api_key: str) -> str:
     source = "2gis"
     company_id = company["company_id"]
 
-    query_text = " ".join(
-        part for part in [company["name"].strip(), company.get("city", "").strip()] if part
-    ).strip()
-    cache_key_url = f"2gis://search?q={query_text}"
+    # Уже загруженные страницы доступны даже без ключа API.
+    _, cache_key_url = twogis_query(company["name"], company.get("city", ""))
     if is_url_saved(company_id, cache_key_url, source=source):
         raw_path = _raw_file_path(company_id, cache_key_url, source=source)
         print("  [2GIS] Raw-файл уже сохранён:", raw_path)
@@ -149,6 +160,7 @@ def process_twogis(company: dict, api_key: str) -> str:
         )
         return "failed"
 
+
 def process_yandex(company: dict) -> str:
     source = "yandex_maps"
     cid = company["company_id"]
@@ -156,7 +168,6 @@ def process_yandex(company: dict) -> str:
     query = quote(company["name"] + " фитнес", safe="")
     url = f"https://yandex.ru/maps/2/saint-petersburg/search/{query}/?lang=ru_RU"
 
-    # Проверяем, загружали ли мы уже эту страницу
     if is_url_saved(cid, url, source=source):
         return "raw_exists"
 
@@ -170,21 +181,18 @@ def process_yandex(company: dict) -> str:
         print("Ошибка запроса:", status, error)
         return "failed"
 
-    # Проверяем наличие подходящих карточек
+    # В кэш попадает исходный HTML, если на странице есть подходящие карточки.
     cards = build_yandex_cards(html)
-
     if not cards:
         print("Нет подходящих карточек. Ответ не сохранён.")
         return "empty"
 
-    # Сохраняем исходную страницу
     save_raw_response(cid, source, result)
-
     print("Карточек в выдаче:", len(cards))
-
     return "raw_saved"
 
-if __name__ == "__main__":
+
+def main() -> None:
     load_dotenv()
     companies = load_companies("data/companies.csv")
     api_key = (os.getenv("TWOGIS_API_KEY") or "").strip()
@@ -201,7 +209,6 @@ if __name__ == "__main__":
                 parser.error(f"Нет компании {cid}")
 
             company = by_id[cid]
-
             print(cid, company["name"])
 
             status = process_yandex(company)
@@ -216,7 +223,9 @@ if __name__ == "__main__":
         raise SystemExit(0)
 
     if not api_key:
-        print("Внимание: переменная окружения TWOGIS_API_KEY не задана — этап 2ГИС будет пропущен.")
+        print(
+            "Внимание: переменная окружения TWOGIS_API_KEY не задана — этап 2ГИС будет пропущен."
+        )
 
     total = len(companies)
     web_ok = 0
@@ -255,3 +264,7 @@ if __name__ == "__main__":
     print("Исходные ответы:", Path("data/raw"))
     if web_fail or gis_fail:
         raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
