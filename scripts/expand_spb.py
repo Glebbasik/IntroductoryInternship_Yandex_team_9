@@ -22,7 +22,7 @@ import requests
 from dotenv import load_dotenv
 
 from scripts.filter_fitness import TARGET, classify
-from src.collector.twogis import TWOGIS_ITEMS_URL
+from src.collector.fetcher import fetch_twogis_page
 from src.extractor.extractor import parse_raw_response
 from src.matcher.cards import prepare_cards
 from src.matcher.candidates import build_pairs
@@ -108,14 +108,15 @@ class Client:
             time.sleep(1)
         self.calls += 1
         try:
-            response = requests.get(TWOGIS_ITEMS_URL, params={**params, "key": key},
-                                    timeout=25, allow_redirects=False)
+            status, text = fetch_twogis_page(
+                params, api_key=key, timeout=25, allow_redirects=False,
+            )
         except requests.RequestException as exc:
             raise Stop(f"Сетевая ошибка: {type(exc).__name__}") from None
-        if response.status_code != 200:
-            raise Stop(f"HTTP {response.status_code}. Проверь доступ и остаток запросов.")
+        if status != 200:
+            raise Stop(f"HTTP {status}. Проверь доступ и остаток запросов.")
         try:
-            data = json.loads(response.text.replace(key, "[REDACTED]"))
+            data = json.loads(text)
             code = int(data.get("meta", {}).get("code", 200))
             if code != 200:
                 raise Stop(f"Код 2ГИС: {code}.")

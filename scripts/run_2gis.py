@@ -4,6 +4,7 @@
 Для нескольких компаний можно перечислить ID через пробел.
 Одна страница хранится в одном файле, старый кэш по 5 записей не меняется.
 """
+
 import json
 import os
 import sys
@@ -13,10 +14,10 @@ import requests
 from dotenv import load_dotenv
 
 from scripts.run_fetch import load_companies
+from src.collector.fetcher import TWOGIS_FIELDS, TWOGIS_ITEMS_URL, fetch_twogis_page
 from src.collector.storage import _raw_file_path, is_url_saved, save_raw_response
-from src.collector.twogis import TWOGIS_ITEMS_URL
 
-# Эти значения подходят и для демо-ключа. Не меняйте размер в середине сбора.
+# Размер страницы входит в ключ кэша. При его изменении сбор начнётся заново.
 SIZE = 10
 LIMIT = 5
 
@@ -35,27 +36,37 @@ def collect(company: dict, key: str) -> None:
             text = json.loads(path.read_text(encoding="utf-8"))["raw_content"]
         else:
             params = {
-                "q": query, "key": key, "type": "branch",
-                "page": page, "page_size": SIZE,
-                "fields": "items.address,items.adm_div,items.schedule,items.rubrics,items.contact_groups",
+                "q": query,
+                "type": "branch",
+                "page": page,
+                "page_size": SIZE,
+                "fields": TWOGIS_FIELDS,
             }
             try:
-                response = requests.get(TWOGIS_ITEMS_URL, params=params, timeout=20)
+                status, text = fetch_twogis_page(params, api_key=key, timeout=20)
             except requests.RequestException as exc:
                 raise SystemExit(f"Ошибка сети: {type(exc).__name__}") from None
-            if response.status_code != 200:
-                raise SystemExit(f"{cid}, страница {page}: HTTP {response.status_code}")
-            text = response.text.replace(key, "[REDACTED]")
+            if status != 200:
+                raise SystemExit(f"{cid}, страница {page}: HTTP {status}")
 
         try:
             data = json.loads(text)
             code = data.get("meta", {}).get("code", 200)
             if code != 200:
-                raise SystemExit(f"{cid}, страница {page}: код 2ГИС {code!s}" if isinstance(code, int) else "Ошибка 2ГИС")
+                raise SystemExit(
+                    f"{cid}, страница {page}: код 2ГИС {code!s}"
+                    if isinstance(code, int)
+                    else "Ошибка 2ГИС"
+                )
+
             result = data["result"]
             total = int(result["total"])
             items = result.get("items", []) if total == 0 else result["items"]
-            if total < 0 or not isinstance(items, list) or not all(isinstance(x, dict) for x in items):
+            if (
+                total < 0
+                or not isinstance(items, list)
+                or not all(isinstance(x, dict) for x in items)
+            ):
                 raise ValueError
         except (ValueError, KeyError, TypeError, AttributeError):
             raise SystemExit(f"{cid}: некорректный ответ, страница {page}") from None
@@ -67,11 +78,20 @@ def collect(company: dict, key: str) -> None:
             raise SystemExit(f"{cid}: пустая страница до конца выдачи")
 
         if not cached:
-            save_raw_response(cid, "2gis", {
-                "url": url, "final_url": TWOGIS_ITEMS_URL,
-                "http_status": 200, "raw_content": text, "json_data": data,
-            })
+            save_raw_response(
+                cid,
+                "2gis",
+                {
+                    "url": url,
+                    "final_url": TWOGIS_ITEMS_URL,
+                    "http_status": 200,
+                    "raw_content": text,
+                    "json_data": data,
+                },
+            )
 
+        # Для сравнения с total считаем все строки выдачи, включая повторы.
+        # Уникальные ID нужны только для итоговой статистики.
         ids.update(str(x["id"]) for x in items if x.get("id"))
         count += len(items)
         print(cid, "страница", page, "кэш" if cached else "API", f"{count}/{total}")
