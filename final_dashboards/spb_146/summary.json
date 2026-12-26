@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "mode": "local",
+  "model": null,
+  "cards": 146,
+  "sources": {
+    "official_website": 30,
+    "2gis": 116
+  },
+  "candidate_pairs": 296,
+  "model_errors": 0,
+  "decisions_after_address_checks": {
+    "different_branch": 107,
+    "uncertain": 101,
+    "different_company": 78,
+    "same_branch": 10
+  },
+  "components": 136,
+  "singletons": 126,
+  "graph_review_pairs": 101,
+  "seconds_through_graph_this_run": 0.03845083300257102,
+  "gold_available": 15,
+  "city": "Санкт-Петербург",
+  "method": "Локальные правила по названию, услугам, адресу и домену",
+  "previous_uncertain": 144,
+  "resolved_uncertain": 81,
+  "new_uncertain": 38
+}

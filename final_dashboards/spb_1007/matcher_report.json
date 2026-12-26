@@ -1,0 +1,122 @@
+{
+  "metrics": {
+    "duplicate_candidate_recall": {
+      "numerator": 5,
+      "denominator": 5,
+      "ratio": 1.0,
+      "display": "5/5 (100.0%)"
+    },
+    "classification_accuracy": {
+      "numerator": 9,
+      "denominator": 9,
+      "ratio": 1.0,
+      "display": "9/9 (100.0%)"
+    },
+    "uncertain_answers": {
+      "numerator": 2,
+      "denominator": 11,
+      "ratio": 0.18181818181818182,
+      "display": "2/11 (18.2%)"
+    },
+    "false_merges": {
+      "numerator": 0,
+      "denominator": 4,
+      "ratio": 0.0,
+      "display": "0/4 (0.0%)"
+    },
+    "missed_duplicates": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0,
+      "display": "0/5 (0.0%)"
+    }
+  },
+  "counts": {
+    "gold_pairs": 11,
+    "candidate_pairs": 7050,
+    "gold_candidates": 11,
+    "classified_gold_pairs": 11,
+    "unanswered_gold_candidates": 0,
+    "ambiguous_gold_pairs": 2,
+    "uncheckable_component_pairs": 0
+  },
+  "stages": {
+    "classification_available": true,
+    "components_available": true
+  },
+  "errors": [],
+  "ambiguous": [
+    {
+      "left_id": "https://fitstationclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001033534517",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У страницы Fit Station нет адреса; неясно, соответствует ли она точке на Энергетиков, 8 к1.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У сайта нет однозначного адреса филиала."
+    },
+    {
+      "left_id": "https://urbanfitclub.ru/",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "stage": "ambiguous",
+      "reason": "У сайта сети UrbanFit нет адреса; неизвестно, соответствует ли он точке на Красного Текстильщика.",
+      "selected": true,
+      "same_component": false,
+      "model_label": "uncertain",
+      "model_error": null,
+      "model_reason": "У сайта нет однозначного адреса филиала."
+    }
+  ],
+  "unanswered": [],
+  "uncheckable_components": [],
+  "without_prompt_controls": {
+    "excluded_gold_pairs": 0,
+    "metrics": {
+      "duplicate_candidate_recall": {
+        "numerator": 5,
+        "denominator": 5,
+        "ratio": 1.0,
+        "display": "5/5 (100.0%)"
+      },
+      "classification_accuracy": {
+        "numerator": 9,
+        "denominator": 9,
+        "ratio": 1.0,
+        "display": "9/9 (100.0%)"
+      },
+      "uncertain_answers": {
+        "numerator": 2,
+        "denominator": 11,
+        "ratio": 0.18181818181818182,
+        "display": "2/11 (18.2%)"
+      },
+      "false_merges": {
+        "numerator": 0,
+        "denominator": 4,
+        "ratio": 0.0,
+        "display": "0/4 (0.0%)"
+      },
+      "missed_duplicates": {
+        "numerator": 0,
+        "denominator": 5,
+        "ratio": 0.0,
+        "display": "0/5 (0.0%)"
+      }
+    },
+    "counts": {
+      "gold_pairs": 11,
+      "candidate_pairs": 7050,
+      "gold_candidates": 11,
+      "classified_gold_pairs": 11,
+      "unanswered_gold_candidates": 0,
+      "ambiguous_gold_pairs": 2,
+      "uncheckable_component_pairs": 0
+    }
+  }
+}

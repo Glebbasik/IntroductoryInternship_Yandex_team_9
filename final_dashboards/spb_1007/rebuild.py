@@ -1,4 +1,4 @@
-"""Пересобрать отчёт из корня проекта через python -m final_dashboards.spb_1007.rebuild."""
+"""Восстановить прежний прогон с моделью в output, сохранив итоговые локальные отчёты."""
 
 import csv
 import json
@@ -19,6 +19,7 @@ from src.matcher.candidates import build_pairs
 from src.matcher.llm import check_addresses
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE_OUTPUT = Path("output/spb_1007_archive")
 SOURCE = Path("examples/dataset/spb_snapshot")
 PREDICTIONS = HERE / "predictions.jsonl"
 CAUSES = {
@@ -117,7 +118,7 @@ def write_queue(queue):
             return "'" + cell
         return cell
 
-    with (HERE / "review.csv").open("w", encoding="utf-8-sig", newline="") as file:
+    with (ARCHIVE_OUTPUT / "review.csv").open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["Причина проверки", "Карточка A", "Адрес A", "URL A", "Карточка B",
                          "Адрес B", "URL B", "Метка модели", "Обоснование модели",
@@ -137,14 +138,14 @@ def render(snapshot, folder):
         ('setPairFilter = explorer("pairs",', '''for(const [id,n] of Object.entries(details.audit.review_causes))
     filters.push(["cause_"+id, details.audit.cause_titles[id]+" · "+count(n)]);
   setPairFilter = explorer("pairs",'''),
-        ('navigate("overview");', 'navigate("overview");\n' + (HERE / "audit.js").read_text(encoding="utf-8")),
+        ('\nnavigate("overview");', '\nnavigate("overview");\n' + (HERE / "audit.js").read_text(encoding="utf-8")),
         ("</head>", "<style>\n" + (HERE / "audit.css").read_text(encoding="utf-8") + "</style></head>"),
     ]
     for anchor, replacement in additions:
         if page.count(anchor) != 1:
             raise ValueError(f"Изменился шаблон отчёта. Проверьте фрагмент {anchor}")
         page = page.replace(anchor, replacement, 1)
-    (HERE / "report.html").write_text(page, encoding="utf-8")
+    (ARCHIVE_OUTPUT / "report.html").write_text(page, encoding="utf-8")
 
 
 def reconstruct(folder):
@@ -170,13 +171,15 @@ def build(folder):
     snapshot, cards, rows, graph = reconstruct(folder)
     audit, queue = audit_queue(cards, rows, graph)
     snapshot["details"]["audit"] = audit
+    ARCHIVE_OUTPUT.mkdir(parents=True, exist_ok=True)
     render(snapshot, folder)
     write_components(folder / "components.csv", graph.components)
-    (HERE / "components.csv").write_text((folder / "components.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    (ARCHIVE_OUTPUT / "components.csv").write_text((folder / "components.csv").read_text(encoding="utf-8"), encoding="utf-8")
     write_queue(queue)
     for name, data in [("components", graph.components), ("graph_links", graph.links),
                        ("review", graph.review), ("audit", audit)]:
-        (HERE / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (ARCHIVE_OUTPUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{ARCHIVE_OUTPUT}/report.html")
     print(f"Карточек {len(cards)}, пар {len(rows)}, групп {len(graph.components)}, на проверку {len(queue)}")
 
 

@@ -1,0 +1,507 @@
+[
+  {
+    "left_id": "https://2gis.ru/firm/5348552838503657",
+    "right_id": "https://www.xfit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838505697",
+    "right_id": "https://2gis.ru/firm/70000001067867435",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838528774",
+    "right_id": "https://sportlifeclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838528780",
+    "right_id": "https://sportlifeclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838666813",
+    "right_id": "https://2gis.ru/firm/5348552838666814",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838675069",
+    "right_id": "https://2gis.ru/firm/70000001047283509",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838675069",
+    "right_id": "https://www.worldclass.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838678286",
+    "right_id": "https://2gis.ru/firm/70000001065350912",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838678286",
+    "right_id": "https://fresh-fit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838678356",
+    "right_id": "https://2gis.ru/firm/5348552840015391",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838678356",
+    "right_id": "https://dathletics.com/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838682276",
+    "right_id": "https://2gis.ru/firm/70000001047283509",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838682276",
+    "right_id": "https://www.worldclass.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838682277",
+    "right_id": "https://2gis.ru/firm/70000001047283509",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838682277",
+    "right_id": "https://www.worldclass.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838702879",
+    "right_id": "https://2gis.ru/firm/5348810559353032",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838725114",
+    "right_id": "https://2gis.ru/firm/5348552841421773",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838725114",
+    "right_id": "https://2gis.ru/firm/5348553839133362",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552838725114",
+    "right_id": "https://2gis.ru/firm/70000001023261136",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552839380772",
+    "right_id": "https://fitfashion.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552839536519",
+    "right_id": "https://fitnessclub24.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552840008221",
+    "right_id": "https://sportlifeclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841102574",
+    "right_id": "https://2gis.ru/firm/70000001033872507",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841102574",
+    "right_id": "https://newtonefitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841382344",
+    "right_id": "https://2gis.ru/firm/70000001051898736",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841382344",
+    "right_id": "https://fitness-family-spb.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841421773",
+    "right_id": "https://2gis.ru/firm/5348553839133362",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348552841421773",
+    "right_id": "https://2gis.ru/firm/70000001023261136",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348553838621288",
+    "right_id": "https://sportlifeclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348553839042184",
+    "right_id": "https://afitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348553839133362",
+    "right_id": "https://2gis.ru/firm/70000001023261136",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348810559353032",
+    "right_id": "https://2gis.ru/firm/70000001006324926",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348810559353032",
+    "right_id": "https://2gis.ru/firm/70000001024605027",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348810559353032",
+    "right_id": "https://2gis.ru/firm/70000001105537332",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/5348810559353032",
+    "right_id": "https://parusclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001006919102",
+    "right_id": "https://2gis.ru/firm/70000001019198709",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001006919102",
+    "right_id": "https://2gis.ru/firm/70000001090133390",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001006919102",
+    "right_id": "https://www.sever-crossbox.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001007231799",
+    "right_id": "https://afitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001018359149",
+    "right_id": "https://fitnessclub24.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001018742521",
+    "right_id": "https://fresh-fit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001019198709",
+    "right_id": "https://2gis.ru/firm/70000001090133390",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001021067437",
+    "right_id": "https://dathletics.com/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001022041835",
+    "right_id": "https://afitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001023818256",
+    "right_id": "https://fitnessclub24.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001031084630",
+    "right_id": "https://sportlifeclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001031704702",
+    "right_id": "https://2gis.ru/firm/70000001033534517",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001031704702",
+    "right_id": "https://2gis.ru/firm/70000001111833302",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001031704702",
+    "right_id": "https://fitstationclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001033071860",
+    "right_id": "https://metrofitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001033534517",
+    "right_id": "https://2gis.ru/firm/70000001089421857",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001033534517",
+    "right_id": "https://fitstationclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001033872507",
+    "right_id": "https://newtonefitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001035004071",
+    "right_id": "https://afitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001036713293",
+    "right_id": "https://2gis.ru/firm/70000001080950400",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001038221464",
+    "right_id": "https://2gis.ru/firm/70000001047758543",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001038221464",
+    "right_id": "https://profit-fitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001044321338",
+    "right_id": "https://fitfashion.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001044341647",
+    "right_id": "https://gravsport.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001045062041",
+    "right_id": "https://fitnessplazaspb.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001047283509",
+    "right_id": "https://www.worldclass.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001048105555",
+    "right_id": "https://profitness-club.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001050237878",
+    "right_id": "https://fitnessclub24.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001051068367",
+    "right_id": "https://www.xfit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001051898736",
+    "right_id": "https://2gis.ru/firm/70000001076498392",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001051898736",
+    "right_id": "https://fitness-family-spb.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001053014143",
+    "right_id": "https://profitness-club.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001059386579",
+    "right_id": "https://2gis.ru/firm/70000001067867435",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001059386579",
+    "right_id": "https://clubeverest.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001060072738",
+    "right_id": "https://gravsport.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001060084525",
+    "right_id": "https://www.xfit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001061792598",
+    "right_id": "https://profitness-club.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001063587731",
+    "right_id": "https://fitroom.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001067374546",
+    "right_id": "https://www.xfit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001067867435",
+    "right_id": "https://clubeverest.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001075705456",
+    "right_id": "https://afitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001076498392",
+    "right_id": "https://fitness-family-spb.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001079974031",
+    "right_id": "https://profitness-club.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001080950400",
+    "right_id": "https://2gis.ru/firm/70000001102930034",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001087399253",
+    "right_id": "https://www.xfit.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001088950488",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001089536943",
+    "right_id": "https://urbanfitclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001090133390",
+    "right_id": "https://www.sever-crossbox.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001090577139",
+    "right_id": "https://dathletics.com/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001093356072",
+    "right_id": "https://fitnessclub24.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001094218804",
+    "right_id": "https://fitroom.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001095224190",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001095280016",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001098079306",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001098525989",
+    "right_id": "https://profitness-club.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001100176958",
+    "right_id": "https://metrofitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001103163109",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001104536633",
+    "right_id": "https://urbanfitclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001111053790",
+    "right_id": "https://fitroom.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001111751246",
+    "right_id": "https://urbanfitclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001111833302",
+    "right_id": "https://fitstationclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001113048585",
+    "right_id": "https://fitroom.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001113605018",
+    "right_id": "https://urbanfitclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001114227304",
+    "right_id": "https://urbanfitclub.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001116761603",
+    "right_id": "https://www.ddxfitness.ru/",
+    "reason": "uncertain"
+  },
+  {
+    "left_id": "https://2gis.ru/firm/70000001118931757",
+    "right_id": "https://fitroom.ru/",
+    "reason": "uncertain"
+  }
+]

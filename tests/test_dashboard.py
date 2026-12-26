@@ -1,11 +1,13 @@
 """Regression tests for portable reports and the separation of matching runs."""
 
+import csv
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts.run_dashboard import main, publish_example, example_snapshot
+from scripts.sync_final_dashboards import EXAMPLES, publish, read_snapshot
 from src.dashboard.builder import write_dashboard
 
 
@@ -32,17 +34,42 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn('rel="stylesheet"', html)
 
     def test_local_examples_match_generated_reports(self):
-        for name in ("replay", "spb"):
+        for name, folder in EXAMPLES.items():
             with self.subTest(example=name):
-                original = Path("examples") / name
+                original = Path("examples") / name / "report.html"
+                saved = read_snapshot(original)
                 generated = self.root / name
                 snapshot = example_snapshot(name)
                 publish_example(snapshot, generated)
-                for filename in ("report.html", "summary.json", "matcher_report.json", "decisions.jsonl"):
-                    self.assertEqual((generated / filename).read_bytes(), (original / filename).read_bytes())
+                # У сохранённых HTML свой шаблон и замер времени. Сравниваем весь
+                # расчёт, включая предыдущие решения, связи, группы и очередь.
+                self.assertEqual(read_snapshot(generated / "report.html"), snapshot)
+                self.assertEqual(snapshot["details"], saved["details"])
+                self.assertEqual(snapshot["evaluation"], saved["evaluation"])
+                for key, value in saved["summary"].items():
+                    if key != "seconds_through_graph_this_run":
+                        self.assertEqual(snapshot["summary"][key], value, key)
+                for filename in ("matcher_report.json", "decisions.jsonl"):
+                    self.assertEqual((generated / filename).read_bytes(),
+                                     (Path("final_dashboards") / folder / filename).read_bytes())
                 self.assertEqual(snapshot["summary"]["mode"], "local")
                 self.assertEqual(snapshot["summary"]["model_errors"], 0)
                 self.assertEqual(len(snapshot["details"]["decisions"]), snapshot["summary"]["candidate_pairs"])
+
+    def test_final_dashboards_match_saved_examples(self):
+        for name, folder in (("spb", "spb_1007"), ("replay", "spb_146")):
+            with self.subTest(example=name):
+                source = Path("examples") / name / "report.html"
+                target = Path("final_dashboards") / folder
+                saved = read_snapshot(source)
+                self.assertEqual(source.read_bytes(), (target / "report.html").read_bytes())
+                self.assertEqual(json.loads((target / "summary.json").read_bytes()), saved["summary"])
+                with (target / "review.csv").open(encoding="utf-8-sig", newline="") as stream:
+                    self.assertEqual(len(list(csv.DictReader(stream))), saved["summary"]["graph_review_pairs"])
+                rebuilt = self.root / folder
+                publish(source, rebuilt, saved)
+                for path in rebuilt.iterdir():
+                    self.assertEqual(path.read_bytes(), (target / path.name).read_bytes(), path.name)
 
     def test_local_comparison_rejects_mixed_run(self):
         snapshot = example_snapshot("replay")

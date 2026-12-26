@@ -1,0 +1,983 @@
+{
+  "same_branch": [
+    {
+      "left_id": "https://2gis.ru/firm/70000001006324926",
+      "right_id": "https://parusclub.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007314278",
+      "right_id": "https://gwfitness.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007519710",
+      "right_id": "https://xn----8sbakr7bgjddo.xn--p1ai/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001019198709",
+      "right_id": "https://www.sever-crossbox.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001021256297",
+      "right_id": "https://susanin-fitness.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001033142531",
+      "right_id": "https://trendfitness.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001045732796",
+      "right_id": "https://nonstop.fitness/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001047758543",
+      "right_id": "https://profit-fitness.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001058791862",
+      "right_id": "https://fitground.ru/",
+      "label": "same_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001059508759",
+      "right_id": "https://starfitclub.ru/",
+      "label": "same_branch"
+    }
+  ],
+  "different_branch": [
+    {
+      "left_id": "https://2gis.ru/firm/5348552838503657",
+      "right_id": "https://2gis.ru/firm/70000001051068367",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838503657",
+      "right_id": "https://2gis.ru/firm/70000001060084525",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838503657",
+      "right_id": "https://2gis.ru/firm/70000001067374546",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838503657",
+      "right_id": "https://2gis.ru/firm/70000001087399253",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528774",
+      "right_id": "https://2gis.ru/firm/5348552838528780",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528774",
+      "right_id": "https://2gis.ru/firm/5348552840008221",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528774",
+      "right_id": "https://2gis.ru/firm/5348553838621288",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528774",
+      "right_id": "https://2gis.ru/firm/70000001031084630",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528780",
+      "right_id": "https://2gis.ru/firm/5348552840008221",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528780",
+      "right_id": "https://2gis.ru/firm/5348553838621288",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838528780",
+      "right_id": "https://2gis.ru/firm/70000001031084630",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838675069",
+      "right_id": "https://2gis.ru/firm/5348552838682276",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838675069",
+      "right_id": "https://2gis.ru/firm/5348552838682277",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838678356",
+      "right_id": "https://2gis.ru/firm/70000001021067437",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838678356",
+      "right_id": "https://2gis.ru/firm/70000001090577139",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838682276",
+      "right_id": "https://2gis.ru/firm/5348552838682277",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839380772",
+      "right_id": "https://2gis.ru/firm/70000001044321338",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839536519",
+      "right_id": "https://2gis.ru/firm/70000001018359149",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839536519",
+      "right_id": "https://2gis.ru/firm/70000001023818256",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839536519",
+      "right_id": "https://2gis.ru/firm/70000001050237878",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839536519",
+      "right_id": "https://2gis.ru/firm/70000001093356072",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840008221",
+      "right_id": "https://2gis.ru/firm/5348553838621288",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840008221",
+      "right_id": "https://2gis.ru/firm/70000001031084630",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841382344",
+      "right_id": "https://2gis.ru/firm/70000001076498392",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841828993",
+      "right_id": "https://2gis.ru/firm/70000001007314278",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841828993",
+      "right_id": "https://2gis.ru/firm/70000001081659530",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841828993",
+      "right_id": "https://gwfitness.ru/",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838621288",
+      "right_id": "https://2gis.ru/firm/70000001031084630",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839042184",
+      "right_id": "https://2gis.ru/firm/70000001007231799",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839042184",
+      "right_id": "https://2gis.ru/firm/70000001022041835",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839042184",
+      "right_id": "https://2gis.ru/firm/70000001035004071",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839042184",
+      "right_id": "https://2gis.ru/firm/70000001075705456",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007231799",
+      "right_id": "https://2gis.ru/firm/70000001022041835",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007231799",
+      "right_id": "https://2gis.ru/firm/70000001035004071",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007231799",
+      "right_id": "https://2gis.ru/firm/70000001075705456",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001007314278",
+      "right_id": "https://2gis.ru/firm/70000001081659530",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018359149",
+      "right_id": "https://2gis.ru/firm/70000001023818256",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018359149",
+      "right_id": "https://2gis.ru/firm/70000001050237878",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018359149",
+      "right_id": "https://2gis.ru/firm/70000001093356072",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001021067437",
+      "right_id": "https://2gis.ru/firm/70000001090577139",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001022041835",
+      "right_id": "https://2gis.ru/firm/70000001035004071",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001022041835",
+      "right_id": "https://2gis.ru/firm/70000001075705456",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023818256",
+      "right_id": "https://2gis.ru/firm/70000001050237878",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023818256",
+      "right_id": "https://2gis.ru/firm/70000001093356072",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001025635859",
+      "right_id": "https://2gis.ru/firm/70000001044174921",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001025635859",
+      "right_id": "https://2gis.ru/firm/70000001095531836",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001033071860",
+      "right_id": "https://2gis.ru/firm/70000001100176958",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001033534517",
+      "right_id": "https://2gis.ru/firm/70000001111833302",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001035004071",
+      "right_id": "https://2gis.ru/firm/70000001075705456",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001036713293",
+      "right_id": "https://2gis.ru/firm/70000001102930034",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044174921",
+      "right_id": "https://2gis.ru/firm/70000001095531836",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001048105555",
+      "right_id": "https://2gis.ru/firm/70000001053014143",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001048105555",
+      "right_id": "https://2gis.ru/firm/70000001061792598",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001048105555",
+      "right_id": "https://2gis.ru/firm/70000001079974031",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001048105555",
+      "right_id": "https://2gis.ru/firm/70000001098525989",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001050237878",
+      "right_id": "https://2gis.ru/firm/70000001093356072",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001051068367",
+      "right_id": "https://2gis.ru/firm/70000001060084525",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001051068367",
+      "right_id": "https://2gis.ru/firm/70000001067374546",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001051068367",
+      "right_id": "https://2gis.ru/firm/70000001087399253",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001053014143",
+      "right_id": "https://2gis.ru/firm/70000001061792598",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001053014143",
+      "right_id": "https://2gis.ru/firm/70000001079974031",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001053014143",
+      "right_id": "https://2gis.ru/firm/70000001098525989",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001060084525",
+      "right_id": "https://2gis.ru/firm/70000001067374546",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001060084525",
+      "right_id": "https://2gis.ru/firm/70000001087399253",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001061792598",
+      "right_id": "https://2gis.ru/firm/70000001079974031",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001061792598",
+      "right_id": "https://2gis.ru/firm/70000001098525989",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001063587731",
+      "right_id": "https://2gis.ru/firm/70000001094218804",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001063587731",
+      "right_id": "https://2gis.ru/firm/70000001111053790",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001063587731",
+      "right_id": "https://2gis.ru/firm/70000001113048585",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001063587731",
+      "right_id": "https://2gis.ru/firm/70000001118931757",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001064605419",
+      "right_id": "https://2gis.ru/firm/70000001078247347",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001064605419",
+      "right_id": "https://2gis.ru/firm/70000001078283473",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001067374546",
+      "right_id": "https://2gis.ru/firm/70000001087399253",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001078247347",
+      "right_id": "https://2gis.ru/firm/70000001078283473",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001079974031",
+      "right_id": "https://2gis.ru/firm/70000001098525989",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001081659530",
+      "right_id": "https://gwfitness.ru/",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001095224190",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001095280016",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001098079306",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001088950488",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001089536943",
+      "right_id": "https://2gis.ru/firm/70000001104536633",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001089536943",
+      "right_id": "https://2gis.ru/firm/70000001111751246",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001089536943",
+      "right_id": "https://2gis.ru/firm/70000001113605018",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001089536943",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001094218804",
+      "right_id": "https://2gis.ru/firm/70000001111053790",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001094218804",
+      "right_id": "https://2gis.ru/firm/70000001113048585",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001094218804",
+      "right_id": "https://2gis.ru/firm/70000001118931757",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095224190",
+      "right_id": "https://2gis.ru/firm/70000001095280016",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095224190",
+      "right_id": "https://2gis.ru/firm/70000001098079306",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095224190",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095224190",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095280016",
+      "right_id": "https://2gis.ru/firm/70000001098079306",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095280016",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095280016",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001098079306",
+      "right_id": "https://2gis.ru/firm/70000001103163109",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001098079306",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001103163109",
+      "right_id": "https://2gis.ru/firm/70000001116761603",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001104536633",
+      "right_id": "https://2gis.ru/firm/70000001111751246",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001104536633",
+      "right_id": "https://2gis.ru/firm/70000001113605018",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001104536633",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001111053790",
+      "right_id": "https://2gis.ru/firm/70000001113048585",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001111053790",
+      "right_id": "https://2gis.ru/firm/70000001118931757",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001111751246",
+      "right_id": "https://2gis.ru/firm/70000001113605018",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001111751246",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001113048585",
+      "right_id": "https://2gis.ru/firm/70000001118931757",
+      "label": "different_branch"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001113605018",
+      "right_id": "https://2gis.ru/firm/70000001114227304",
+      "label": "different_branch"
+    }
+  ],
+  "different_company": [
+    {
+      "left_id": "https://2gis.ru/firm/5348552838505697",
+      "right_id": "https://2gis.ru/firm/5348552840590591",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838505697",
+      "right_id": "https://2gis.ru/firm/70000001059386579",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838505697",
+      "right_id": "https://2gis.ru/firm/70000001067268152",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838505697",
+      "right_id": "https://clubeverest.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838525996",
+      "right_id": "https://2gis.ru/firm/5348552840015391",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838525996",
+      "right_id": "https://2gis.ru/firm/70000001038221464",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838525996",
+      "right_id": "https://2gis.ru/firm/70000001047758543",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838525996",
+      "right_id": "https://2gis.ru/firm/70000001087389530",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838525996",
+      "right_id": "https://profit-fitness.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838539535",
+      "right_id": "https://2gis.ru/firm/5348552838666813",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838539535",
+      "right_id": "https://2gis.ru/firm/5348552838666814",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838539535",
+      "right_id": "https://2gis.ru/firm/5348552840285184",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838539535",
+      "right_id": "https://2gis.ru/firm/70000001089421857",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838666813",
+      "right_id": "https://2gis.ru/firm/5348552840285184",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838666813",
+      "right_id": "https://2gis.ru/firm/70000001089421857",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838666814",
+      "right_id": "https://2gis.ru/firm/5348552840285184",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838666814",
+      "right_id": "https://2gis.ru/firm/70000001089421857",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838678286",
+      "right_id": "https://2gis.ru/firm/70000001018742521",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838702879",
+      "right_id": "https://2gis.ru/firm/70000001006324926",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838702879",
+      "right_id": "https://2gis.ru/firm/70000001024605027",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838702879",
+      "right_id": "https://2gis.ru/firm/70000001105537332",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838702879",
+      "right_id": "https://parusclub.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838725114",
+      "right_id": "https://2gis.ru/firm/70000001024224381",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838725114",
+      "right_id": "https://www.svsport.pro/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838777175",
+      "right_id": "https://2gis.ru/firm/70000001059508759",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552838777175",
+      "right_id": "https://starfitclub.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839380772",
+      "right_id": "https://2gis.ru/firm/70000001025635859",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839380772",
+      "right_id": "https://2gis.ru/firm/70000001044174921",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552839380772",
+      "right_id": "https://2gis.ru/firm/70000001095531836",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840008221",
+      "right_id": "https://2gis.ru/firm/70000001061792598",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840015391",
+      "right_id": "https://2gis.ru/firm/70000001038221464",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840015391",
+      "right_id": "https://2gis.ru/firm/70000001047758543",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840015391",
+      "right_id": "https://2gis.ru/firm/70000001087389530",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840015391",
+      "right_id": "https://profit-fitness.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840285184",
+      "right_id": "https://2gis.ru/firm/70000001089421857",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840590591",
+      "right_id": "https://2gis.ru/firm/70000001059386579",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840590591",
+      "right_id": "https://2gis.ru/firm/70000001067268152",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840590591",
+      "right_id": "https://2gis.ru/firm/70000001067867435",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552840590591",
+      "right_id": "https://clubeverest.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841421773",
+      "right_id": "https://2gis.ru/firm/70000001024224381",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348552841421773",
+      "right_id": "https://www.svsport.pro/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838710815",
+      "right_id": "https://2gis.ru/firm/70000001006919102",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838710815",
+      "right_id": "https://2gis.ru/firm/70000001019198709",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838710815",
+      "right_id": "https://2gis.ru/firm/70000001090133390",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838710815",
+      "right_id": "https://2gis.ru/firm/70000001097020086",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553838710815",
+      "right_id": "https://www.sever-crossbox.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839133362",
+      "right_id": "https://2gis.ru/firm/70000001024224381",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/5348553839133362",
+      "right_id": "https://www.svsport.pro/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001006324926",
+      "right_id": "https://2gis.ru/firm/70000001024605027",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001006324926",
+      "right_id": "https://2gis.ru/firm/70000001105537332",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001006919102",
+      "right_id": "https://2gis.ru/firm/70000001097020086",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001018742521",
+      "right_id": "https://2gis.ru/firm/70000001065350912",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001019198709",
+      "right_id": "https://2gis.ru/firm/70000001097020086",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023261136",
+      "right_id": "https://2gis.ru/firm/70000001024224381",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001023261136",
+      "right_id": "https://www.svsport.pro/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001024224381",
+      "right_id": "https://www.svsport.pro/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001024605027",
+      "right_id": "https://2gis.ru/firm/70000001105537332",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001024605027",
+      "right_id": "https://parusclub.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001025635859",
+      "right_id": "https://2gis.ru/firm/70000001044321338",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001025635859",
+      "right_id": "https://fitfashion.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001038221464",
+      "right_id": "https://2gis.ru/firm/70000001087389530",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044174921",
+      "right_id": "https://2gis.ru/firm/70000001044321338",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044174921",
+      "right_id": "https://fitfashion.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044174921",
+      "right_id": "https://sportlifeclub.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044321338",
+      "right_id": "https://2gis.ru/firm/70000001095531836",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001044341647",
+      "right_id": "https://2gis.ru/firm/70000001060072738",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001045062041",
+      "right_id": "https://2gis.ru/firm/70000001095280016",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001047758543",
+      "right_id": "https://2gis.ru/firm/70000001087389530",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001059386579",
+      "right_id": "https://2gis.ru/firm/70000001067268152",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001065350912",
+      "right_id": "https://fresh-fit.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001067268152",
+      "right_id": "https://2gis.ru/firm/70000001067867435",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001067268152",
+      "right_id": "https://clubeverest.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001087389530",
+      "right_id": "https://profit-fitness.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001090133390",
+      "right_id": "https://2gis.ru/firm/70000001097020086",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095280016",
+      "right_id": "https://fitnessplazaspb.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001095531836",
+      "right_id": "https://fitfashion.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001097020086",
+      "right_id": "https://www.sever-crossbox.ru/",
+      "label": "different_company"
+    },
+    {
+      "left_id": "https://2gis.ru/firm/70000001105537332",
+      "right_id": "https://parusclub.ru/",
+      "label": "different_company"
+    }
+  ]
+}

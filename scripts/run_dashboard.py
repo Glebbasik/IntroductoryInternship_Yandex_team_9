@@ -66,9 +66,9 @@ def example_snapshot(example):
         )
     for row in rows:
         old = baseline[pair_key(row)]
-        row["previous_decision"] = {"label": old["label"], "reason": old["reason"]}
         if example == "spb":
             row["in_review_csv"] = pair_key(row) in queue
+        row["previous_decision"] = {"label": old["label"], "reason": old["reason"]}
     summary["previous_uncertain"] = sum(row["label"] == "uncertain" for row in previous)
     summary["resolved_uncertain"] = sum(
         row["previous_decision"]["label"] == "uncertain" and row["label"] != "uncertain" for row in rows
@@ -81,17 +81,22 @@ def example_snapshot(example):
 
 def publish_example(snapshot, folder):
     """Записать HTML и его сверяемые данные из одного снимка."""
+    write_dashboard(snapshot, folder / "report.html")
+    write_example_data(snapshot, folder)
+
+
+def write_example_data(snapshot, folder):
+    """Сохранить данные отдельно, не перерисовывая готовый HTML."""
     from src.dashboard.builder import _publish
 
-    write_dashboard(snapshot, folder / "report.html")
     for filename, key in (("summary.json", "summary"), ("matcher_report.json", "evaluation")):
         _publish(folder / filename, json.dumps(snapshot[key], ensure_ascii=False, indent=2) + "\n")
     rows = snapshot["details"]["decisions"]
     _publish(folder / "decisions.jsonl", "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
-    if folder.name == "spb":
+    if folder.name in ("spb", "spb_1007"):
         results = "Санкт-Петербург. Локальное сопоставление карточек\n"
         results += json.dumps(snapshot["summary"], ensure_ascii=False, indent=2)
-        results += "\nОтчёт: examples/spb/matcher_report.json\n"
+        results += "\nОтчёт: matcher_report.json\n"
         _publish(folder / "results.txt", results)
 
 

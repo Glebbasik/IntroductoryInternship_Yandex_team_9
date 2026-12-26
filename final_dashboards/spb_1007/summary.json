@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "mode": "local",
+  "model": null,
+  "cards": 1007,
+  "sources": {
+    "yandex_maps": 260,
+    "official_website": 94,
+    "2gis": 653
+  },
+  "candidate_pairs": 7050,
+  "model_errors": 0,
+  "decisions_after_address_checks": {
+    "different_branch": 5295,
+    "uncertain": 997,
+    "same_branch": 240,
+    "different_company": 518
+  },
+  "components": 782,
+  "singletons": 576,
+  "graph_review_pairs": 997,
+  "seconds_through_graph_this_run": 1.660575665999204,
+  "gold_available": 11,
+  "city": "Санкт-Петербург",
+  "gold_total": 15,
+  "gold_by_label": {
+    "duplicate": 5,
+    "different_branch": 4,
+    "uncertain": 2
+  },
+  "previous_graph_review_pairs": 4396,
+  "method": "Локальные правила по названию, услугам, адресу и домену",
+  "previous_uncertain": 4254,
+  "resolved_uncertain": 3715,
+  "new_uncertain": 458,
+  "review_csv_pairs": 4797,
+  "review_csv_uncertain": 663
+}
