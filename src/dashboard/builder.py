@@ -115,11 +115,32 @@ def _validate_details(details, summary):
     if len(graph_review) != summary["graph_review_pairs"] or not graph_review <= candidates:
         raise ValueError("Очередь графа не соответствует сводке")
     if "graph_links" in details:
+        seen_links = set()
         for label in ("same_branch", "different_branch", "different_company"):
             for row in details["graph_links"][label]:
+                pair = key(row)
+                if pair in seen_links or row.get("label") != label:
+                    raise ValueError("Повторная связь или неверная метка графа")
+                seen_links.add(pair)
                 together = membership.get(row["left_id"]) == membership.get(row["right_id"])
-                if answers.get(key(row)) != label or together != (label == "same_branch"):
+                if answers.get(pair) != label or together != (label == "same_branch"):
                     raise ValueError("Связь графа противоречит решениям или составу групп")
+    if summary.get("mode") == "local" and "previous_uncertain" in summary:
+        rows = details["decisions"]
+        previous = [row for row in rows if row["previous_decision"]["label"] == "uncertain"]
+        resolved = sum(row["label"] != "uncertain" for row in previous)
+        new = sum(row["label"] == "uncertain" and row["previous_decision"]["label"] != "uncertain"
+                  for row in rows)
+        if (len(previous), resolved, new) != (
+            summary["previous_uncertain"], summary["resolved_uncertain"], summary["new_uncertain"]
+        ):
+            raise ValueError("Сравнение с предыдущим прогоном не соответствует решениям")
+        if "review_csv_pairs" in summary:
+            queue = [row for row in rows if row.get("in_review_csv")]
+            if len(queue) != summary["review_csv_pairs"] or sum(
+                row["label"] == "uncertain" for row in queue
+            ) != summary["review_csv_uncertain"]:
+                raise ValueError("Счётчики review.csv не соответствуют решениям")
 
 
 def validate_snapshot(snapshot):
@@ -200,7 +221,10 @@ def write_dashboard(snapshot, html_path, data_path=None):
     payload = json.dumps(snapshot, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     template = (ASSETS / "dashboard.html").read_text(encoding="utf-8")
     page = template.replace("/* STYLE */", (ASSETS / "dashboard.css").read_text(encoding="utf-8"))
-    page = page.replace("/* SCRIPT */", (ASSETS / "dashboard.js").read_text(encoding="utf-8"))
+    script = (ASSETS / "dashboard.js").read_text(encoding="utf-8")
+    if "details" in snapshot:
+        script = (ASSETS / "relations.js").read_text(encoding="utf-8") + "\n" + script
+    page = page.replace("/* SCRIPT */", script)
     page = add_theme(page, "matching")
     # Embedded JSON is data. A card containing </script> must not close the element.
     page = page.replace("<!-- SNAPSHOT -->", payload.replace("<", r"\u003c"))
