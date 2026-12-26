@@ -142,8 +142,6 @@ def render(snapshot, folder):
           annotate(content, "Ответ до проверки", label(row.answer.model_answer.label));
           annotate(content, "Объяснение модели", row.answer.model_answer.reason);
         }'''),
-        ('summary.mode === "live" ? "Ollama"',
-         'summary.mode === "archive" ? "Исходный прогон Ollama" : summary.mode === "live" ? "Ollama"'),
         ('navigate("overview");', 'navigate("overview");\n' + (HERE / "audit.js").read_text(encoding="utf-8")),
         ("</head>", "<style>\n" + (HERE / "audit.css").read_text(encoding="utf-8") + "</style></head>"),
     ]
@@ -154,7 +152,8 @@ def render(snapshot, folder):
     (HERE / "report.html").write_text(page, encoding="utf-8")
 
 
-def build(folder):
+def reconstruct(folder):
+    """Восстановить граф и отчёт по сохранённым ответам без вызовов модели."""
     cards, pairs, requests, rows, gold = load_run(folder)
     graph = build_graph(cards, rows)
     evaluation = evaluate_matcher(gold, cards, requests, rows, graph.components,
@@ -168,8 +167,14 @@ def build(folder):
     if any(v != summary[k] for k, v in snapshot["summary"].items() if k != "mode"):
         raise ValueError("Сводка отличается от исходного прогона")
     snapshot["summary"].update(summary, city="Санкт-Петербург")
+    snapshot["details"]["graph_links"] = graph.links
+    return snapshot, cards, rows, graph
+
+
+def build(folder):
+    snapshot, cards, rows, graph = reconstruct(folder)
     audit, queue = audit_queue(cards, rows, graph)
-    snapshot["details"].update(graph_links=graph.links, audit=audit)
+    snapshot["details"]["audit"] = audit
     render(snapshot, folder)
     write_components(folder / "components.csv", graph.components)
     (HERE / "components.csv").write_text((folder / "components.csv").read_text(encoding="utf-8"), encoding="utf-8")

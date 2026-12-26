@@ -65,7 +65,7 @@ function duration(seconds) {
 const complete = summary.status === "complete" && answered === total;
 byId("status").textContent = complete ? "Прогон завершён" : "Неполный прогон";
 byId("status").classList.toggle("partial", !complete);
-const mode = summary.mode === "live" ? "Ollama" :
+const mode = summary.mode === "archive" ? "Исходный прогон Ollama" : summary.mode === "live" ? "Ollama" :
   summary.mode === "replay" ? "Повторный показ" : "Сводка прогона";
 const seconds = summary.seconds_through_graph_this_run;
 byId("meta").textContent = [
@@ -128,8 +128,9 @@ function drawBars(showShare) {
 switchButtons("unit", data => drawBars(data.unit === "share"));
 drawBars(false);
 
+const sources = Object.entries(summary.sources).sort((a,b) => b[1] - a[1]);
+const sourceColors = new Map(sources.map(([key], i) => [key, palette[i % palette.length]]));
 function drawSources() {
-  const entries = Object.entries(summary.sources).sort((a,b) => b[1] - a[1]);
   const stops = [];
   let position = 0;
   function focusSource(key) {
@@ -140,8 +141,8 @@ function drawSources() {
       button.setAttribute("aria-pressed", button.dataset.key === key);
     }
   }
-  entries.forEach(([key, value], index) => {
-    const color = palette[index % palette.length];
+  sources.forEach(([key, value]) => {
+    const color = sourceColors.get(key);
     const end = position + (summary.cards ? 100 * value / summary.cards : 0);
     stops.push(`${color} ${position}% ${end}%`);
     position = end;
@@ -430,51 +431,191 @@ if (details) {
     search: group.card_ids.map(id => [shortName(id), id, cards.get(id).address,
       label(cards.get(id).source)].join(" ")).join(" ").toLowerCase()
   })).sort((a,b) => b.card_ids.length - a.card_ids.length);
+  const graph = buildOverviewGraph(groups);
+  byId("kpis").after(graph);
+  const showGraph = action("Общий граф", () => {
+    navigate("overview");
+    graph.scrollIntoView({block: "start"});
+  });
+  byId("groups").append(showGraph);
   explorer("groups", "В каждой группе собраны карточки одного предполагаемого филиала.",
     groups, [["", "Все группы"], ["multi", "Несколько карточек"], ["solo", "Одиночные"]],
     group => expandable(shortName(group.card_ids[0]),
       cards.get(group.card_ids[0]).address || "Адрес не указан",
-      "Карточек · " + group.card_ids.length, content => {
-        const links = linksByGroup.get(group.component_id) || [];
-        if (links.length && group.card_ids.length <= 24) drawNetwork(content, group.card_ids, links);
-        const grid = node("div", null, "split");
-        group.card_ids.forEach((id, i) => grid.append(cardBox(id, i + 1)));
-        content.append(grid);
-        if (links.length) {
-          const indices = new Map(group.card_ids.map((id,i) => [id, i + 1]));
-          annotate(content, "Пары с меткой «Один филиал» внутри группы",
-            links.map(link => indices.get(link.left_id) + " ↔ " + indices.get(link.right_id)).join(", "));
-        }
-      }), "Поиск по названию, адресу, ссылке или источнику");
+      "Карточек · " + group.card_ids.length, content => fillGroup(content, group)), "Поиск по названию, адресу, ссылке или источнику");
 }
 
-function drawNetwork(content, ids, links) {
+function fillGroup(content, group) {
+  const ids = group.card_ids;
+  const links = linksByGroup.get(group.component_id) || [];
+  if (links.length && ids.length <= 24) content.append(drawNetwork(ids, links));
+  const grid = node("div", null, "split");
+  ids.forEach((id, i) => grid.append(cardBox(id, i + 1)));
+  content.append(grid);
+  if (links.length) {
+    const indices = new Map(ids.map((id,i) => [id, i + 1]));
+    annotate(content, "Связи внутри группы",
+      links.map(link => indices.get(link.left_id) + " ↔ " + indices.get(link.right_id)).join(", "));
+  }
+}
+
+function drawNetwork(ids, links, compact = false) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  const height = ids.length === 2 ? 85 : 330;
-  svg.setAttribute("viewBox", "0 0 440 " + height);
+  const size = ids.length;
+  const height = size <= 2 ? 85 : 330;
+  const viewBox = size === 1 ? "10 6 44 32" : "0 0 64 44";
+  svg.setAttribute("viewBox", compact ? viewBox : "0 0 440 " + height);
   svg.setAttribute("class", "network");
-  svg.setAttribute("aria-label", "Связи по решениям «Один филиал»");
+  svg.setAttribute("aria-hidden", "true");
   function shape(name, attributes) {
     const element = document.createElementNS(svg.namespaceURI, name);
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
     svg.append(element);
     return element;
   }
+  const cx = compact ? 32 : 220;
+  const cy = compact ? 22 : height / 2;
+  const radius = compact ? 16 : 130;
   const points = new Map(ids.map((id,i) => {
-    const theta = i * 2 * Math.PI / ids.length;
-    return [id, [220 - 130 * Math.cos(theta), height / 2 + 130 * Math.sin(theta)]];
+    const theta = i * 2 * Math.PI / size - (size === 2 ? 0 : Math.PI / 2);
+    const distance = size === 1 ? 0 : radius;
+    return [id, [cx + distance * Math.cos(theta), cy + distance * Math.sin(theta)]];
   }));
   for (const link of links) {
     const [x1,y1] = points.get(link.left_id);
     const [x2,y2] = points.get(link.right_id);
-    shape("line", {x1, y1, x2, y2, stroke: "#a599e8", "stroke-width": 2});
+    shape("line", {x1, y1, x2, y2, stroke: "currentColor", "stroke-width": compact ? 2.2 : 3});
   }
   ids.forEach((id,i) => {
     const [x,y] = points.get(id);
-    shape("circle", {cx: x, cy: y, r: 16, fill: "#543bee"});
-    shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
+    const fill = sourceColors.get(cards.get(id).source || "unknown");
+    const r = compact ? Math.min(5.5, 40 / size) : 16;
+    shape("circle", {cx: x, cy: y, r, fill});
+    if (!compact) {
+      shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
+    }
   });
-  content.append(svg);
+  return svg;
+}
+
+function buildOverviewGraph(groups) {
+  const panel = node("article", null, "overview-graph");
+  panel.id = "branch-graph";
+  const head = node("div", null, "panel-head");
+  const title = node("h2", "Общий граф филиалов");
+  const tools = node("div", null, "graph-tools");
+  const search = node("input");
+  search.type = "search";
+  search.placeholder = "Название, адрес или ссылка";
+  search.setAttribute("aria-label", "Поиск по графу");
+  const select = node("select");
+  select.setAttribute("aria-label", "Группы на графе");
+  select.append(new Option("Все группы", ""), new Option("Со связями", "multi"),
+    new Option("Одиночные", "solo"));
+  const legend = node("div", null, "graph-legend");
+  for (const [key, color] of sourceColors) {
+    const item = node("span", label(key));
+    item.style.setProperty("--source", color);
+    legend.append(item);
+  }
+  const stats = node("small");
+  stats.setAttribute("aria-live", "polite");
+  const field = node("div", null, "graph-field");
+  const connected = node("div", null, "graph-connected");
+  const singles = node("div", null, "graph-singletons");
+  const linkedTitle = node("small", null, "graph-caption");
+  const soloTitle = node("small", null, "graph-caption");
+  const empty = node("div", "Группы не найдены", "empty");
+  field.append(linkedTitle, connected, soloTitle, singles, empty);
+  const info = node("div", null, "graph-info");
+  const detail = node("div", null, "graph-detail");
+  detail.hidden = true;
+  let selected;
+  function closeGroup() {
+    if (selected) selected.setAttribute("aria-expanded", "false");
+    selected = null;
+    detail.hidden = true;
+    detail.replaceChildren();
+  }
+  const cells = groups.map(group => {
+    const ids = group.card_ids;
+    const links = linksByGroup.get(group.component_id) || [];
+    const description = shortName(ids[0]) + " · " + (cards.get(ids[0]).address || "Адрес не указан");
+    const button = action("", () => {
+      if (selected === button) {
+        closeGroup();
+        return;
+      }
+      closeGroup();
+      selected = button;
+      button.setAttribute("aria-expanded", "true");
+      const header = node("div", null, "panel-head");
+      const close = action("Закрыть", () => {
+        closeGroup();
+        button.focus();
+      });
+      header.append(node("h2", description), close);
+      detail.append(header);
+      fillGroup(detail, group);
+      detail.hidden = false;
+      close.focus({preventScroll: true});
+      detail.scrollIntoView({block: "nearest"});
+    }, "graph-cell");
+    button.title = description;
+    button.setAttribute("aria-label", description + " · Карточек " + ids.length);
+    button.setAttribute("aria-expanded", "false");
+    button.append(drawNetwork(ids, links, true));
+    (ids.length > 1 ? connected : singles).append(button);
+    return {group, button, links};
+  });
+
+  function filter() {
+    closeGroup();
+    const query = search.value.trim().toLowerCase();
+    let nodes = 0, edges = 0, visible = 0, singletons = 0;
+    for (const {group, button, links} of cells) {
+      button.hidden = (select.value && !group.tags.includes(select.value)) || !group.search.includes(query);
+      if (button.hidden) continue;
+      nodes += group.card_ids.length;
+      edges += links.length;
+      visible++;
+      if (group.card_ids.length === 1) singletons++;
+    }
+    stats.textContent = "Карточек " + count(nodes) + " · Связей " + count(edges) + " · Групп " + count(visible);
+    linkedTitle.textContent = "Группы со связями · " + count(visible - singletons);
+    soloTitle.textContent = "Одиночные карточки · " + count(singletons);
+    linkedTitle.hidden = visible === singletons;
+    soloTitle.hidden = singletons === 0;
+    empty.hidden = visible > 0;
+    field.scrollTop = 0;
+  }
+  search.addEventListener("input", filter);
+  select.addEventListener("change", filter);
+  filter();
+
+  let scale = 1;
+  const zoom = node("div", null, "graph-zoom");
+  const minus = action("−", () => resize(scale - 0.5));
+  const plus = action("+", () => resize(scale + 0.5));
+  const reset = action("100%", () => resize(1));
+  minus.setAttribute("aria-label", "Уменьшить граф");
+  plus.setAttribute("aria-label", "Увеличить граф");
+  reset.setAttribute("aria-label", "Исходный масштаб");
+  function resize(value) {
+    scale = value;
+    field.style.setProperty("--scale", scale);
+    reset.textContent = scale * 100 + "%";
+    minus.disabled = scale === 1;
+    plus.disabled = scale === 2.5;
+    if (selected) selected.scrollIntoView({block: "nearest"});
+  }
+  resize(1);
+  zoom.append(minus, reset, plus);
+  tools.append(search, select, zoom);
+  head.append(title, stats);
+  info.append(legend, node("small", "Точка — карточка, линия — подтверждённая связь. Нажмите на группу, чтобы увидеть адреса и ссылки."));
+  panel.append(head, tools, field, info, detail);
+  return panel;
 }
 
 function navigate(id) {

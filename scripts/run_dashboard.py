@@ -3,12 +3,24 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from src.dashboard.builder import write_dashboard
 
 
 def load_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def spb_snapshot(summary, evaluation):
+    from final_dashboards.spb_1007.rebuild import reconstruct
+
+    with TemporaryDirectory() as folder:
+        snapshot, _, _, _ = reconstruct(Path(folder))
+    expected = {**summary, "city": "Санкт-Петербург", "mode": "archive"}
+    if snapshot["summary"] != expected or snapshot["evaluation"] != evaluation:
+        raise ValueError("Сводка или оценка не совпадает с архивом Петербурга")
+    return snapshot
 
 
 def main(argv=None):
@@ -39,13 +51,13 @@ def main(argv=None):
     try:
         if args.data:
             snapshot = load_json(args.data)
+        elif demo:
+            snapshot = spb_snapshot(load_json(args.summary), load_json(args.evaluation))
         else:
             snapshot = {
                 "summary": load_json(args.summary),
                 "evaluation": load_json(args.evaluation) if args.evaluation else None,
             }
-            if demo:
-                snapshot["summary"]["city"] = "Санкт-Петербург"
         write_dashboard(snapshot, output)
     except (OSError, TypeError, KeyError, ValueError) as exc:
         parser.error(f"Не удалось собрать отчёт. {exc}")
