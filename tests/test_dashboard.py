@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.run_dashboard import main
+from scripts.run_dashboard import main, publish_example, example_snapshot
 from src.dashboard.builder import write_dashboard
 
 
@@ -30,6 +30,26 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("details", data)
         self.assertNotIn("<script src=", html)
         self.assertNotIn('rel="stylesheet"', html)
+
+    def test_local_examples_match_generated_reports(self):
+        for name in ("replay", "spb"):
+            with self.subTest(example=name):
+                original = Path("examples") / name
+                generated = self.root / name
+                snapshot = example_snapshot(name)
+                publish_example(snapshot, generated)
+                for filename in ("report.html", "summary.json", "matcher_report.json", "decisions.jsonl"):
+                    self.assertEqual((generated / filename).read_bytes(), (original / filename).read_bytes())
+                self.assertEqual(snapshot["summary"]["mode"], "local")
+                self.assertEqual(snapshot["summary"]["model_errors"], 0)
+                self.assertEqual(len(snapshot["details"]["decisions"]), snapshot["summary"]["candidate_pairs"])
+
+    def test_local_comparison_rejects_mixed_run(self):
+        snapshot = example_snapshot("replay")
+        snapshot["summary"]["previous_uncertain"] -= 1
+        with self.assertRaisesRegex(ValueError, "предыдущим прогоном"):
+            write_dashboard(snapshot, self.output)
+        self.assertFalse(self.output.exists())
 
     def test_reject_other_run_before_write(self):
         summary = json.loads(self.summary.read_text(encoding="utf-8"))

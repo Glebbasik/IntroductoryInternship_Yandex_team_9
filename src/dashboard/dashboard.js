@@ -65,7 +65,9 @@ function duration(seconds) {
 const complete = summary.status === "complete" && answered === total;
 byId("status").textContent = complete ? "Прогон завершён" : "Неполный прогон";
 byId("status").classList.toggle("partial", !complete);
-const mode = summary.mode === "archive" ? "Исходный прогон Ollama" : summary.mode === "live" ? "Ollama" :
+const localRun = summary.mode === "local";
+const mode = localRun ? "Локальный прогон по правилам" :
+  summary.mode === "archive" ? "Исходный прогон Ollama" : summary.mode === "live" ? "Ollama" :
   summary.mode === "replay" ? "Повторный показ" : "Сводка прогона";
 const seconds = summary.seconds_through_graph_this_run;
 byId("meta").textContent = [
@@ -107,7 +109,8 @@ kpi("На проверку", summary.graph_review_pairs, "Пары, отмече
     "M8 4H5v17h14V4h-3 M9 2h6v5H9z M12 10v4 M12 17v.1");
 
 function drawBars(showShare) {
-  const caption = answered === total ? "После проверки адресов" : "Только полученные ответы";
+  const caption = localRun ? "По названию, услугам, адресу и домену" :
+    answered === total ? "После проверки адресов" : "Только полученные ответы";
   byId("decision-caption").textContent = caption + " · " + count(answered) + " из " + count(total);
   const bars = byId("bars");
   bars.replaceChildren();
@@ -127,6 +130,19 @@ function drawBars(showShare) {
 }
 switchButtons("unit", data => drawBars(data.unit === "share"));
 drawBars(false);
+
+if (localRun && details && summary.previous_uncertain != null) {
+  const comparison = node("p", null, "run-comparison");
+  comparison.append(node("strong", "Неопределённые пары · " + count(summary.previous_uncertain) + " → " +
+    count(decisions.uncertain) + " (" + fraction(decisions.uncertain, total) + ")"));
+  comparison.append(node("small", "Уточнено прежних спорных пар — " + count(summary.resolved_uncertain) +
+    ". Новых спорных пар — " + count(summary.new_uncertain) + "."));
+  if (summary.review_csv_pairs != null) {
+    comparison.append(node("small", "Из review.csv · " + count(summary.review_csv_uncertain) +
+      " спорных из " + count(summary.review_csv_pairs) + " пар."));
+  }
+  byId("bars").after(comparison);
+}
 
 const sources = Object.entries(summary.sources).sort((a,b) => b[1] - a[1]);
 const sourceColors = new Map(sources.map(([key], i) => [key, palette[i % palette.length]]));
@@ -188,6 +204,10 @@ function drawMetrics(clean) {
   const note = byId("metric-note");
   note.textContent = "Точность рассчитана по однозначно размеченным парам с ответом. " +
     "Для ложных объединений и пропущенных дублей проверяются итоговые группы.";
+  if (localRun) {
+    note.append(node("p", "Правила проверены на этой же выборке. В точность входят только " +
+      count(report.metrics.classification_accuracy.denominator) + " однозначно размеченных пар."));
+  }
   if (!clean && summary.gold_by_label) {
     const coverage = Object.entries(summary.gold_by_label)
       .map(([key, number]) => label(key) + " · " + count(number));
@@ -356,8 +376,8 @@ if (evaluation) {
         content.append(pairBoxes(row.left_id, row.right_id));
         annotate(content, "Эталон", label(row.expected));
         annotate(content, "Обоснование разметки", row.reason);
-        annotate(content, "Исходный ответ модели", row.model_label && label(row.model_label));
-        annotate(content, "Объяснение модели", row.model_reason);
+        annotate(content, localRun ? "Решение по правилам" : "Исходный ответ модели", row.model_label && label(row.model_label));
+        annotate(content, localRun ? "Обоснование" : "Объяснение модели", row.model_reason);
         annotate(content, "Результат этапа", label(row.actual));
         annotate(content, "Ошибка", row.model_error);
       }, row.tags.includes("errors")), "Поиск по ссылке или объяснению");
@@ -388,6 +408,10 @@ if (details) {
     const result = answer?.error ? "model_error" : answer?.label || "not_classified";
     const flags = reviews.get(key) || [];
     const tags = [result];
+    if (answer?.in_review_csv) tags.push("csv");
+    if (answer?.in_review_csv && result === "uncertain") tags.push("csv_uncertain");
+    if (answer?.previous_decision && answer.previous_decision.label !== result) tags.push("changed");
+    if (answer?.previous_decision?.label === "uncertain" && result !== "uncertain") tags.push("resolved");
     if (flags.length) tags.push("review");
     if (flags.some(row => row.origin === "graph")) tags.push("graph");
     const group = groupFor.get(pair.left_id);
@@ -398,32 +422,35 @@ if (details) {
       if (!linksByGroup.has(group)) linksByGroup.set(group, []);
       linksByGroup.get(group).push(pair);
     }
-    return {...pair, answer, flags, result, tags, together,
+    const conflict = flags.some(row => row.origin === "graph" &&
+      ["forbidden_pair", "address_conflict"].includes(row.reason));
+    const relation = conflict ? "conflict" : result;
+    return {...pair, answer, flags, result, tags, together, relation,
       search: pairSearch({...pair, reason: answer?.reason})};
   });
   const filters = [["", "Все кандидаты"], ["duplicate_edge", "Принятые связи дублей"],
     ["network", "Связи одной сети"], ["graph", "На проверку графом"],
     ["review", "Все причины проверки"], ...[...colors.keys(), "model_error", "not_classified"]
       .map(key => [key, label(key)])];
+  if (summary.review_csv_pairs) {
+    filters.push(["csv", "Пары из review.csv"], ["csv_uncertain", "Спорные из review.csv"]);
+  }
+  if (summary.previous_uncertain != null) {
+    filters.push(["changed", "Изменилось решение"], ["resolved", "Ранее неопределённые"]);
+    const method = node("article");
+    const input = summary.review_csv_pairs
+      ? "Карточки из петербургского архива. Пары из review.csv сверены с исходной очередью проверки."
+      : "Карточки из data/extracted_websites.csv.";
+    method.append(node("h2", "Как определяли связь"),
+      node("p", input + " Все пары классифицированы заново. Прежние ответы использованы только для сравнения."),
+      node("p", "Для разных филиалов учитывались совпадение бренда, профиль услуг и разные адреса. Для объединения проверялись название, улица, дом и совместимость уточнений адреса. Домен из каталога сам по себе не подтверждает связь."),
+      node("p", "На краткой схеме видны совпадения и часть связей сети. Для полного списка выберите «Все связи». В разделе «Пары» можно сравнить прежнее и новое решение."));
+    byId("quality").before(method);
+  }
   setPairFilter = explorer("pairs", "Раскройте пару, чтобы сопоставить адреса, решение и итоговую группу.",
     pairRows, filters, row => expandable(pairTitle(row),
-      row.together ? "Одна группа" : "Разные группы", label(row.result), content => {
-        content.append(pairBoxes(row.left_id, row.right_id));
-        annotate(content, "Отбор", row.reasons.map(label).join(", "));
-        annotate(content, "Ответ до проверки", row.answer?.model_answer?.label);
-        annotate(content, "Решение", label(row.result));
-        if (row.tags.includes("network")) {
-          annotate(content, "Связь сети", "Разные филиалы одной сети. Объединение запрещено.");
-        }
-        annotate(content, "Объяснение", row.answer?.error || row.answer?.reason);
-        for (const flag of row.flags) {
-          const source = {graph: "Граф", matcher_review: "Проверка пары", gold_uncertain: "Эталон"};
-          annotate(content, source[flag.origin], flag.reason.split(" | ").map(label).join(", "));
-          if (flag.blocked_by) {
-            annotate(content, "Запрет", pairTitle(flag.blocked_by) + " · " + label(flag.blocked_by.label));
-          }
-        }
-      }, ["uncertain", "model_error", "not_classified"].includes(row.result)),
+      row.together ? "Одна группа" : "Разные группы", label(row.result), content => fillPair(content, row),
+      ["uncertain", "model_error", "not_classified"].includes(row.result)),
     "Поиск по названию, адресу, ссылке или объяснению");
 
   const groups = details.components.map(group => ({
@@ -431,18 +458,41 @@ if (details) {
     search: group.card_ids.map(id => [shortName(id), id, cards.get(id).address,
       label(cards.get(id).source)].join(" ")).join(" ").toLowerCase()
   })).sort((a,b) => b.card_ids.length - a.card_ids.length);
-  const graph = buildOverviewGraph(groups);
+  const graph = buildOverviewGraph(pairRows);
   byId("kpis").after(graph);
-  const showGraph = action("Общий граф", () => {
-    navigate("overview");
-    graph.scrollIntoView({block: "start"});
-  });
+  const showGraph = action("Граф связей", () => navigate("relations"));
   byId("groups").append(showGraph);
   explorer("groups", "В каждой группе собраны карточки одного предполагаемого филиала.",
     groups, [["", "Все группы"], ["multi", "Несколько карточек"], ["solo", "Одиночные"]],
     group => expandable(shortName(group.card_ids[0]),
       cards.get(group.card_ids[0]).address || "Адрес не указан",
       "Карточек · " + group.card_ids.length, content => fillGroup(content, group)), "Поиск по названию, адресу, ссылке или источнику");
+}
+
+function fillPair(content, row) {
+  content.append(pairBoxes(row.left_id, row.right_id));
+  annotate(content, "Отбор", row.reasons.map(label).join(", "));
+  if (row.answer?.model_answer) {
+    annotate(content, "Ответ до проверки", label(row.answer.model_answer.label));
+    annotate(content, "Объяснение модели", row.answer.model_answer.reason);
+  }
+  annotate(content, localRun ? "Решение по правилам" : "Решение", label(row.result));
+  if (row.answer?.previous_decision) {
+    annotate(content, row.answer.in_review_csv ? "Решение из review.csv" : "Предыдущий прогон",
+      label(row.answer.previous_decision.label));
+    annotate(content, "Прежнее объяснение", row.answer.previous_decision.reason);
+  }
+  if (row.tags.includes("network")) {
+    annotate(content, "Связь сети", "Разные филиалы одной сети. Объединение запрещено.");
+  }
+  annotate(content, "Объяснение", row.answer?.error || row.answer?.reason);
+  for (const flag of row.flags) {
+    const source = {graph: "Граф", matcher_review: "Проверка пары", gold_uncertain: "Эталон"};
+    annotate(content, source[flag.origin], flag.reason.split(" | ").map(label).join(", "));
+    if (flag.blocked_by) {
+      annotate(content, "Запрет", pairTitle(flag.blocked_by) + " · " + label(flag.blocked_by.label));
+    }
+  }
 }
 
 function fillGroup(content, group) {
@@ -459,12 +509,11 @@ function fillGroup(content, group) {
   }
 }
 
-function drawNetwork(ids, links, compact = false) {
+function drawNetwork(ids, links) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const size = ids.length;
   const height = size <= 2 ? 85 : 330;
-  const viewBox = size === 1 ? "10 6 44 32" : "0 0 64 44";
-  svg.setAttribute("viewBox", compact ? viewBox : "0 0 440 " + height);
+  svg.setAttribute("viewBox", "0 0 440 " + height);
   svg.setAttribute("class", "network");
   svg.setAttribute("aria-hidden", "true");
   function shape(name, attributes) {
@@ -473,9 +522,9 @@ function drawNetwork(ids, links, compact = false) {
     svg.append(element);
     return element;
   }
-  const cx = compact ? 32 : 220;
-  const cy = compact ? 22 : height / 2;
-  const radius = compact ? 16 : 130;
+  const cx = 220;
+  const cy = height / 2;
+  const radius = 130;
   const points = new Map(ids.map((id,i) => {
     const theta = i * 2 * Math.PI / size - (size === 2 ? 0 : Math.PI / 2);
     const distance = size === 1 ? 0 : radius;
@@ -484,138 +533,15 @@ function drawNetwork(ids, links, compact = false) {
   for (const link of links) {
     const [x1,y1] = points.get(link.left_id);
     const [x2,y2] = points.get(link.right_id);
-    shape("line", {x1, y1, x2, y2, stroke: "currentColor", "stroke-width": compact ? 2.2 : 3});
+    shape("line", {x1, y1, x2, y2, stroke: "currentColor", "stroke-width": 3});
   }
   ids.forEach((id,i) => {
     const [x,y] = points.get(id);
     const fill = sourceColors.get(cards.get(id).source || "unknown");
-    const r = compact ? Math.min(5.5, 40 / size) : 16;
-    shape("circle", {cx: x, cy: y, r, fill});
-    if (!compact) {
-      shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
-    }
+    shape("circle", {cx: x, cy: y, r: 16, fill});
+    shape("text", {x, y: y + 5, fill: "white", "text-anchor": "middle"}).textContent = i + 1;
   });
   return svg;
-}
-
-function buildOverviewGraph(groups) {
-  const panel = node("article", null, "overview-graph");
-  panel.id = "branch-graph";
-  const head = node("div", null, "panel-head");
-  const title = node("h2", "Общий граф филиалов");
-  const tools = node("div", null, "graph-tools");
-  const search = node("input");
-  search.type = "search";
-  search.placeholder = "Название, адрес или ссылка";
-  search.setAttribute("aria-label", "Поиск по графу");
-  const select = node("select");
-  select.setAttribute("aria-label", "Группы на графе");
-  select.append(new Option("Все группы", ""), new Option("Со связями", "multi"),
-    new Option("Одиночные", "solo"));
-  const legend = node("div", null, "graph-legend");
-  for (const [key, color] of sourceColors) {
-    const item = node("span", label(key));
-    item.style.setProperty("--source", color);
-    legend.append(item);
-  }
-  const stats = node("small");
-  stats.setAttribute("aria-live", "polite");
-  const field = node("div", null, "graph-field");
-  const connected = node("div", null, "graph-connected");
-  const singles = node("div", null, "graph-singletons");
-  const linkedTitle = node("small", null, "graph-caption");
-  const soloTitle = node("small", null, "graph-caption");
-  const empty = node("div", "Группы не найдены", "empty");
-  field.append(linkedTitle, connected, soloTitle, singles, empty);
-  const info = node("div", null, "graph-info");
-  const detail = node("div", null, "graph-detail");
-  detail.hidden = true;
-  let selected;
-  function closeGroup() {
-    if (selected) selected.setAttribute("aria-expanded", "false");
-    selected = null;
-    detail.hidden = true;
-    detail.replaceChildren();
-  }
-  const cells = groups.map(group => {
-    const ids = group.card_ids;
-    const links = linksByGroup.get(group.component_id) || [];
-    const description = shortName(ids[0]) + " · " + (cards.get(ids[0]).address || "Адрес не указан");
-    const button = action("", () => {
-      if (selected === button) {
-        closeGroup();
-        return;
-      }
-      closeGroup();
-      selected = button;
-      button.setAttribute("aria-expanded", "true");
-      const header = node("div", null, "panel-head");
-      const close = action("Закрыть", () => {
-        closeGroup();
-        button.focus();
-      });
-      header.append(node("h2", description), close);
-      detail.append(header);
-      fillGroup(detail, group);
-      detail.hidden = false;
-      close.focus({preventScroll: true});
-      detail.scrollIntoView({block: "nearest"});
-    }, "graph-cell");
-    button.title = description;
-    button.setAttribute("aria-label", description + " · Карточек " + ids.length);
-    button.setAttribute("aria-expanded", "false");
-    button.append(drawNetwork(ids, links, true));
-    (ids.length > 1 ? connected : singles).append(button);
-    return {group, button, links};
-  });
-
-  function filter() {
-    closeGroup();
-    const query = search.value.trim().toLowerCase();
-    let nodes = 0, edges = 0, visible = 0, singletons = 0;
-    for (const {group, button, links} of cells) {
-      button.hidden = (select.value && !group.tags.includes(select.value)) || !group.search.includes(query);
-      if (button.hidden) continue;
-      nodes += group.card_ids.length;
-      edges += links.length;
-      visible++;
-      if (group.card_ids.length === 1) singletons++;
-    }
-    stats.textContent = "Карточек " + count(nodes) + " · Связей " + count(edges) + " · Групп " + count(visible);
-    linkedTitle.textContent = "Группы со связями · " + count(visible - singletons);
-    soloTitle.textContent = "Одиночные карточки · " + count(singletons);
-    linkedTitle.hidden = visible === singletons;
-    soloTitle.hidden = singletons === 0;
-    empty.hidden = visible > 0;
-    field.scrollTop = 0;
-  }
-  search.addEventListener("input", filter);
-  select.addEventListener("change", filter);
-  filter();
-
-  let scale = 1;
-  const zoom = node("div", null, "graph-zoom");
-  const minus = action("−", () => resize(scale - 0.5));
-  const plus = action("+", () => resize(scale + 0.5));
-  const reset = action("100%", () => resize(1));
-  minus.setAttribute("aria-label", "Уменьшить граф");
-  plus.setAttribute("aria-label", "Увеличить граф");
-  reset.setAttribute("aria-label", "Исходный масштаб");
-  function resize(value) {
-    scale = value;
-    field.style.setProperty("--scale", scale);
-    reset.textContent = scale * 100 + "%";
-    minus.disabled = scale === 1;
-    plus.disabled = scale === 2.5;
-    if (selected) selected.scrollIntoView({block: "nearest"});
-  }
-  resize(1);
-  zoom.append(minus, reset, plus);
-  tools.append(search, select, zoom);
-  head.append(title, stats);
-  info.append(legend, node("small", "Точка — карточка, линия — подтверждённая связь. Нажмите на группу, чтобы увидеть адреса и ссылки."));
-  panel.append(head, tools, field, info, detail);
-  return panel;
 }
 
 function navigate(id) {

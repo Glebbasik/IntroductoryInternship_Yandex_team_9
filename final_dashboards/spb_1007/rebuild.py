@@ -137,11 +137,6 @@ def render(snapshot, folder):
         ('setPairFilter = explorer("pairs",', '''for(const [id,n] of Object.entries(details.audit.review_causes))
     filters.push(["cause_"+id, details.audit.cause_titles[id]+" · "+count(n)]);
   setPairFilter = explorer("pairs",'''),
-        ('annotate(content, "Ответ до проверки", row.answer?.model_answer?.label);',
-         '''if(row.answer?.model_answer){
-          annotate(content, "Ответ до проверки", label(row.answer.model_answer.label));
-          annotate(content, "Объяснение модели", row.answer.model_answer.reason);
-        }'''),
         ('navigate("overview");', 'navigate("overview");\n' + (HERE / "audit.js").read_text(encoding="utf-8")),
         ("</head>", "<style>\n" + (HERE / "audit.css").read_text(encoding="utf-8") + "</style></head>"),
     ]

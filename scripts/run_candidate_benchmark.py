@@ -22,7 +22,7 @@ from src.matcher.incremental import pair_id
 SNAPSHOT = Path("examples/candidate_benchmark/spb.jsonl")
 DECISIONS = DEFAULT_OUTPUT / "decisions.jsonl"
 PRELIMINARY = Path("tests/fixtures/gold_extended.csv")
-SPB_REPORT = Path("examples/spb/matcher_report.json")
+SPB_REPORT = Path("examples/dataset/spb_snapshot/matcher_report.json")
 
 
 def write_csv(path, rows):
